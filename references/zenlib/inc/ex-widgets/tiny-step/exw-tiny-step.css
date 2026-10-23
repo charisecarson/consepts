@@ -1,0 +1,32 @@
+.ts-path { position: relative; height: 60px; margin: 4px 0 18px; }
+.ts-path svg { width: 100%; height: 100%; overflow: visible; }
+.ts-path path { fill: none; stroke: var(--exw-mid); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
+.ts-stones { position: absolute; inset: 0; }
+.ts-stone {
+	position: absolute; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+	border-radius: 50%; background: #fff; border: 2px solid var(--exw-mid);
+	transition: background .4s, border-color .4s, transform .4s;
+}
+.ts-stone.is-done { background: var(--exw-3); border-color: var(--exw-3); transform: scale(1.15); }
+.ts-walker {
+	position: absolute; top: 50%; left: 0; transform: translate(-50%, -60%);
+	font-size: 20px; transition: left .8s cubic-bezier(.2, .9, .3, 1.1);
+}
+
+.ts-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ts-list li {
+	display: flex; align-items: flex-start; gap: 12px;
+	padding: 14px 16px; border-radius: 14px; background: #fff;
+	box-shadow: var(--shadow_card, 1px 1px 12px #1d293d14);
+	font-size: 15px; line-height: 1.4;
+	transition: opacity .3s;
+}
+.ts-list li.is-locked { opacity: .45; }
+.ts-list li.is-done { opacity: .55; }
+.ts-list li.is-done span { text-decoration: line-through; }
+.ts-check {
+	flex: 0 0 30px; height: 30px; margin: 0; border: 2px solid var(--exw-3); border-radius: 50%;
+	background: #fff; cursor: pointer; transition: background .3s;
+}
+.ts-check[disabled] { border-color: var(--exw-mid); cursor: default; }
+.ts-list li.is-done .ts-check { background: var(--exw-3); }

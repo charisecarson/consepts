@@ -1,0 +1,50 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const { JSDOM } = require('jsdom');
+const base = path.resolve(__dirname, '..');
+const markup = execFileSync(process.env.PHP_BIN || 'php', [path.join(__dirname, 'sensory.test.php'), '--', '--render'], { encoding: 'utf8' });
+const dom = new JSDOM(markup, { url: 'https://zenlib.example/ex/grounding/', runScripts: 'outside-only', pretendToBeVisual: true });
+const w = dom.window, records = [];
+w.EXW = {
+	init: (slug, fn) => fn(w.document.querySelector('[data-exw="' + slug + '"]')),
+	vibrate() {}, sessionId: () => 'fixture-uuid',
+	history: () => ({ save: (data, sid) => { records.push({ data, sid }); return Promise.resolve({ durable: true }); } })
+};
+w.requestAnimationFrame = () => 0;
+w.setTimeout = fn => { fn(); return 0; };
+w.clearTimeout = () => {};
+for (const file of ['sensory/session.js', 'grounding/exw-grounding.js', 'cocoon/exw-cocoon.js']) w.eval(fs.readFileSync(path.join(base, 'inc/ex-widgets', file), 'utf8'));
+const gr = w.document.querySelector('[data-exw="grounding"]');
+assert.equal(gr.querySelectorAll('[data-gr-mode]').length, 2);
+assert.equal(gr.querySelector('[data-gr-run]').hidden, true, gr.querySelector('.gr-num').textContent);
+gr.querySelector('[data-gr-mode="senses"]').click();
+assert.equal(gr.querySelector('[data-gr-run]').hidden, false);
+assert.equal(gr.querySelector('.gr-num').textContent, '5');
+assert.equal(gr.querySelector('[data-gr-tap]').children.length, 1);
+for (let i = 0; i < 15; i++) gr.querySelector(i % 2 ? '[data-gr-mark]' : '[data-gr-tap]').click();
+assert.equal(gr.querySelector('[data-gr-run]').hidden, true);
+assert.equal(gr.querySelector('[data-sensory-result]').hidden, false);
+gr.querySelector('[data-relief="some"]').click(); gr.querySelector('[data-sensory-save]').click();
+assert.equal(records.length, 1); assert.equal(records[0].data.mode, 'senses');
+gr.querySelector('[data-sensory-again]').click();
+gr.querySelector('[data-gr-mode="return"]').click();
+assert.equal(gr.querySelector('[data-gr-tap]').hidden, true);
+assert.equal(gr.querySelector('[data-gr-mark]').hidden, true);
+assert.equal(gr.querySelector('[data-gr-pause]').hidden, false);
+assert.equal(gr.querySelector('[data-gr-time]').textContent, 'Следующий шаг через 20 сек');
+const cc = w.document.querySelector('[data-exw="cocoon"]');
+assert.equal(cc.querySelectorAll('[data-cc-noise]').length, 4);
+assert.equal(cc.querySelectorAll('[data-cc-minutes]').length, 3);
+assert.equal(cc.querySelectorAll('.cc-waves path').length, 5);
+assert.equal(cc.querySelectorAll('.cc-checks input').length, 4);
+cc.querySelector('[data-cc-ready]').click();
+assert.equal(cc.querySelector('[data-cc-player]').hidden, false);
+assert.equal(cc.querySelector('[data-cc-left]').textContent, '20:00');
+cc.querySelector('[data-cc-noise="rain"]').click();
+assert.equal(cc.querySelector('[data-cc-noise="rain"]').getAttribute('aria-pressed'), 'true');
+assert.equal(cc.querySelector('[data-cc-noise="pink"]').getAttribute('aria-pressed'), 'false');
+assert.equal(cc.querySelector('[data-cc-minutes="20"]').getAttribute('aria-pressed'), 'true');
+console.log('PASS real PHP markup: both widgets initialize, circle/button counts, results, return controls, cocoon settings and five waves');
+dom.window.close();

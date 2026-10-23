@@ -1,0 +1,5095 @@
+[
+    {
+        "key": "group_6826b66d258e3",
+        "title": "music_tracks",
+        "fields": [
+            {
+                "key": "field_6826b66ed6b5b",
+                "label": "music_tracks",
+                "name": "music_tracks",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "pagination": 0,
+                "min": 0,
+                "max": 0,
+                "collapsed": "",
+                "button_label": "Добавить",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_6826b68cd6b5c",
+                        "label": "audio_file",
+                        "name": "audio_file",
+                        "aria-label": "",
+                        "type": "file",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "library": "all",
+                        "min_size": "",
+                        "max_size": "",
+                        "mime_types": "",
+                        "parent_repeater": "field_6826b66ed6b5b"
+                    },
+                    {
+                        "key": "field_6826b69ad6b5d",
+                        "label": "track_title",
+                        "name": "track_title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_6826b66ed6b5b"
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-music.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content",
+            "excerpt",
+            "custom_fields",
+            "discussion",
+            "comments",
+            "revisions",
+            "slug",
+            "author",
+            "categories",
+            "tags",
+            "send-trackbacks"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_681caa864ec4f",
+        "title": "Аффирмация",
+        "fields": [
+            {
+                "key": "field_681caa876d5d3",
+                "label": "Дизайн карточки",
+                "name": "color",
+                "aria-label": "",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "light": "Светлый",
+                    "dark": "Темный"
+                },
+                "default_value": "dark",
+                "return_format": "value",
+                "allow_null": 0,
+                "other_choice": 0,
+                "layout": "horizontal",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_696ff785e9470",
+                "label": "Тип карточки",
+                "name": "type",
+                "aria-label": "",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "text": "Текст",
+                    "links": "Список ссылок"
+                },
+                "default_value": "text",
+                "return_format": "value",
+                "allow_null": 0,
+                "other_choice": 0,
+                "layout": "horizontal",
+                "save_other_choice": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "affirmation"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "side",
+        "style": "seamless",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_exw_widget",
+        "title": "Виджет упражнения",
+        "fields": [
+            {
+                "key": "field_exw_widget",
+                "label": "Виджет",
+                "name": "ex_widget",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "Если выбран — вместо контента выводится интерактивный виджет, контент показывается под ним в блоке «О практике».",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "body-map": "Карта тела",
+                    "emotion-wheel": "Колесо эмоций",
+                    "leaves": "Листья на реке",
+                    "action-start": "Начать дело и фокус-сессия",
+                    "pleasant-plan": "План приятных и важных дел",
+                    "idea-bank": "Банка идей",
+                    "purchase": "Перед покупкой",
+                    "distortions": "Детектор искажений",
+                    "glitter-jar": "Аквариум",
+                    "grounding": "Заземление · два режима",
+                    "cocoon": "Тихий кокон",
+                    "anchors": "Сенсорные якоря",
+                    "focus-plant": "Фокус-сессия с растением",
+                    "checkup": "Быстрый чекап состояния",
+                    "needs": "Чекап базовых потребностей",
+                    "depression": "Тест на депрессию · PHQ-9",
+                    "bedtime-unload": "Разгрузка перед сном",
+                    "energy-release": "Разряд для тела",
+                    "shake": "Встряхнуться",
+                    "dissociation": "Возвращение в тело",
+                    "guilt-compass": "Компас вины",
+                    "self-compassion": "Голос поддержки",
+                    "tiny-step": "Один маленький шаг",
+                    "impulse-pause": "Пауза перед импульсом",
+                    "three-moments": "Три момента",
+                    "quit-smoking": "Когда тянет закурить",
+                    "values-compass": "Компас ценностей",
+                    "circle-of-influence": "Круг влияния",
+                    "pmr": "Напрячь и отпустить",
+                    "breath": "Дыхание · восемь техник",
+                    "thought-analysis": "Анализ автоматических мыслей",
+                    "three-scenarios": "Три сценария",
+                    "heavy": "Тяжесть и тепло",
+                    "shuffle": "Перетасовка перед сном",
+                    "evening": "Ритуал завершения дня"
+                },
+                "default_value": false,
+                "allow_null": 1,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "placeholder": "",
+                "ajax": 0,
+                "create_options": 0,
+                "save_options": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "side",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [],
+        "active": true,
+        "description": "",
+        "show_in_rest": false,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_69829a44a2ccc",
+        "title": "Глобальные переменные поля",
+        "fields": [
+            {
+                "key": "field_69829a47e1e38",
+                "label": "Статистика в дневнике",
+                "name": "statistika_v_dnevnike",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "Раскрыть статистику в дневнике по умолчанию?",
+                "default_value": 0,
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "global_options"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_68396bbd9f8d2",
+        "title": "Диалог Я-Родитель",
+        "fields": [
+            {
+                "key": "field_6843adfa494bc",
+                "label": "Тема",
+                "name": "tema",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_68396bbef3d1f",
+                "label": "Диалог",
+                "name": "dialog",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "dialog",
+                    "id": ""
+                },
+                "layout": "block",
+                "pagination": 0,
+                "min": 1,
+                "max": 0,
+                "collapsed": "",
+                "button_label": "Добавить",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_68396bd4f3d20",
+                        "label": "Я-сейчас",
+                        "name": "me",
+                        "aria-label": "",
+                        "type": "textarea",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "allow_in_bindings": 0,
+                        "rows": "",
+                        "placeholder": "",
+                        "new_lines": "",
+                        "parent_repeater": "field_68396bbef3d1f"
+                    },
+                    {
+                        "key": "field_68396bf5f3d21",
+                        "label": "Я-Родитель",
+                        "name": "me_wise",
+                        "aria-label": "",
+                        "type": "textarea",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "allow_in_bindings": 0,
+                        "rows": "",
+                        "placeholder": "",
+                        "new_lines": "",
+                        "parent_repeater": "field_68396bbef3d1f"
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "product"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "seamless",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_682b86bd3ac24",
+        "title": "Дневник настроения",
+        "fields": [
+            {
+                "key": "field_6834b0edb18af",
+                "label": "Запись в дневнике или событие?",
+                "name": "zapis_sobytie",
+                "aria-label": "",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "zapis_sobytie",
+                    "id": ""
+                },
+                "choices": {
+                    "zapis": "Запись в дневнике",
+                    "sobytie": "Событие",
+                    "checkpoint": "Чекпойнт"
+                },
+                "default_value": "zapis",
+                "return_format": "value",
+                "allow_null": 0,
+                "other_choice": 0,
+                "layout": "horizontal",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_6991f8e36e167",
+                "label": "Что из запланированного удалось выполнить?",
+                "name": "chto_iz_zaplanirovannogo_udalos_vypolnit",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "checkpoint"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "tabs": "visual",
+                "toolbar": "full",
+                "media_upload": 0,
+                "delay": 0
+            },
+            {
+                "key": "field_6991f9246e168",
+                "label": "Что не сделано и почему?",
+                "name": "chto_ne_sdelano_i_pochemu",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "checkpoint"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "allow_in_bindings": 0,
+                "tabs": "visual",
+                "toolbar": "full",
+                "media_upload": 0,
+                "delay": 0
+            },
+            {
+                "key": "field_6991fa3b6e16c",
+                "label": "Итоги недели (резюме)",
+                "name": "itogi_nedeli_rezyume",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "checkpoint"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "rows": "",
+                "placeholder": "",
+                "new_lines": ""
+            },
+            {
+                "key": "field_6991fa536e16d",
+                "label": "План на следующую неделю",
+                "name": "plan_na_sleduyushhuyu_nedelyu",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "1–3 главные задачи, которые я хочу выполнить.\r\nЧто хочу попробовать сделать иначе, чем на этой неделе?\r\nЧто меня будет мотивировать? (награда, приятное событие, которое запланирую)",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "checkpoint"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "tabs": "visual",
+                "toolbar": "full",
+                "media_upload": 0,
+                "delay": 0
+            },
+            {
+                "key": "field_6834b11a7720e",
+                "label": "Что произошло?",
+                "name": "chto_proizoshlo",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "sobytie"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_698e36727b761",
+                "label": "Подробности",
+                "name": "podrobnosti",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "sobytie"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "tabs": "visual",
+                "toolbar": "full",
+                "media_upload": 0,
+                "delay": 0
+            },
+            {
+                "key": "field_697fb887548e4",
+                "label": "Планирование и реализация",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 1,
+                "multi_expand": 1,
+                "endpoint": 0
+            },
+            {
+                "key": "field_697fdc11b3129",
+                "label": "Обязательное ежедневное",
+                "name": "ezhednevnoe",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "width50 todolist",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_697ff6925c8a3",
+                        "label": "total",
+                        "name": "total",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": "ezhednevnoe_total"
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_697fdc34b312a",
+                        "label": "Утро",
+                        "name": "utro",
+                        "aria-label": "",
+                        "type": "checkbox",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "eda_zavtrak": "Завтрак",
+                            "fizra_zaryadka": "Зарядка",
+                            "utro_zuby": "Чистка зубов",
+                            "utro_umyvanie": "Уход за лицом",
+                            "fizra_lfk": "ЛФК"
+                        },
+                        "default_value": [],
+                        "return_format": "value",
+                        "allow_custom": 0,
+                        "allow_in_bindings": 1,
+                        "layout": "vertical",
+                        "toggle": 0,
+                        "save_custom": 0,
+                        "custom_choice_button_text": "Добавить новый выбор"
+                    },
+                    {
+                        "key": "field_697fdcf7b312c",
+                        "label": "День",
+                        "name": "den",
+                        "aria-label": "",
+                        "type": "checkbox",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "eda_obed": "Обед",
+                            "posuda": "Посуда",
+                            "train": "Тренировка",
+                            "dom_uborka": "Уборка\/цветы",
+                            "eda_bady": "БАДы",
+                            "dom_zveri": "Домашние животные"
+                        },
+                        "default_value": [],
+                        "return_format": "value",
+                        "allow_custom": 0,
+                        "layout": "vertical",
+                        "toggle": 0,
+                        "save_custom": 0,
+                        "custom_choice_button_text": "Добавить новый выбор"
+                    },
+                    {
+                        "key": "field_697fdc8cb312b",
+                        "label": "Вечер",
+                        "name": "vecher",
+                        "aria-label": "",
+                        "type": "checkbox",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "vecher_eds": "Ужин",
+                            "vecher_umyvanie": "Уход за лицом",
+                            "vecher_zuby": "Чистка зубов",
+                            "vecher_daily": "Заполнение дневника"
+                        },
+                        "default_value": [],
+                        "return_format": "value",
+                        "allow_custom": 0,
+                        "allow_in_bindings": 1,
+                        "layout": "vertical",
+                        "toggle": 0,
+                        "save_custom": 0,
+                        "custom_choice_button_text": "Добавить новый выбор"
+                    }
+                ]
+            },
+            {
+                "key": "field_68350fcca425a",
+                "label": "Сделано из запланированного",
+                "name": "plana_dnya",
+                "aria-label": "",
+                "type": "range",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "no_description",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": 0,
+                "max": 100,
+                "step": 1,
+                "prepend": "0%",
+                "append": "100%"
+            },
+            {
+                "key": "field_697e2f2c289d3",
+                "label": "Запланировано на сегодня",
+                "name": "todo_list",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "no_description",
+                    "id": ""
+                },
+                "clone": [
+                    "group_6846e8640ac59"
+                ],
+                "display": "seamless",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_69f25223050a8",
+                "label": "Сделано и приблизило к цели",
+                "name": "todo_list_3",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "no_description list",
+                    "id": ""
+                },
+                "layout": "row",
+                "pagination": 0,
+                "min": 1,
+                "max": 0,
+                "collapsed": "",
+                "button_label": "Добавить раздел",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_69f25223050a9",
+                        "label": "Заголовок",
+                        "name": "zagolovok",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "zagolovok",
+                            "id": ""
+                        },
+                        "default_value": "Разное",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_69f25223050a8"
+                    },
+                    {
+                        "key": "field_69f25223050aa",
+                        "label": "Список",
+                        "name": "zadacha_list",
+                        "aria-label": "",
+                        "type": "repeater",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "zadacha_list",
+                            "id": ""
+                        },
+                        "layout": "table",
+                        "min": 1,
+                        "max": 0,
+                        "collapsed": "",
+                        "button_label": "+ Задача",
+                        "rows_per_page": 20,
+                        "sub_fields": [
+                            {
+                                "key": "field_69f25223050ab",
+                                "label": "Статус",
+                                "name": "status",
+                                "aria-label": "",
+                                "type": "true_false",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "status_2",
+                                    "id": ""
+                                },
+                                "message": "",
+                                "default_value": 0,
+                                "ui": 0,
+                                "ui_on_text": "",
+                                "ui_off_text": "",
+                                "parent_repeater": "field_69f25223050aa"
+                            },
+                            {
+                                "key": "field_69f25223050ac",
+                                "label": "Задача",
+                                "name": "zadacha_2",
+                                "aria-label": "",
+                                "type": "textarea",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "zadacha_2",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "rows": 1,
+                                "placeholder": "",
+                                "new_lines": "",
+                                "parent_repeater": "field_69f25223050aa"
+                            }
+                        ],
+                        "parent_repeater": "field_69f25223050a8"
+                    }
+                ]
+            },
+            {
+                "key": "field_697fb934548e5",
+                "label": "Рутина",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 0,
+                "multi_expand": 1,
+                "endpoint": 0
+            },
+            {
+                "key": "field_68350bd80fb22",
+                "label": "",
+                "name": "menstruacziya",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "dark_checkbox",
+                    "id": ""
+                },
+                "message": "Менструация",
+                "default_value": 0,
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_68350b950fb21",
+                "label": "Часы сна",
+                "name": "chasy_sna",
+                "aria-label": "",
+                "type": "range",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "no_description",
+                    "id": ""
+                },
+                "default_value": 6,
+                "min": 0,
+                "max": 20,
+                "step": "0.5",
+                "prepend": "Без сна",
+                "append": "20ч."
+            },
+            {
+                "key": "field_6978dbb395acd",
+                "label": "Режим дня",
+                "name": "rezhim_dnya",
+                "aria-label": "",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "normal": "Нормальный",
+                    "bad": "Сбитый",
+                    "no": "Без сна"
+                },
+                "default_value": "normal",
+                "return_format": "value",
+                "allow_null": 0,
+                "other_choice": 0,
+                "layout": "horizontal",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_698236e1d0cde",
+                "label": "Питание",
+                "name": "pitanie",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "rabota",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_698236ead0cdf",
+                        "label": "Аппетит",
+                        "name": "appetit",
+                        "aria-label": "",
+                        "type": "radio",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_6834b0edb18af",
+                                    "operator": "==",
+                                    "value": "zapis"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "-2": "Забыла про еду",
+                            "-1": "Аппетита нет",
+                            "0": "Нормальный",
+                            "1": "Часто хочется есть"
+                        },
+                        "default_value": 0,
+                        "return_format": "value",
+                        "allow_null": 0,
+                        "other_choice": 0,
+                        "allow_in_bindings": 1,
+                        "layout": "vertical",
+                        "save_other_choice": 0
+                    },
+                    {
+                        "key": "field_69823714d0ce0",
+                        "label": "Что ела",
+                        "name": "chto_ela",
+                        "aria-label": "",
+                        "type": "radio",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_6834b0edb18af",
+                                    "operator": "==",
+                                    "value": "zapis"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "-2": "Ничего",
+                            "-1": "Что попало",
+                            "0": "Нормально",
+                            "1": "Разнообразно, полезно"
+                        },
+                        "default_value": 0,
+                        "return_format": "value",
+                        "allow_null": 0,
+                        "other_choice": 0,
+                        "layout": "vertical",
+                        "save_other_choice": 0
+                    }
+                ]
+            },
+            {
+                "key": "field_68350c6f0fb24",
+                "label": "Физра",
+                "name": "fizra",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "width50",
+                    "id": ""
+                },
+                "choices": {
+                    "zariadka": "Зарядка",
+                    "training": "Тренировка",
+                    "lfk": "ЛФК",
+                    "dancing": "Танцы",
+                    "yoga": "Йога",
+                    "velik": "Велик",
+                    "sap": "Сап",
+                    "walk": "Прогулка",
+                    "climbing": "Скалодром",
+                    "skee": "Лыжи",
+                    "Лыжи": "Лыжи",
+                    "Растяжка": "Растяжка",
+                    "Разминка": "Разминка"
+                },
+                "default_value": [],
+                "return_format": "array",
+                "allow_custom": 1,
+                "save_custom": 1,
+                "layout": "vertical",
+                "toggle": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_68350c030fb23",
+                "label": "Работа",
+                "name": "rabota",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "rabota",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_69217ad6089ea",
+                        "label": "Продуктивность",
+                        "name": "produktivnost",
+                        "aria-label": "",
+                        "type": "radio",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "excellent": "Высокая",
+                            "worked": "Нормальная",
+                            "difficulty": "Через силу",
+                            "zero": "Не смогла",
+                            "didnt": "Выходной"
+                        },
+                        "default_value": "didnt",
+                        "return_format": "value",
+                        "allow_null": 0,
+                        "other_choice": 0,
+                        "allow_in_bindings": 1,
+                        "layout": "vertical",
+                        "save_other_choice": 0
+                    },
+                    {
+                        "key": "field_69217aa4089e9",
+                        "label": "Режим работы",
+                        "name": "obyom_raboty",
+                        "aria-label": "",
+                        "type": "radio",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "excellent": "Много задач",
+                            "worked": "Нормальный режим",
+                            "difficulty": "Мало задач",
+                            "didnt": "Работы нет",
+                            "vichodnoy": "Выходной"
+                        },
+                        "default_value": "didnt",
+                        "return_format": "value",
+                        "allow_null": 0,
+                        "other_choice": 0,
+                        "allow_in_bindings": 1,
+                        "layout": "vertical",
+                        "save_other_choice": 0
+                    }
+                ]
+            },
+            {
+                "key": "field_697fc22021731",
+                "label": "Анализ состояния",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 0,
+                "multi_expand": 1,
+                "endpoint": 0
+            },
+            {
+                "key": "field_69700bb318fd8",
+                "label": "Настроение",
+                "name": "nastroenie",
+                "aria-label": "",
+                "type": "range",
+                "instructions": "Апатия, грусть — Норма — Жизнь прекрасна!",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": -5,
+                "max": 5,
+                "step": 1,
+                "prepend": -5,
+                "append": 5
+            },
+            {
+                "key": "field_69700edafe434",
+                "label": "Тревожность",
+                "name": "trevozhnost",
+                "aria-label": "",
+                "type": "range",
+                "instructions": "Спокойствие — Паника",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": 0,
+                "max": 10,
+                "step": 1,
+                "prepend": 0,
+                "append": 10
+            },
+            {
+                "key": "field_69700bdd18fd9",
+                "label": "Энергия",
+                "name": "energiya",
+                "aria-label": "",
+                "type": "range",
+                "instructions": "Усталось, сонливость — Норма — Не могу сидеть на месте",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": -5,
+                "max": 5,
+                "step": 1,
+                "prepend": -5,
+                "append": 5
+            },
+            {
+                "key": "field_698323da623c8",
+                "label": "Скорость",
+                "name": "skorost",
+                "aria-label": "",
+                "type": "range",
+                "instructions": "Медленные мысли, движения, эмоции — Норма — х500",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": -5,
+                "max": 5,
+                "step": 1,
+                "prepend": -5,
+                "append": 5
+            },
+            {
+                "key": "field_6978dc3b95ace",
+                "label": "Принятие решений",
+                "name": "prinyatie_reshenij",
+                "aria-label": "",
+                "type": "range",
+                "instructions": "Трудно решать — Норм — Импульсивные поступки",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": -2,
+                "max": 2,
+                "step": 1,
+                "prepend": -2,
+                "append": 2
+            },
+            {
+                "key": "field_68350a250fb1f",
+                "label": "Признаки мании",
+                "name": "priznaki_manii",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "shopping": "Импульсивные покупки",
+                    "ideas": "Увлечённость ИДЕЕЙ",
+                    "aggressiveness": "Раздражительность\/агрессивность",
+                    "thoughts": "Скачущие мысли",
+                    "communication": "Стремление к общению",
+                    "color": "Яркие цвета",
+                    "libido": "Повышенное либидо"
+                },
+                "default_value": [],
+                "return_format": "array",
+                "allow_custom": 1,
+                "save_custom": 0,
+                "layout": "vertical",
+                "toggle": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_68cc3f0cad8c6",
+                "label": "Признаки нормы",
+                "name": "priznaki_norm",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "fizra": "Физическая активность",
+                    "shopping": "Обдуманные покупки",
+                    "productivity": "Продуктивность",
+                    "great mood": "Хорошее, ровное настроение",
+                    "aggressiveness": "Уравновешенность, самоконтроль",
+                    "thoughts": "Структурированное мышление",
+                    "libido": "Нормальное либидо"
+                },
+                "default_value": [],
+                "return_format": "array",
+                "allow_custom": 1,
+                "save_custom": 0,
+                "layout": "vertical",
+                "toggle": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_68350aed0fb20",
+                "label": "Признаки депрессии",
+                "name": "priznaki_depressii",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "apathy": "Апатия, грусть",
+                    "obsessive": "Навязчивые мысли",
+                    "destructiveness": "Деструктивность",
+                    "isolation": "Социальная изоляция",
+                    "cocon": "Хочется в кокон",
+                    "sound": "Страх громких звуков",
+                    "suicidality": "Суи-мысл",
+                    "libido": "Сниженное либидо"
+                },
+                "default_value": [],
+                "return_format": "array",
+                "allow_custom": 1,
+                "save_custom": 0,
+                "layout": "vertical",
+                "toggle": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_682ceb175d4b5",
+                "label": "Мания",
+                "name": "maniya",
+                "aria-label": "",
+                "type": "range",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "no_description",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": 0,
+                "max": 5,
+                "step": 1,
+                "prepend": 0,
+                "append": 5
+            },
+            {
+                "key": "field_682ceb365d4b6",
+                "label": "Депрессия",
+                "name": "depressiya",
+                "aria-label": "",
+                "type": "range",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "no_description",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": 0,
+                "max": 5,
+                "step": 1,
+                "prepend": 0,
+                "append": 5
+            },
+            {
+                "key": "field_69700d9fba801",
+                "label": "Триггеры",
+                "name": "triggery",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "width50",
+                    "id": ""
+                },
+                "choices": {
+                    "Деньги": "Деньги",
+                    "Конфликт": "Конфликт",
+                    "Неприятное событие": "Неприятное событие",
+                    "Недостаток сна": "Недостаток сна",
+                    "Сбитый график": "Сбитый график",
+                    "Здоровье": "Здоровье",
+                    "Курение": "Курение",
+                    "Алкоголь": "Алкоголь",
+                    "Аврал": "Аврал",
+                    "Задача по работе": "Задача по работе",
+                    "Ванины проблемы": "Ванины проблемы",
+                    "ИИ": "ИИ"
+                },
+                "default_value": [],
+                "return_format": "array",
+                "allow_custom": 1,
+                "save_custom": 1,
+                "allow_in_bindings": 1,
+                "layout": "vertical",
+                "toggle": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_697bb2a51ef91",
+                "label": "Самопомощь",
+                "name": "selfhelp",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "width50",
+                    "id": ""
+                },
+                "choices": {
+                    "Прогулка": "Прогулка",
+                    "Рисование": "Рисование",
+                    "Физра": "Физра",
+                    "Социализация": "Социализация",
+                    "Дыхание": "Дыхание",
+                    "Дневник": "Дневник",
+                    "ИИ-ментор": "ИИ-ментор",
+                    "Техника саморегуляции": "Техника саморегуляции"
+                },
+                "default_value": [],
+                "return_format": "array",
+                "allow_custom": 1,
+                "save_custom": 1,
+                "allow_in_bindings": 1,
+                "layout": "vertical",
+                "toggle": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_682ceaa95d4b4",
+                "label": "Общая оценка дня",
+                "name": "oczenka_dnya",
+                "aria-label": "",
+                "type": "range",
+                "instructions": "Ужасный день — Норм — Отличный день!",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": -5,
+                "max": 5,
+                "step": 1,
+                "prepend": -5,
+                "append": 5
+            },
+            {
+                "key": "field_683655551bdc4",
+                "label": "Цвет дня",
+                "name": "color",
+                "aria-label": "",
+                "type": "color_picker",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "enable_opacity": 1,
+                "return_format": "string",
+                "custom_palette_source": "",
+                "palette_colors": "",
+                "show_color_wheel": true
+            },
+            {
+                "key": "field_695bd4995dfdf",
+                "label": "Слова дня",
+                "name": "words",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "width50",
+                    "id": ""
+                },
+                "choices": {
+                    "Безвыходность": "Безвыходность",
+                    "Борьба с собой": "Борьба с собой",
+                    "Восстановление": "Восстановление",
+                    "Выносливость": "Выносливость",
+                    "Выходной": "Выходной",
+                    "Замороженная": "Замороженная",
+                    "Игнорирование": "Игнорирование",
+                    "Истерика": "Истерика",
+                    "Мало энергии": "Мало энергии",
+                    "Надо": "Надо",
+                    "Нерешительность": "Нерешительность",
+                    "Новый этап": "Новый этап",
+                    "Нормальность": "Нормальность",
+                    "Отдых": "Отдых",
+                    "Пауза": "Пауза",
+                    "Полноценность": "Полноценность",
+                    "Правильность": "Правильность",
+                    "Продуктивность": "Продуктивность",
+                    "Прокрастинация": "Прокрастинация",
+                    "Пустота": "Пустота",
+                    "Путь": "Путь",
+                    "Ресурсность": "Ресурсность",
+                    "Сбитый график": "Сбитый график",
+                    "Села батарейка": "Села батарейка",
+                    "Социализация": "Социализация",
+                    "Спокойствие": "Спокойствие",
+                    "Старательность": "Старательность",
+                    "Страх": "Страх",
+                    "Суета": "Суета",
+                    "Терпение": "Терпение",
+                    "Трудно": "Трудно",
+                    "Уверенность": "Уверенность",
+                    "Увлеченность": "Увлеченность",
+                    "Удовлетворение": "Удовлетворение",
+                    "Уединение": "Уединение",
+                    "Уют": "Уют",
+                    "Энергия": "Энергия",
+                    "Стремление": "Стремление",
+                    "Позитив": "Позитив",
+                    "Восторг": "Восторг"
+                },
+                "default_value": [],
+                "return_format": "label",
+                "allow_custom": 1,
+                "save_custom": 1,
+                "layout": "vertical",
+                "toggle": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_6834b1307720f",
+                "label": "Описание дня, планы на завтра",
+                "name": "podrobnosti",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_6834b0edb18af",
+                            "operator": "==",
+                            "value": "zapis"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "min_tools_editor",
+                    "id": ""
+                },
+                "default_value": "",
+                "tabs": "visual",
+                "toolbar": "full",
+                "media_upload": 0,
+                "delay": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "diary"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_682b5215db85c",
+        "title": "Задачи",
+        "fields": [
+            {
+                "key": "field_6984e77308854",
+                "label": "",
+                "name": "sdelano",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "sdelano",
+                    "id": ""
+                },
+                "message": "Сделано?",
+                "default_value": 0,
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_6976ba9db2f23",
+                "label": "Настройка задачи",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 0,
+                "multi_expand": 1,
+                "endpoint": 0
+            },
+            {
+                "key": "field_6982079f0d638",
+                "label": "Связь с целями",
+                "name": "svyaz_s_czelyami",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "taxonomy": "goal",
+                "add_term": 1,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "id",
+                "field_type": "multi_select",
+                "allow_null": 0,
+                "bidirectional": 0,
+                "multiple": 0,
+                "bidirectional_target": []
+            },
+            {
+                "key": "field_6983f878d87b1",
+                "label": "Родительская задача",
+                "name": "roditelskaya_zadacha",
+                "aria-label": "",
+                "type": "post_object",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "post_type": [
+                    "task"
+                ],
+                "post_status": [
+                    "publish"
+                ],
+                "taxonomy": "",
+                "return_format": "object",
+                "multiple": 0,
+                "allow_null": 0,
+                "bidirectional": 0,
+                "ui": 1,
+                "bidirectional_target": []
+            },
+            {
+                "key": "field_682d1caf3ef91",
+                "label": "Статус",
+                "name": "status",
+                "aria-label": "",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "active": "Активная",
+                    "pause": "В ожидании",
+                    "finish": "Завершено"
+                },
+                "default_value": "active",
+                "return_format": "value",
+                "allow_null": 0,
+                "other_choice": 0,
+                "layout": "horizontal",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_68f3a1c2d4e01",
+                "label": "Срок",
+                "name": "srok",
+                "aria-label": "",
+                "type": "date_picker",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "display_format": "d.m.Y",
+                "return_format": "Ymd",
+                "first_day": 1,
+                "allow_in_bindings": 0,
+                "default_to_current_date": 0
+            },
+            {
+                "key": "field_6983f5713e584",
+                "label": "",
+                "name": "prilepleno",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "Прилеплено?",
+                "default_value": 0,
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_682b52164d758",
+                "label": "Тип цели",
+                "name": "goal",
+                "aria-label": "",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "no": "Нет конкретной цели",
+                    "repit": "Счетчик повторов\/дней",
+                    "summ": "Счетчик суммы",
+                    "list": "Список пунктов"
+                },
+                "default_value": "no",
+                "return_format": "value",
+                "allow_null": 0,
+                "other_choice": 0,
+                "layout": "horizontal",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_69774456fdfee",
+                "label": "Это треккер привычки?",
+                "name": "tracker",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "==",
+                            "value": "repit"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 1,
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_68f3a1c2d4e02",
+                "label": "Норма в неделю, дней",
+                "name": "norma",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Сколько дней в неделю нужно отмечать привычку",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "==",
+                            "value": "repit"
+                        },
+                        {
+                            "field": "field_69774456fdfee",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 7,
+                "min": 1,
+                "max": 7,
+                "placeholder": "",
+                "step": 1,
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_6976b8368dde9",
+                "label": "Целевое количество повторов\/дней",
+                "name": "goal_repit",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "==",
+                            "value": "repit"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": "",
+                "max": "",
+                "placeholder": "",
+                "step": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_6976b986b2f21",
+                "label": "Сделано",
+                "name": "count_repit",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "==",
+                            "value": "repit"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": "",
+                "max": "",
+                "placeholder": "",
+                "step": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_6976b8998ddea",
+                "label": "Текущая сумма",
+                "name": "count_summ",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "==",
+                            "value": "summ"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": "",
+                "max": "",
+                "placeholder": "",
+                "step": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_682d20868f40b",
+                "label": "Целевая сумма",
+                "name": "goal_summ",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "==",
+                            "value": "summ"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "min": "",
+                "max": "",
+                "placeholder": "",
+                "step": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_6976bac2b2f24",
+                "label": "Описание задачи",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 1,
+                "multi_expand": 1,
+                "endpoint": 0
+            },
+            {
+                "key": "field_6976c0b219458",
+                "label": "",
+                "name": "show_steps",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "!=",
+                            "value": "list"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "Показывать список пунктов?",
+                "default_value": 0,
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_6976f730fdbbd",
+                "label": "Название списка",
+                "name": "steps_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "==",
+                            "value": "list"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "==",
+                            "value": "task_list"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_6976c0b219458",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Этапы выполнения",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_682ba54b927e2",
+                "label": "Этапы выполнения",
+                "name": "steps",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "==",
+                            "value": "list"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_682b52164d758",
+                            "operator": "==",
+                            "value": "task_list"
+                        }
+                    ],
+                    [
+                        {
+                            "field": "field_6976c0b219458",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "pagination": 0,
+                "min": 0,
+                "max": 0,
+                "collapsed": "",
+                "button_label": "+ Добавить",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_682d1da2f93b0",
+                        "label": "Статус",
+                        "name": "status",
+                        "aria-label": "",
+                        "type": "true_false",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "",
+                        "default_value": 0,
+                        "ui": 0,
+                        "ui_on_text": "",
+                        "ui_off_text": "",
+                        "parent_repeater": "field_682ba54b927e2"
+                    },
+                    {
+                        "key": "field_682ba572927e3",
+                        "label": "Этап",
+                        "name": "step",
+                        "aria-label": "",
+                        "type": "textarea",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "rows": 1,
+                        "placeholder": "",
+                        "new_lines": "",
+                        "parent_repeater": "field_682ba54b927e2"
+                    }
+                ]
+            },
+            {
+                "key": "field_682b55ad062cb",
+                "label": "Описание \/ что нужно сделать",
+                "name": "desc",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "tabs": "visual",
+                "toolbar": "full",
+                "media_upload": 0,
+                "delay": 0
+            },
+            {
+                "key": "field_6983e63093f47",
+                "label": "Результат\/заметки",
+                "name": "rezultat",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "tabs": "visual",
+                "toolbar": "full",
+                "media_upload": 0,
+                "delay": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "task"
+                }
+            ],
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-new-task.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content",
+            "excerpt",
+            "custom_fields",
+            "discussion",
+            "comments",
+            "slug",
+            "author",
+            "format",
+            "categories",
+            "tags",
+            "send-trackbacks"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_6ab81cee3f634",
+        "title": "Идеи",
+        "fields": [
+            {
+                "key": "field_6ab81cf1bea82",
+                "label": "Описание",
+                "name": "idea_text",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "allow_in_bindings": 0,
+                "tabs": "visual",
+                "toolbar": "full",
+                "media_upload": 0,
+                "delay": 0
+            },
+            {
+                "key": "field_6ab81d18bea83",
+                "label": "Категория",
+                "name": "idea_tema",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "job": "Работа"
+                },
+                "default_value": [],
+                "return_format": "value",
+                "allow_custom": 1,
+                "save_custom": 1,
+                "allow_in_bindings": 0,
+                "layout": "horizontal",
+                "toggle": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_6ab81d74bea84",
+                "label": "Связь с заметкой",
+                "name": "idea_note",
+                "aria-label": "",
+                "type": "post_object",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "post_type": [
+                    "lfk"
+                ],
+                "post_status": "",
+                "taxonomy": "",
+                "return_format": "id",
+                "multiple": 0,
+                "allow_null": 0,
+                "allow_in_bindings": 0,
+                "bidirectional": 0,
+                "ui": 1,
+                "bidirectional_target": []
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "idea"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_69982612b05ef",
+        "title": "Косметический дневник",
+        "fields": [
+            {
+                "key": "field_69982615767d5",
+                "label": "Тип процедуры",
+                "name": "tip_proczedury",
+                "aria-label": "",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "Микронидлинг": "Микронидлинг",
+                    "Фонофорез": "Фонофорез"
+                },
+                "default_value": "",
+                "return_format": "value",
+                "allow_null": 0,
+                "other_choice": 1,
+                "save_other_choice": 1,
+                "layout": "vertical"
+            },
+            {
+                "key": "field_699833a651f5f",
+                "label": "Статус",
+                "name": "status",
+                "aria-label": "",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "zaplanirovano": "Запланировано",
+                    "sdelano": "Сделано",
+                    "propushheno": "Пропущено"
+                },
+                "default_value": "zaplanirovano",
+                "return_format": "value",
+                "allow_null": 0,
+                "other_choice": 0,
+                "layout": "horizontal",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_699826c119e9c",
+                "label": "Данные по процедуре",
+                "name": "dannye_po_proczedure",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "rows": "",
+                "placeholder": "",
+                "new_lines": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "care"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_6846e8640ac59",
+        "title": "Планирование дня",
+        "fields": [
+            {
+                "key": "field_6846e863612cb",
+                "label": "Запланированное на сегодня",
+                "name": "list",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "list",
+                    "id": ""
+                },
+                "layout": "row",
+                "pagination": 0,
+                "min": 1,
+                "max": 0,
+                "collapsed": "",
+                "button_label": "Добавить раздел",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_69643e928ca69",
+                        "label": "Заголовок",
+                        "name": "zagolovok",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "zagolovok",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "Новый раздел",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_6846e863612cb"
+                    },
+                    {
+                        "key": "field_69643ebc8ca6a",
+                        "label": "Список",
+                        "name": "zadacha_list",
+                        "aria-label": "",
+                        "type": "repeater",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "zadacha_list",
+                            "id": ""
+                        },
+                        "layout": "table",
+                        "min": 1,
+                        "max": 0,
+                        "collapsed": "",
+                        "button_label": "+ Задача",
+                        "rows_per_page": 20,
+                        "sub_fields": [
+                            {
+                                "key": "field_696fb2adb5304",
+                                "label": "Приоритет",
+                                "name": "prior",
+                                "aria-label": "",
+                                "type": "true_false",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "prior",
+                                    "id": ""
+                                },
+                                "message": "",
+                                "default_value": 0,
+                                "ui": 0,
+                                "ui_on_text": "",
+                                "ui_off_text": "",
+                                "parent_repeater": "field_69643ebc8ca6a"
+                            },
+                            {
+                                "key": "field_696d60cb8ffe6",
+                                "label": "Статус",
+                                "name": "status",
+                                "aria-label": "",
+                                "type": "true_false",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "status",
+                                    "id": ""
+                                },
+                                "message": "",
+                                "default_value": 0,
+                                "ui": 0,
+                                "ui_on_text": "",
+                                "ui_off_text": "",
+                                "parent_repeater": "field_69643ebc8ca6a"
+                            },
+                            {
+                                "key": "field_696d60d38ffe7",
+                                "label": "Задача",
+                                "name": "zadacha",
+                                "aria-label": "",
+                                "type": "textarea",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "zadacha",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "rows": "",
+                                "placeholder": "",
+                                "new_lines": "",
+                                "parent_repeater": "field_69643ebc8ca6a"
+                            },
+                            {
+                                "key": "field_6ab7ad0303244",
+                                "label": "Комментарий",
+                                "name": "kommentarij",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "allow_in_bindings": 0,
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_69643ebc8ca6a"
+                            }
+                        ],
+                        "parent_repeater": "field_6846e863612cb"
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "lfk"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_682cf0a8aad82",
+        "title": "Проблемы",
+        "fields": [
+            {
+                "key": "field_682cf0a827007",
+                "label": "Связь с целью",
+                "name": "goal",
+                "aria-label": "",
+                "type": "taxonomy",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "taxonomy": "goal",
+                "add_term": 1,
+                "save_terms": 1,
+                "load_terms": 1,
+                "return_format": "id",
+                "field_type": "multi_select",
+                "allow_null": 1,
+                "bidirectional": 1,
+                "bidirectional_target": [
+                    "field_682cf181fd6d0"
+                ],
+                "multiple": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "taxonomy",
+                    "operator": "==",
+                    "value": "all"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_6978c5ce37da7",
+        "title": "Страница обычная",
+        "fields": [
+            {
+                "key": "field_6978c5d0d6944",
+                "label": "Текст",
+                "name": "text",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "tabs": "all",
+                "toolbar": "full",
+                "media_upload": 1,
+                "delay": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "page"
+                },
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "default"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_69766b738c4ab",
+        "title": "Трекер задач",
+        "fields": [
+            {
+                "key": "field_6982885061b75",
+                "label": "Блоки",
+                "name": "blocks",
+                "aria-label": "",
+                "type": "flexible_content",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "tresklist",
+                    "id": ""
+                },
+                "layouts": {
+                    "layout_69828858dfac9": {
+                        "key": "layout_69828858dfac9",
+                        "name": "block_zadach",
+                        "label": "Блок задач",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_6982888661b76",
+                                "label": "Заголовок",
+                                "name": "zagolovok",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "Название блока",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_698288df61b77",
+                                "label": "Цель, описание",
+                                "name": "czel_opisanie",
+                                "aria-label": "",
+                                "type": "textarea",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "rows": 1,
+                                "placeholder": "Цель, описание",
+                                "new_lines": ""
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_698288f461b78": {
+                        "key": "layout_698288f461b78",
+                        "name": "zadacha",
+                        "label": "Задача",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_6982890661b7a",
+                                "label": "Статус",
+                                "name": "status",
+                                "aria-label": "",
+                                "type": "true_false",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "message": "",
+                                "default_value": 0,
+                                "ui": 0,
+                                "ui_on_text": "",
+                                "ui_off_text": ""
+                            },
+                            {
+                                "key": "field_6982892861b7b",
+                                "label": "Заголовок",
+                                "name": "zagolovok",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "zagolovok",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "Задача",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_6982893661b7c",
+                                "label": "Цель, описание",
+                                "name": "czel_opisanie",
+                                "aria-label": "",
+                                "type": "wysiwyg",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "tabs": "visual",
+                                "toolbar": "full",
+                                "media_upload": 0,
+                                "delay": 0
+                            },
+                            {
+                                "key": "field_6982896161b7d",
+                                "label": "Заметки, выводы, итоги",
+                                "name": "zametki",
+                                "aria-label": "",
+                                "type": "wysiwyg",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "tabs": "visual",
+                                "toolbar": "full",
+                                "media_upload": 0,
+                                "delay": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    }
+                },
+                "min": "",
+                "max": "",
+                "button_label": "Добавить"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "page"
+                },
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-tasktracker.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content",
+            "excerpt",
+            "custom_fields",
+            "discussion",
+            "comments",
+            "revisions",
+            "slug",
+            "author",
+            "format",
+            "categories",
+            "tags",
+            "send-trackbacks"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_682cf1822d7e1",
+        "title": "Цели",
+        "fields": [
+            {
+                "key": "field_682cf181fd6d0",
+                "label": "Порядок",
+                "name": "poryadok",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "",
+                "required": 1,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "min": "",
+                "max": "",
+                "placeholder": "",
+                "step": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_69827f04aa5ba",
+                "label": "Треклист",
+                "name": "treklist",
+                "aria-label": "",
+                "type": "page_link",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "post_type": "",
+                "post_status": "",
+                "taxonomy": "",
+                "allow_archives": 1,
+                "multiple": 0,
+                "allow_null": 1
+            },
+            {
+                "key": "field_69768d7afc742",
+                "label": "Задачи на будущее",
+                "name": "budushhee",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "tabs": "all",
+                "toolbar": "full",
+                "media_upload": 1,
+                "delay": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "taxonomy",
+                    "operator": "==",
+                    "value": "goal"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_681a5d667af48",
+        "title": "Перекрестные ссылки",
+        "fields": [
+            {
+                "key": "field_6826bb5922932",
+                "label": "Заголовок",
+                "name": "another_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Похожие техники",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_681a5d6776f5c",
+                "label": "Перекрестные ссылки",
+                "name": "another",
+                "aria-label": "",
+                "type": "relationship",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "post_type": [
+                    "post",
+                    "ex"
+                ],
+                "post_status": "",
+                "taxonomy": "",
+                "filters": [
+                    "search",
+                    "post_type",
+                    "taxonomy"
+                ],
+                "return_format": "object",
+                "min": "",
+                "max": "",
+                "elements": "",
+                "bidirectional": 1,
+                "bidirectional_target": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
+                }
+            ]
+        ],
+        "menu_order": 2,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_681a555d6c357",
+        "title": "Краткое содержание",
+        "fields": [
+            {
+                "key": "field_681a555d6e0ad",
+                "label": "Избранное",
+                "name": "favorite",
+                "aria-label": "",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "1": "Самое рабочее",
+                    "2": "2",
+                    "3": "3",
+                    "4": "4"
+                },
+                "default_value": 4,
+                "return_format": "value",
+                "allow_null": 0,
+                "other_choice": 0,
+                "layout": "horizontal",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_682183bbd395a",
+                "label": "",
+                "name": "stinky",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "Прилепленное",
+                "default_value": 0,
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_682b479433b98",
+                "label": "",
+                "name": "big",
+                "aria-label": "",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "small": "Обычное",
+                    "big_left": "Картинка сбоку",
+                    "big_top": "Картинка сверху"
+                },
+                "default_value": "small",
+                "return_format": "value",
+                "allow_null": 0,
+                "other_choice": 0,
+                "layout": "vertical",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_681a555d6e119",
+                "label": "Краткое содержание",
+                "name": "small_text",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "tabs": "all",
+                "toolbar": "full",
+                "media_upload": 0,
+                "delay": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ],
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
+                }
+            ],
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "affirmation"
+                }
+            ]
+        ],
+        "menu_order": 3,
+        "position": "side",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_67d80968712b2",
+        "title": "Методика",
+        "fields": [
+            {
+                "key": "field_6825d9b9b56c8",
+                "label": "Код для визуализации дыхания",
+                "name": "kod_dyhaniya",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_67d8096873525",
+                            "operator": "==",
+                            "value": "breath"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "row",
+                "sub_fields": [
+                    {
+                        "key": "field_6825dd1a6b60f",
+                        "label": "Вдох",
+                        "name": "vdoh",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 4,
+                        "min": "",
+                        "max": "",
+                        "placeholder": "",
+                        "step": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_6825dd386b611",
+                        "label": "Задержка",
+                        "name": "zaderzhka",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 4,
+                        "min": "",
+                        "max": "",
+                        "placeholder": "",
+                        "step": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_6825dd2f6b610",
+                        "label": "Выдох",
+                        "name": "vydoh",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 4,
+                        "min": "",
+                        "max": "",
+                        "placeholder": "",
+                        "step": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_6825e1a7e02d1",
+                        "label": "Задержка",
+                        "name": "zaderzhka_2",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 0,
+                        "min": "",
+                        "max": "",
+                        "placeholder": "",
+                        "step": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_6825e21ae02d3",
+                        "label": "Количество повторов",
+                        "name": "povtori",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 4,
+                        "min": "",
+                        "max": "",
+                        "placeholder": "",
+                        "step": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68263a912b761",
+                        "label": "Текст для вдоха",
+                        "name": "text_vdoh",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Вдох",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68303966a7ac5",
+                        "label": "Комментарий для вдоха",
+                        "name": "text_vdoh_comment",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_6830382fa7ac3",
+                        "label": "Текст для паузы",
+                        "name": "text_pause",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Задержка",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68303c2e8b8f8",
+                        "label": "Комментарий для паузы",
+                        "name": "text_pause_comment",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68263aac2b762",
+                        "label": "Текст для выдоха",
+                        "name": "text_vydoh",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Выдох",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_683039d4a7ac6",
+                        "label": "Комментарий для выдоха",
+                        "name": "text_vydoh_comment",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68303954a7ac4",
+                        "label": "Текст для второй паузы",
+                        "name": "text_pause_2",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Пауза",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68303ba18b8f7",
+                        "label": "Комментарий для второй паузы",
+                        "name": "text_pause_2_comment",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68302891370e2",
+                        "label": "Описание действия от практики",
+                        "name": "desc",
+                        "aria-label": "",
+                        "type": "textarea",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "rows": 3,
+                        "placeholder": "",
+                        "new_lines": ""
+                    },
+                    {
+                        "key": "field_68303f878b8f9",
+                        "label": "Положение тела \/ поза",
+                        "name": "breath_pose",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68304920d4149",
+                        "label": "Положение тела \/ поза (доп текст)",
+                        "name": "breath_pose_2",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_67d8096873525",
+                "label": "Техника, методика",
+                "name": "teh_type",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "kpt": "КПТ",
+                    "ast": "АСТ",
+                    "dpt": "ДПТ",
+                    "aromo": "Аромотерапия",
+                    "art": "Арт-терапия",
+                    "breath": "Дыхательная практика",
+                    "yoga": "Йога",
+                    "awareness": "Осознанность",
+                    "music": "Музыка",
+                    "food": "Питание",
+                    "sensor": "Сенсорика",
+                    "body": "Телесно-ориентированные практики",
+                    "fizra": "Физра",
+                    "sos": "SOS",
+                    "control": "Контроль циклов"
+                },
+                "default_value": [],
+                "return_format": "value",
+                "allow_custom": 0,
+                "layout": "horizontal",
+                "toggle": 0,
+                "save_custom": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_67d80a0873526",
+                "label": "Основное действие",
+                "name": "tech_act",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "fresh": "Бодрость",
+                    "attention": "Концентрация внимания",
+                    "organization": "Организованность",
+                    "mindfulness": "Осознанность",
+                    "kpd": "Продуктивность",
+                    "balance": "Профилактика",
+                    "relax": "Расслабление",
+                    "calmness": "Спокойствие",
+                    "stop": "Торможение",
+                    "confidence": "Уверенность",
+                    "happy": "Удовольствие"
+                },
+                "default_value": [],
+                "return_format": "value",
+                "allow_custom": 0,
+                "layout": "horizontal",
+                "toggle": 0,
+                "save_custom": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_67d9595d29c4f",
+                "label": "Состояние",
+                "name": "state",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "mania": "Мания",
+                    "depression": "Депрессия",
+                    "azhitacija": "Ажитация",
+                    "apatija": "Апатия\/грусть",
+                    "insomnia": "Бессонница",
+                    "guilt": "Вина",
+                    "impulse": "Импульсивность",
+                    "obsessive": "Навязчивые мысли",
+                    "procrastination": "Прокрастинация",
+                    "mindedness": "Рассеяность",
+                    "trevozhnost": "Тревожность",
+                    "tyaga": "Тяга\/потребность",
+                    "fatigue": "Усталость",
+                    "chaost": "Хаос",
+                    "shop": "Шопоголизм",
+                    "ejforija": "Эйфория",
+                    "angry": "Злость\/раздражительность",
+                    "obida": "Обида"
+                },
+                "default_value": [],
+                "return_format": "value",
+                "allow_custom": 0,
+                "layout": "horizontal",
+                "toggle": 0,
+                "save_custom": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ],
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
+                }
+            ],
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "affirmation"
+                }
+            ]
+        ],
+        "menu_order": 7,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "taxonomy_682b4ccc98e8e",
+        "title": "Цели",
+        "menu_order": 0,
+        "active": true,
+        "taxonomy": "goal",
+        "object_type": "",
+        "advanced_configuration": 1,
+        "import_source": "",
+        "import_date": "",
+        "labels": {
+            "name": "Цели",
+            "singular_name": "Цель",
+            "menu_name": "Цели",
+            "all_items": "Все Цели",
+            "edit_item": "Изменить Цель",
+            "view_item": "Посмотреть Цель",
+            "update_item": "Обновить Цель",
+            "add_new_item": "Добавить новое Цель",
+            "new_item_name": "Новое Цель название",
+            "parent_item": "",
+            "parent_item_colon": "",
+            "search_items": "Поиск Цели",
+            "most_used": "",
+            "not_found": "Не найдено цели",
+            "no_terms": "Нет цели",
+            "name_field_description": "",
+            "slug_field_description": "",
+            "parent_field_description": "",
+            "desc_field_description": "",
+            "filter_by_item": "",
+            "items_list_navigation": "Цели навигация по списку",
+            "items_list": "Цели список",
+            "back_to_items": "← Перейти к цели",
+            "item_link": "Cсылка на Цель",
+            "item_link_description": "Ссылка на цель"
+        },
+        "description": "",
+        "capabilities": {
+            "manage_terms": "manage_categories",
+            "edit_terms": "manage_categories",
+            "delete_terms": "manage_categories",
+            "assign_terms": "edit_posts"
+        },
+        "public": 1,
+        "publicly_queryable": 1,
+        "hierarchical": 1,
+        "show_ui": 1,
+        "show_in_menu": 1,
+        "show_in_nav_menus": 1,
+        "show_in_rest": 1,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Terms_Controller",
+        "show_tagcloud": 0,
+        "show_in_quick_edit": 1,
+        "show_admin_column": 1,
+        "rewrite": {
+            "permalink_rewrite": "taxonomy_key",
+            "with_front": "1",
+            "rewrite_hierarchical": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "default_term": {
+            "default_term_enabled": "0"
+        },
+        "sort": 0,
+        "meta_box": "default",
+        "meta_box_cb": "",
+        "meta_box_sanitize_cb": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "post_type_681980b63c6cb",
+        "title": "Аффирмации",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "affirmation",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "allow_ai_access": false,
+        "ai_description": "",
+        "labels": {
+            "name": "Аффирмации",
+            "singular_name": "Аффирмация",
+            "menu_name": "Аффирмации",
+            "all_items": "Все Аффирмации",
+            "edit_item": "Изменить Аффирмация",
+            "view_item": "Посмотреть Аффирмация",
+            "view_items": "Посмотреть Аффирмации",
+            "add_new_item": "Добавить новое Аффирмация",
+            "add_new": "Добавить новое Аффирмация",
+            "new_item": "Новый Аффирмация",
+            "parent_item_colon": "Родитель Аффирмация:",
+            "search_items": "Поиск Аффирмации",
+            "not_found": "Не найдено аффирмации",
+            "not_found_in_trash": "В корзине не найдено аффирмации",
+            "archives": "Архивы Аффирмация",
+            "attributes": "Атрибуты Аффирмация",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Вставить в аффирмация",
+            "uploaded_to_this_item": "Загружено в это аффирмация",
+            "filter_items_list": "Фильтровать список аффирмации",
+            "filter_by_date": "Фильтр аффирмации по дате",
+            "items_list_navigation": "Аффирмации навигация по списку",
+            "items_list": "Аффирмации список",
+            "item_published": "Аффирмация опубликовано.",
+            "item_published_privately": "Аффирмация опубликована приватно.",
+            "item_reverted_to_draft": "Аффирмация преобразован в черновик.",
+            "item_scheduled": "Аффирмация запланировано.",
+            "item_updated": "Аффирмация обновлён.",
+            "item_link": "Cсылка на Аффирмация",
+            "item_link_description": "Ссылка на аффирмация."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": false,
+        "publicly_queryable": false,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": "",
+        "menu_icon": "",
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title",
+            "thumbnail"
+        ],
+        "taxonomies": "",
+        "has_archive": false,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
+    },
+    {
+        "key": "post_type_683969e4b2995",
+        "title": "Диалоги Я-Родитель",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "product",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "allow_ai_access": false,
+        "ai_description": "",
+        "labels": {
+            "name": "Диалоги Я-Родитель",
+            "singular_name": "Диалог Я-Родитель",
+            "menu_name": "Диалоги Я-Родитель",
+            "all_items": "Диалоги Я-Родитель",
+            "edit_item": "Изменить ",
+            "view_item": "Посмотреть ",
+            "view_items": "Посмотреть ",
+            "add_new_item": "Добавить новое Продуктивность",
+            "add_new": "Добавить новое ",
+            "new_item": "Новый Продуктивность",
+            "parent_item_colon": "Родитель Продуктивность:",
+            "search_items": "Поиск Продуктивность",
+            "not_found": "Не найдено продуктивность",
+            "not_found_in_trash": "В корзине не найдено продуктивность",
+            "archives": "Архивы Продуктивность",
+            "attributes": "Атрибуты Продуктивность",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Вставить в продуктивность",
+            "uploaded_to_this_item": "Загружено в это продуктивность",
+            "filter_items_list": "Фильтровать список продуктивность",
+            "filter_by_date": "Фильтр продуктивность по дате",
+            "items_list_navigation": "Продуктивность навигация по списку",
+            "items_list": "Продуктивность список",
+            "item_published": "Продуктивность опубликовано.",
+            "item_published_privately": "Продуктивность опубликована приватно.",
+            "item_reverted_to_draft": "Продуктивность преобразован в черновик.",
+            "item_scheduled": "Продуктивность запланировано.",
+            "item_updated": "Продуктивность обновлён.",
+            "item_link": "Cсылка на Продуктивность",
+            "item_link_description": "Ссылка на продуктивность."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": true,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": "",
+        "menu_icon": "",
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title"
+        ],
+        "taxonomies": "",
+        "has_archive": true,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
+    },
+    {
+        "key": "post_type_682b4e0b8f5ee",
+        "title": "Дневник",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "diary",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "allow_ai_access": false,
+        "ai_description": "",
+        "labels": {
+            "name": "Дневник",
+            "singular_name": "Запись в дневнике",
+            "menu_name": "Дневник настроения",
+            "all_items": "Все Дневники",
+            "edit_item": "Изменить Запись в дневнике",
+            "view_item": "Посмотреть Запись в дневнике",
+            "view_items": "Посмотреть Дневник настроения",
+            "add_new_item": "Добавить новое Запись в дневнике",
+            "add_new": "Добавить новое Запись в дневнике",
+            "new_item": "Новый Запись в дневнике",
+            "parent_item_colon": "Родитель Запись в дневнике:",
+            "search_items": "Поиск",
+            "not_found": "Не найдено",
+            "not_found_in_trash": "В корзине не найдено",
+            "archives": "Архивы",
+            "attributes": "Атрибуты",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Вставить в запись в дневнике",
+            "uploaded_to_this_item": "Загружено в это запись в дневнике",
+            "filter_items_list": "Фильтровать",
+            "filter_by_date": "Фильтр дневник gps по дате",
+            "items_list_navigation": "навигация по списку",
+            "items_list": "список",
+            "item_published": "Запись в дневнике опубликовано.",
+            "item_published_privately": "Запись в дневнике опубликована приватно.",
+            "item_reverted_to_draft": "Запись в дневнике преобразован в черновик.",
+            "item_scheduled": "Запись в дневнике запланировано.",
+            "item_updated": "Запись в дневнике обновлён.",
+            "item_link": "Cсылка на Запись в дневнике",
+            "item_link_description": "Ссылка на запись в дневнике."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": true,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": 3,
+        "menu_icon": "",
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title"
+        ],
+        "taxonomies": "",
+        "has_archive": true,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
+    },
+    {
+        "key": "post_type_6ab81c8a54d80",
+        "title": "Идеи",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "idea",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "allow_ai_access": false,
+        "ai_description": "",
+        "labels": {
+            "name": "Идеи",
+            "singular_name": "Идея",
+            "menu_name": "Идея",
+            "all_items": "Все Идея",
+            "edit_item": "Изменить Идея",
+            "view_item": "Посмотреть Идея",
+            "view_items": "Посмотреть Идея",
+            "add_new_item": "Добавить новое Идея",
+            "add_new": "Добавить новое Идея",
+            "new_item": "Новый Идея",
+            "parent_item_colon": "Родитель Идея:",
+            "search_items": "Поиск Идея",
+            "not_found": "Не найдено идея",
+            "not_found_in_trash": "В корзине не найдено идея",
+            "archives": "Архивы Идея",
+            "attributes": "Атрибуты Идея",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Вставить в идея",
+            "uploaded_to_this_item": "Загружено в это идея",
+            "filter_items_list": "Фильтровать список идея",
+            "filter_by_date": "Фильтр идея по дате",
+            "items_list_navigation": "Идея навигация по списку",
+            "items_list": "Идея список",
+            "item_published": "Идея опубликовано.",
+            "item_published_privately": "Идея опубликована приватно.",
+            "item_reverted_to_draft": "Идея преобразован в черновик.",
+            "item_scheduled": "Идея запланировано.",
+            "item_updated": "Идея обновлён.",
+            "item_link": "Cсылка на Идея",
+            "item_link_description": "Ссылка на идея."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": false,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": "",
+        "menu_icon": {
+            "type": "dashicons",
+            "value": "dashicons-admin-post"
+        },
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title",
+            "custom-fields"
+        ],
+        "taxonomies": "",
+        "has_archive": true,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
+    },
+    {
+        "key": "post_type_6998258a39e99",
+        "title": "Косметический дневник",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "care",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "allow_ai_access": false,
+        "ai_description": "",
+        "labels": {
+            "name": "Косметический дневник",
+            "singular_name": "Процедура",
+            "menu_name": "Косметический дневник",
+            "all_items": "Все",
+            "edit_item": "Изменить ",
+            "view_item": "Посмотреть ",
+            "view_items": "Посмотреть ",
+            "add_new_item": "Добавить новое",
+            "add_new": "Добавить новое ",
+            "new_item": "Новый Запись в дневнике",
+            "parent_item_colon": "Родитель:",
+            "search_items": "Поиск ",
+            "not_found": "Не найдено ",
+            "not_found_in_trash": "В корзине не найдено ",
+            "archives": "Архивы ",
+            "attributes": "Атрибуты ",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Вставить в уход",
+            "uploaded_to_this_item": "Загружено в это уход",
+            "filter_items_list": "Фильтровать список уход",
+            "filter_by_date": "Фильтр уход по дате",
+            "items_list_navigation": "Уход навигация по списку",
+            "items_list": "Уход список",
+            "item_published": "Уход опубликовано.",
+            "item_published_privately": "Уход опубликована приватно.",
+            "item_reverted_to_draft": "Уход преобразован в черновик.",
+            "item_scheduled": "Уход запланировано.",
+            "item_updated": "Уход обновлён.",
+            "item_link": "Cсылка на Уход",
+            "item_link_description": "Ссылка на уход."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": false,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": "",
+        "menu_icon": "",
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title"
+        ],
+        "taxonomies": "",
+        "has_archive": true,
+        "has_archive_slug": "care",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
+    },
+    {
+        "key": "post_type_682b4d3ae81a2",
+        "title": "Планировщик",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "task",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "allow_ai_access": false,
+        "ai_description": "",
+        "labels": {
+            "name": "Планировщик",
+            "singular_name": "Задача",
+            "menu_name": "Планировщик",
+            "all_items": "Все Задачи",
+            "edit_item": "Изменить Задача",
+            "view_item": "Посмотреть Задача",
+            "view_items": "Посмотреть Задачи",
+            "add_new_item": "Добавить новое Задача",
+            "add_new": "Добавить новое Задача",
+            "new_item": "Новый Задача",
+            "parent_item_colon": "Родитель Задача:",
+            "search_items": "Поиск Задачи",
+            "not_found": "Не найдено задачи",
+            "not_found_in_trash": "В корзине не найдено задачи",
+            "archives": "Архивы Задача",
+            "attributes": "Атрибуты Задача",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Вставить в задача",
+            "uploaded_to_this_item": "Загружено в это задача",
+            "filter_items_list": "Фильтровать список задачи",
+            "filter_by_date": "Фильтр задачи по дате",
+            "items_list_navigation": "Задачи навигация по списку",
+            "items_list": "Задачи список",
+            "item_published": "Задача опубликовано.",
+            "item_published_privately": "Задача опубликована приватно.",
+            "item_reverted_to_draft": "Задача преобразован в черновик.",
+            "item_scheduled": "Задача запланировано.",
+            "item_updated": "Задача обновлён.",
+            "item_link": "Cсылка на Задача",
+            "item_link_description": "Ссылка на задача."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": true,
+        "exclude_from_search": true,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": "2.1",
+        "menu_icon": {
+            "type": "dashicons",
+            "value": "dashicons-admin-post"
+        },
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title",
+            "revisions",
+            "page-attributes"
+        ],
+        "taxonomies": [
+            "goal"
+        ],
+        "has_archive": true,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
+    },
+    {
+        "key": "post_type_67d80ac24c88f",
+        "title": "Упражнения",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "ex",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "allow_ai_access": false,
+        "ai_description": "",
+        "labels": {
+            "name": "Упражнения",
+            "singular_name": "Упражнение",
+            "menu_name": "Упражнения",
+            "all_items": "Все Упражнения",
+            "edit_item": "Изменить Упражнение",
+            "view_item": "Посмотреть Упражнение",
+            "view_items": "Посмотреть Упражнения",
+            "add_new_item": "Добавить новое Упражнение",
+            "add_new": "Добавить новое Упражнение",
+            "new_item": "Новый Упражнение",
+            "parent_item_colon": "Родитель Упражнение:",
+            "search_items": "Поиск Упражнения",
+            "not_found": "Не найдено упражнения",
+            "not_found_in_trash": "В корзине не найдено упражнения",
+            "archives": "Архивы Упражнение",
+            "attributes": "Атрибуты Упражнение",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Вставить в упражнение",
+            "uploaded_to_this_item": "Загружено в это упражнение",
+            "filter_items_list": "Фильтровать список упражнения",
+            "filter_by_date": "Фильтр упражнения по дате",
+            "items_list_navigation": "Упражнения навигация по списку",
+            "items_list": "Упражнения список",
+            "item_published": "Упражнение опубликовано.",
+            "item_published_privately": "Упражнение опубликована приватно.",
+            "item_reverted_to_draft": "Упражнение преобразован в черновик.",
+            "item_scheduled": "Упражнение запланировано.",
+            "item_updated": "Упражнение обновлён.",
+            "item_link": "Cсылка на Упражнение",
+            "item_link_description": "Ссылка на упражнение."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": false,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": "",
+        "menu_icon": "",
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title",
+            "editor",
+            "revisions",
+            "thumbnail"
+        ],
+        "taxonomies": [
+            "post_tag"
+        ],
+        "has_archive": true,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
+    },
+    {
+        "key": "post_type_6846e820ef370",
+        "title": "Чек-листы",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "lfk",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "allow_ai_access": false,
+        "ai_description": "",
+        "labels": {
+            "name": "Чек-листы",
+            "singular_name": "Чек-лист",
+            "menu_name": "Чек-листы",
+            "all_items": "Чек-листы",
+            "edit_item": "Изменить ",
+            "view_item": "Посмотреть ",
+            "view_items": "Посмотреть ",
+            "add_new_item": "Добавить",
+            "add_new": "Добавить",
+            "new_item": "Новый план",
+            "parent_item_colon": "Родитель:",
+            "search_items": "Поиск",
+            "not_found": "Не найдено",
+            "not_found_in_trash": "В корзине не найдено ",
+            "archives": "Архивы",
+            "attributes": "Атрибуты",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Вставить в план",
+            "uploaded_to_this_item": "Загружено в это план",
+            "filter_items_list": "Фильтровать список ",
+            "filter_by_date": "Фильтр по дате",
+            "items_list_navigation": "Навигация по списку",
+            "items_list": "Список",
+            "item_published": "Опубликовано.",
+            "item_published_privately": "Опубликовано приватно.",
+            "item_reverted_to_draft": "Преобразовано в черновик.",
+            "item_scheduled": "Запланировано.",
+            "item_updated": "Обновлёно.",
+            "item_link": "Cсылка на план",
+            "item_link_description": "Ссылка на план."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": true,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": "",
+        "menu_icon": {
+            "type": "dashicons",
+            "value": "dashicons-admin-post"
+        },
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title",
+            "thumbnail"
+        ],
+        "taxonomies": "",
+        "has_archive": true,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
+    },
+    {
+        "key": "ui_options_page_698299cdc3a11",
+        "title": "Глобальные переменные",
+        "active": true,
+        "menu_order": 0,
+        "page_title": "Глобальные переменные",
+        "menu_slug": "global_options",
+        "parent_slug": "none",
+        "advanced_configuration": 1,
+        "icon_url": "",
+        "menu_title": "",
+        "position": "",
+        "redirect": 0,
+        "description": "",
+        "menu_icon": [],
+        "update_button": "Обновить",
+        "updated_message": "Настройки были обновлены",
+        "capability": "edit_posts",
+        "data_storage": "options",
+        "post_id": "",
+        "autoload": 0
+    },
+    {
+        "key": "group_zl_home_checklist",
+        "title": "Чек-лист на главной",
+        "fields": [
+            {
+                "key": "field_zl_lfk_home",
+                "name": "lfk_home",
+                "label": "Показывать на главной",
+                "type": "true_false",
+                "ui": 1,
+                "default_value": 0
+            },
+            {
+                "key": "field_zl_lfk_home_main",
+                "name": "lfk_home_main",
+                "label": "Основной чек-лист на главной",
+                "type": "true_false",
+                "ui": 1,
+                "default_value": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "lfk"
+                }
+            ]
+        ],
+        "active": true
+    },
+    {
+        "key": "group_zl_ex_kind",
+        "title": "Тип упражнения",
+        "fields": [
+            {
+                "key": "field_zl_ex_kind",
+                "name": "ex_kind",
+                "label": "Тест \/ Техника",
+                "type": "radio",
+                "choices": {
+                    "test": "Тест",
+                    "technique": "Техника"
+                },
+                "default_value": "technique",
+                "layout": "horizontal",
+                "return_format": "value"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ]
+        ],
+        "active": true
+    },
+    {
+        "key": "group_zl_ex_page",
+        "title": "Страница упражнения",
+        "fields": [
+            {
+                "key": "field_zl_ex_goals",
+                "name": "ex_goals",
+                "label": "Цели практики",
+                "type": "checkbox",
+                "instructions": "Выбери основные цели, обычно 1–3. По ним подбираются похожие практики. Начальные значения предложены по виджету и прежним меткам; их можно изменить или снять все.",
+                "choices": {
+                    "calm": "Снизить тревогу и напряжение",
+                    "emotions": "Справиться с сильными эмоциями",
+                    "ground": "Вернуться в настоящий момент",
+                    "body": "Почувствовать и расслабить тело",
+                    "understand": "Понять своё состояние и потребности",
+                    "thoughts": "Разобраться в мыслях",
+                    "impulse": "Сдержать импульс",
+                    "start": "Начать действовать",
+                    "focus": "Сосредоточиться",
+                    "support": "Поддержать себя",
+                    "sleep": "Подготовиться ко сну",
+                    "pleasant": "Заметить приятное"
+                },
+                "return_format": "value",
+                "layout": "vertical",
+                "default_value": []
+            },
+            {
+                "key": "field_zl_ex_about",
+                "name": "ex_about",
+                "label": "О практике",
+                "type": "wysiwyg",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "instructions": "Дополнительные пояснения под упражнением. Если поле пустое, у виджета используется основной текст записи; у текстовой или дыхательной практики — её цели."
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ]
+        ],
+        "active": true
+    },
+    {
+        "key": "group_zl_ex_catalog",
+        "title": "Карточка в библиотеке",
+        "fields": [
+            {
+                "key": "field_zl_ex_shelves",
+                "name": "ex_shelves",
+                "label": "Полки",
+                "type": "checkbox",
+                "choices": {
+                    "breath": "Дыхание",
+                    "body": "Тело и движение",
+                    "senses": "Органы чувств",
+                    "observe": "Наблюдать за собой",
+                    "thoughts": "Разобраться с мыслями",
+                    "emotions": "Сильные эмоции",
+                    "support": "Поддержка себя",
+                    "steps": "Маленькие шаги",
+                    "write": "Письмо и рисование",
+                    "sleep": "Перед сном"
+                },
+                "return_format": "value",
+                "layout": "vertical",
+                "default_value": [],
+                "instructions": "Можно выбрать несколько полок. Избранное и тесты определяются существующими полями. Начальное распределение можно изменить или снять все полки."
+            },
+            {
+                "key": "field_zl_ex_illustration",
+                "name": "ex_illustration",
+                "label": "Иллюстрация карточки",
+                "type": "select",
+                "choices": {
+                    "": "Автоматически",
+                    "library": "Библиотека",
+                    "calendar": "План дел",
+                    "heart": "Поддержка",
+                    "breath": "Дыхание",
+                    "body": "Тело",
+                    "senses": "Ощущения",
+                    "observe": "Наблюдение",
+                    "thoughts": "Мысли",
+                "scenarios": "Три сценария",
+                    "emotions": "Эмоции",
+                    "steps": "Шаги",
+                    "write": "Письмо",
+                    "checkup": "Чекап",
+                    "needs": "Потребности",
+                    "wheel": "Колесо эмоций",
+                    "leaves": "Листья",
+                    "jar": "Аквариум",
+                    "ideas": "Банка идей",
+                    "shopping": "Покупки",
+                    "plant": "Растение",
+                    "moon": "Перед сном",
+                    "release": "Разрядка",
+                    "shake": "Встряхнуться",
+                    "compass": "Компас",
+                    "pause": "Пауза",
+                    "moments": "Хорошие моменты",
+                    "circle": "Круг влияния",
+                    "relax": "Расслабление",
+                    "sort": "Разбор",
+                    "draw": "Рисование"
+                },
+                "return_format": "value",
+                "allow_null": 0,
+                "default_value": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ]
+        ],
+        "active": true
+    },
+    {
+        "key": "group_exw_breath",
+        "title": "Дыхательный плеер",
+        "fields": [
+            {
+                "key": "field_exw_breath_default",
+                "name": "ex_breath_default",
+                "label": "Техника при открытии",
+                "type": "select",
+                "choices": {
+                    "long": "Длинный выдох",
+                    "box": "Квадратное дыхание",
+                    "relax": "Дыхание",
+                    "diaphragm": "Диафрагмальное дыхание",
+                    "nadi": "Нади Шодхана",
+                    "bee": "Бхрамари · Пчела",
+                    "urge": "Дыхание в тягу",
+                    "sigh": "Двойной вдох"
+                },
+                "default_value": "box",
+                "return_format": "value",
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_exw_widget",
+                            "operator": "==",
+                            "value": "breath"
+                        }
+                    ]
+                ],
+                "instructions": "Прямая ссылка #breath=box или ?breath=box имеет приоритет. Доступны long, box, relax, diaphragm, nadi, bee, urge, sigh."
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ]
+        ],
+        "active": true
+    }
+]
+
+
+
+
+
+
+

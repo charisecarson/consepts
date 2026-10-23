@@ -1,0 +1,18 @@
+.pm-vibrate { display: flex; justify-content: center; margin: 16px 0 4px; }
+
+.pm-step { margin: 0 0 2px; text-align: center; font-size: 14px; font-weight: 700; color: var(--exw-3); }
+.pm-name { margin: 4px 0 4px; text-align: center; font-family: var(--font_accent); font-size: 30px; font-weight: 700; }
+.pm-text { text-align: center; min-height: 2.5em; }
+
+.pm-visual { margin: 8px 0 4px; }
+.pm-wave { display: block; width: 100%; height: auto; overflow: visible; }
+.pm-path { fill: none; stroke: var(--exw-3); stroke-linecap: round; transition: stroke .6s ease; }
+.pm-visual.is-tense .pm-path { stroke: #e07f3d; }
+.pm-count {
+	margin-top: 2px; text-align: center; font-variant-numeric: tabular-nums;
+	font-family: var(--font_accent); font-size: 54px; font-weight: 700;
+	color: var(--exw-3); transition: color .6s ease;
+}
+.pm-visual.is-tense .pm-count { color: #e07f3d; }
+
+.pm-repeat { justify-content: center; margin: 4px 0 18px; }

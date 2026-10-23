@@ -1,0 +1,20 @@
+.exw-history { margin-top: 28px; padding-top: 18px; border-top: 1.5px solid var(--zl-ink-16, #d9ddec); }
+.exw-history summary { min-height: 44px; padding: 10px 0; font-size: 18px; font-weight: 600; cursor: pointer; }
+.exw-history__selection { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 14px 0; font-size: 16px; cursor: pointer; }
+.exw-history__selection input { width: 22px; height: 22px; margin: 0; accent-color: var(--exw-accent); }
+.exw-history__list { display: grid; gap: 10px; margin: 16px 0; padding: 0; list-style: none; }
+.exw-history__item { display: grid; gap: 5px; width: 100%; min-height: 64px; margin: 0; padding: 14px 16px; border: 1.5px solid var(--zl-ink-16, #d9ddec); border-radius: var(--exw-radius); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .2s, transform .2s; }
+.exw-history__item span { font-size: 14px; color: var(--exw-3); }
+.exw-history__item:hover { background: var(--exw-soft); }
+.exw-history__item:active { transform: scale(.98); }
+.exw-history__status { min-height: 22px; margin: 12px 0; font-size: 14px; line-height: 1.5; }
+.exw-history__status a { text-decoration: underline; }
+.exw-history__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.exw-history__delete, .exw-history__confirm button { min-height: 44px; padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--exw-3); font: inherit; font-size: 14px; cursor: pointer; }
+.exw-history__delete:hover, .exw-history__confirm button:hover { background: var(--exw-soft); color: var(--exw-ink, #25304a); }
+.exw-history__delete:focus-visible, .exw-history__confirm button:focus-visible { outline: 2px solid var(--exw-accent); outline-offset: 2px; }
+.exw-history__confirm { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 12px; background: var(--exw-soft); font-size: 14px; }
+.exw-history__confirm[hidden], .exw-history__delete[hidden] { display: none; }
+.exw-history__confirm span { flex: 1 1 180px; }
+.exw-history__confirm button:first-of-type { color: #a13737; }
+

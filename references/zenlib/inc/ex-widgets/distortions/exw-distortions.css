@@ -1,0 +1,39 @@
+.dt-examples { margin: 12px 0 18px; }
+.dt-examples .exw-chip { font-size: 14px; }
+
+.dt-deck { position: relative; height: 330px; margin: 0 4px; }
+.dt-card {
+	position: absolute; inset: 0;
+	display: flex; flex-direction: column;
+	padding: 22px 20px;
+	border-radius: var(--exw-radius); background: #fff;
+	box-shadow: 0 8px 28px #1d293d24;
+	touch-action: pan-y; user-select: none; cursor: grab;
+	transition: transform .35s cubic-bezier(.2, .9, .3, 1.1), opacity .35s;
+}
+.dt-card.is-drag { transition: none; cursor: grabbing; }
+.dt-card.is-next { transform: translateY(12px) scale(.95); opacity: .7; pointer-events: none; }
+.dt-card.is-third { transform: translateY(24px) scale(.9); opacity: .35; pointer-events: none; }
+.dt-card h3 { margin: 0 0 6px; font-family: var(--font_accent); font-size: 32px; line-height: 1; }
+.dt-card .dt-desc { margin: 0 0 12px; font-size: 15px; line-height: 1.4; color: var(--exw-3); }
+.dt-card .dt-ex { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--exw-bg); font-size: 14px; font-style: italic; }
+.dt-card .dt-ask { margin: auto 0 0; font-size: 16px; font-weight: 700; line-height: 1.35; }
+.dt-stamp {
+	position: absolute; top: 18px; padding: 4px 12px;
+	border: 3px solid; border-radius: 10px;
+	font-family: var(--font_accent); font-size: 28px; font-weight: 700;
+	opacity: 0; pointer-events: none;
+}
+.dt-stamp--yes { right: 18px; color: #e27a5b; transform: rotate(12deg); }
+.dt-stamp--no { left: 18px; color: var(--exw-mid); transform: rotate(-12deg); }
+
+.dt-controls { display: flex; gap: 10px; margin-top: 22px; }
+.dt-controls .exw-btn { flex: 1; }
+
+.dt-found { margin-bottom: 16px; }
+.dt-found .exw-links li { animation: exw-in .4s ease both; }
+.dt-found h4 { margin: 0 0 10px; font-size: 16px; }
+
+
+.dt-card:last-child { animation: dt-rise .3s ease backwards; }
+@keyframes dt-rise { from { transform: translateY(12px) scale(.95); opacity: .7; } }

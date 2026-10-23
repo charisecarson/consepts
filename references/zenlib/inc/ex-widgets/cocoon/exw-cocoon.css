@@ -1,0 +1,18 @@
+.cc-box { padding: 8px 0; text-align: center; }
+.cc-checks { display: grid; gap: 12px; margin: 24px 0; text-align: left; }
+.cc-checks label { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: var(--exw-soft); cursor: pointer; }
+.cc-checks input { flex: 0 0 20px; width: 20px; height: 20px; accent-color: var(--exw-accent); }
+.cc-waves { height: 180px; margin: 20px auto; overflow: hidden; color: var(--exw-mid); background: radial-gradient(ellipse, var(--exw-soft), transparent 72%); }
+.cc-waves svg { width: 100%; height: 100%; }
+.cc-waves path { fill: none; stroke: currentColor; stroke-width: 2; opacity: calc(.25 + var(--cc-index) * .12); transform-origin: 50% 50%; transform: scaleY(.15); transition: transform 1.4s ease; animation: cc-wave calc(8s + var(--cc-index) * 1s) linear infinite; }
+.cc-box.is-playing .cc-waves path { transform: scaleY(var(--cc-amplitude, 1)); }
+@keyframes cc-wave { to { translate: 200px 0; } }
+.cc-options { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cc-options button { flex: 1 1 auto; padding: 12px 14px; }
+.cc-options [aria-pressed="true"] { background: var(--exw-soft); box-shadow: inset 0 0 0 2px var(--exw-mid); }
+.cc-left { margin: 24px 0 16px; font-size: 30px; font-variant-numeric: tabular-nums; }
+.cc-volume { display: grid; gap: 8px; max-width: 300px; margin: 0 auto 20px; font-size: 14px; }
+.cc-volume input { width: 100%; accent-color: var(--exw-mid); }
+.cc-controls { justify-content: center; }
+.exw--cocoon [hidden] { display: none !important; }
+.exw--cocoon .exw-sensory-past { padding: 20px; margin-top: 24px; border-radius: 16px; background: var(--exw-soft); }

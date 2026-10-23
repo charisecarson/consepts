@@ -1,0 +1,29 @@
+.exw--shake .sh-stage { position: relative; width: min(74vw, 300px, 40dvh); aspect-ratio: 1; margin: 14px auto 24px; flex: none; }
+.exw--shake .sh-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.exw--shake .sh-bloom { position: absolute; inset: 9%; border-radius: 50%; background: var(--exw-accent); opacity: calc(.08 + var(--sh-b, .3) * .22); transform: scale(calc(.55 + var(--sh-b, .3) * .45)); transition: opacity .3s; pointer-events: none; }
+.exw--shake .sh-guide { fill: none; stroke: var(--exw-accent); stroke-width: 1; stroke-dasharray: 2.5 6.5; opacity: .6; }
+.exw--shake .sh-circle { fill: none; stroke: var(--exw-accent); stroke-width: 1.4; }
+.exw--shake .sh-progress { fill: none; stroke: var(--exw-3); stroke-width: 2; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 100px 100px; }
+.exw--shake .sh-center { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 500 clamp(2.6rem, 11vw, 3.4rem)/1 var(--zl-font, inherit); font-variant-numeric: tabular-nums; }
+.exw--shake .sh-text { text-align: center; }
+.exw--shake .sh-text h2 { margin: 0; font-size: clamp(25px, 7vw, 34px); line-height: 1.1; }
+.exw--shake .sh-text p { margin: 10px auto 0; max-width: 36ch; min-height: 4.2em; line-height: 1.4; }
+.exw--shake .sh-meta { margin: 12px 0 0; text-align: center; font-size: 14px; color: var(--exw-3); font-variant-numeric: tabular-nums; }
+.exw--shake .sh-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
+.exw--shake .sh-controls .sh-icon { flex: 0 0 52px; width: 52px; height: 52px; min-height: 52px; border-radius: 50%; padding: 10px; }
+.exw--shake .sh-controls .sh-icon svg { flex-shrink: 0; display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.exw--shake .sh-controls [data-sh-pause] svg { width: 26px; height: 26px; fill: currentColor; stroke: none; }
+.exw--shake .sh-options .sh-option { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; min-height: 44px; padding: 11px; border-radius: 12px; }
+.exw--shake .sh-options .sh-option svg { display: block; flex-shrink: 0; width: 22px; height: 22px; }
+.exw--shake .sh-options { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.exw--shake .sh-options [aria-pressed="true"] { background: var(--exw-3); border-color: var(--exw-3); color: white; }
+.exw--shake .sh-lead { text-align: center; }
+.exw--shake .sh-how { margin: 0 auto; padding-left: 24px; max-width: 42ch; line-height: 1.5; }
+.exw--shake .sh-how li + li { margin-top: 8px; }
+.exw--shake .sh-end { text-align: center; }
+.exw--shake [data-sh-hint] { min-height: 2.8em; }
+.exw--shake .sh-note { display: block; margin-top: 20px; }
+.exw--shake .sh-note span { display: block; margin: 4px 0 8px; color: var(--exw-3); font-size: 13px; }
+.exw--shake .sh-past-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.exw--shake [data-sh-auth]:empty { display: none; }
+.exw--shake [data-sh-title]:focus, .exw--shake [data-sh-result-title]:focus, .exw--shake [data-sh-past-title]:focus { outline: none; }

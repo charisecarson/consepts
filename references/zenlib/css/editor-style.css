@@ -1,0 +1,114 @@
+.mce-menubar .mce-menubtn button span {
+    font-size: 12px;
+}
+
+div.mce-toolbar-grp>div {
+    padding: 0px;
+}
+
+.mce-toolbar .mce-btn-group {
+    padding: 0px 0;
+}
+
+.mce-btn-group .mce-btn {
+    border: none !important;
+    margin: 1px !important;
+    border-radius: 0 !important;
+}
+#tinymce p {
+    margin: 0;
+    margin-bottom: 6px;
+    line-height: 14px;
+}
+
+#tinymce {
+    font-size: 14px;
+    font-family: "NewsCycle", sans-serif;
+}
+
+#tinymce thead td {
+    background: #e6f0fb;
+}
+#tinymce ul {
+    margin: 0;
+    padding: 0;
+    padding-left: 0;
+    margin-bottom: 20px;
+}
+
+#tinymce ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+#tinymce ul li:before {
+    content: '';
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #1C3A6F;
+    display: block;
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin-top: 6px;
+}
+
+#tinymce ol {
+    margin: 0 0 20px;
+    padding: 0;
+    counter-reset: ol-item;
+}
+
+#tinymce ol > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    counter-increment: ol-item;
+}
+
+#tinymce ol > li:before {
+    content: counter(ol-item) ".";
+    flex-shrink: 0;
+    color: #1C3A6F;
+    opacity: 0.6;
+}
+.mce-top-part.mce-container.mce-stack-layout-item.mce-first .mce-container-body {
+    display: flex;
+    background: #f6f7f7;
+    flex-wrap: wrap;
+}
+
+#tinymce {
+    color: #1C3A6F;
+}
+.mce-item-table, .mce-item-table td, .mce-item-table th, .mce-item-table caption {
+    border: 1px solid #d2d2d2;
+    padding: 1px 3px 3px;
+    width: auto !important;
+    height: auto !important;
+    text-align: left !important;
+    vertical-align: top !important;
+    font-size: 13px;
+    line-height: 13px;
+}
+.mce-toolbar .mce-ico {
+    width: 18px;
+    height: 18px;
+    font-size: 16px;
+}
+
+.mce-toolbar .mce-listbox button {
+    line-height: 1.3;
+}
+
+.mce-toolbar .mce-btn .mce-open {
+    line-height: 15px;
+}
+
+.mce-panel .mce-btn i.mce-caret {
+    border-top: 3px solid #50575e;
+    border-right: 3px solid transparent;
+    border-left: 2px solid transparent;
+    margin-left: 0px;
+}

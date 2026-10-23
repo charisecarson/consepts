@@ -1,0 +1,45 @@
+.fp-plant-wrap { position: relative; display: flex; justify-content: center; margin-bottom: 8px; }
+.fp-plant { width: min(62vw, 240px); height: auto; overflow: visible; }
+.fp-shadow { fill: #1d293d14; }
+.fp-pot { fill: #d9876a; }
+.fp-rim { fill: #c7715a; }
+.fp-soil { fill: #6b4b3a; }
+.fp-stem { fill: none; stroke: #6fa84a; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.fp-leaf path { fill: #8cc55a; stroke: #6fa84a; stroke-width: 1; }
+.fp-leaf, .fp-bud, .fp-flower { transform: scale(0); transition: transform .8s cubic-bezier(.2, .9, .3, 1.4); }
+.fp-leaf.is-on, .fp-bud.is-on { transform: scale(1); }
+.fp-bud ellipse { fill: #e98ba5; }
+.fp-flower ellipse { fill: #f4a6bf; }
+.fp-core { fill: #f9d85b; }
+.fp-plant.is-bloom .fp-bud { transform: scale(0); }
+.fp-plant.is-bloom .fp-flower { transform: scale(1) rotate(30deg); transition-duration: 1.4s; }
+.fp-green { transform-origin: 100px 206px; transition: transform 1.5s ease, filter 1.5s ease; }
+.fp-plant.is-grow .fp-green { animation: fp-sway 7s ease-in-out infinite; }
+@keyframes fp-sway { 50% { transform: rotate(1.8deg); } }
+.fp-plant.is-wilted .fp-green { transform: rotate(-9deg) scaleY(.94); filter: saturate(.25) brightness(1.05); animation: none; }
+.fp-plant.is-paused .fp-green { animation-play-state: paused; }
+
+.fp-petals { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.fp-petals i {
+	position: absolute; top: 20%; left: 50%; width: 10px; height: 14px;
+	border-radius: 50% 50% 50% 0; background: var(--c, #f4a6bf);
+	animation: fp-fall var(--d, 2.4s) ease-in forwards;
+}
+@keyframes fp-fall {
+	from { transform: translate(0, 0) rotate(0); opacity: 1; }
+	to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+
+.fp-label { display: block; margin: 14px 0 8px; font-size: 15px; font-weight: 700; }
+.fp-durations .exw-chip { min-width: 54px; }
+.fp-opts { display: grid; gap: 10px; margin-top: 18px; }
+.fp-opt { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.35; cursor: pointer; }
+.fp-opt input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; accent-color: var(--exw-3); }
+
+.fp-now { margin: 0; font-size: 17px; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.fp-time { margin: 6px 0 2px; font-family: var(--font_accent); font-size: 76px; font-weight: 700; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
+.fp-msg { min-height: 1.4em; margin: 0; font-size: 15px; color: var(--exw-3); text-align: center; }
+.fp-run-actions { justify-content: center; }
+.fp-run-actions .exw-btn { min-width: 130px; }
+.exw-screen[data-screen="done"] { text-align: center; }
+.exw-screen[data-screen="done"] .exw-actions { justify-content: center; }

@@ -1,0 +1,40 @@
+.ci-buttons { margin: 12px 0 20px; }
+
+.ci-target {
+	position: relative; width: min(64vw, 240px); aspect-ratio: 1; margin: 4px auto 18px;
+}
+.ci-ring {
+	position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+	border-radius: 50%; background: var(--exw-soft);
+	transition: background .3s ease, box-shadow .3s ease;
+}
+.ci-ring--none { width: 100%; height: 100%; background: #eef3fa; }
+.ci-ring--influence { width: 66%; height: 66%; background: #d7e5f7; }
+.ci-ring--change { width: 32%; height: 32%; background: var(--exw-3); }
+.ci-ring.is-flash { box-shadow: 0 0 0 6px #47669d55; }
+.ci-ring-label {
+	position: absolute; left: 50%; top: 6px; transform: translateX(-50%);
+	font-style: normal; font-size: 11px; font-weight: 700; color: var(--exw-3); white-space: nowrap;
+}
+.ci-ring--change .ci-ring-label { color: #fff; top: 50%; transform: translate(-50%, -50%); font-size: 10.5px; }
+
+.ci-buckets { display: grid; gap: 10px; margin-bottom: 4px; }
+.ci-bucket { padding: 12px 14px; border-radius: 14px; background: var(--exw-soft); min-height: 46px; }
+.ci-bucket b { display: block; margin-bottom: 6px; font-size: 13.5px; color: var(--exw-3); }
+.ci-bucket ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.ci-bucket li {
+	padding: 7px 12px; border-radius: 14px; background: #fff;
+	font-size: 13.5px; line-height: 1.3;
+	box-shadow: 0 1px 4px #1d293d1a;
+	animation: exw-in .35s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+
+.ci-pick-list { display: grid; gap: 8px; margin-bottom: 4px; }
+.ci-pick-list button {
+	display: block; width: 100%; min-height: 48px; margin: 0; padding: 12px 16px;
+	border: 0; border-radius: 14px; background: var(--exw-soft); color: var(--exw-accent);
+	font: inherit; font-size: 15px; text-align: left; line-height: 1.35;
+	cursor: pointer; touch-action: manipulation;
+	transition: transform .15s;
+}
+.ci-pick-list button:active { transform: scale(.98); }

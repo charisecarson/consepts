@@ -1,0 +1,238 @@
+@font-face {
+	font-family: "AmaticSC";
+	src: url('../fonts/Amatic/AmaticSC-Regular.eot');
+	src:
+		url('../fonts/Amatic/AmaticSC-Regular.eot?#iefix') format('embedded-opentype'),
+		url('../fonts/Amatic/AmaticSC-Regular.woff') format('woff'),
+		url('../fonts/Amatic/AmaticSC-Regular.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+@font-face {
+	font-family: "AmaticSC";
+	src: url('../fonts/Amatic/AmaticSC-Bold.eot');
+	src:
+		url('../fonts/Amatic/AmaticSC-Bold.eot?#iefix') format('embedded-opentype'),
+		url('../fonts/Amatic/AmaticSC-Bold.woff') format('woff'),
+		url('../fonts/Amatic/AmaticSC-Bold.ttf') format('truetype');
+	font-weight: bold;
+	font-style: normal;
+}
+@font-face {
+	font-family: "NewsCycle";
+	src: url('../fonts/NewsCycle/NewsCycle-Regular.eot');
+	src:
+		url('../fonts/NewsCycle/NewsCycle-Regular.eot?#iefix') format('embedded-opentype'),
+		url('../fonts/NewsCycle/NewsCycle-Regular.woff') format('woff'),
+		url('../fonts/NewsCycle/NewsCycle-Regular.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+}
+
+
+
+
+:root {
+  --blue_1: #1C3A6F;
+  --blue_2: #94A2B5;
+  --blue_3: #47669D;
+  --blue_4: #e6f0fb;
+  --white_transparent: #ffffff91;
+  --border-radius: 8px;
+  --bg_1: #f1f2f4;
+  --red: #e9a5a5;
+}
+
+
+body {
+    background: #f1f2f4;
+    font-family: "NewsCycle", sans-serif;
+    color: #1c3a6f;
+}
+.login form {
+    border: none;
+    box-shadow: 1px 1px 12px #1d293d14;
+}
+.language-switcher {
+    display: none;
+}
+
+    input[type=checkbox], input[type=radio] {
+        height: 18px;
+        width: 18px;
+    }
+
+.wp-core-ui .button, .wp-core-ui .button.button-large, .wp-core-ui .button.button-small, a.preview, input#publish, input#save-post {
+    font-size: 15px;
+    border-radius: 22px;
+    padding: 10px 12px 12px;
+    margin: 0;
+    background: var(--blue_1);
+    color: white;
+    border: none;
+    line-height: 1;
+}
+
+.login form .input, .login input[type=text] {
+    background: var(--blue_4);
+    height: 40px;
+    color: var(--blue_1);
+    font-family: "NewsCycle", sans-serif;
+    border: none;
+    outline: none;
+    padding: 0 12px;
+}
+input[type=checkbox]:focus, input[type=color]:focus, input[type=date]:focus, input[type=datetime-local]:focus, input[type=datetime]:focus, input[type=email]:focus, input[type=month]:focus, input[type=number]:focus, input[type=password]:focus, input[type=radio]:focus, input[type=search]:focus, input[type=tel]:focus, input[type=text]:focus, input[type=time]:focus, input[type=url]:focus, input[type=week]:focus, select:focus, textarea:focus {
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+.login h1 a {
+    background: none;
+    font-size: 0;
+    width: auto;
+    height: auto;
+}
+
+.login h1 a:before {
+    content: 'zenlib';
+    display: block;
+    text-indent: initial;
+    font-size: 47px;
+    line-height: 30px;
+    font-family: "AmaticSC";
+    font-weight: bold;
+    background-color: var(--bg_1);
+    padding: 0;
+    height: 34px;
+	color: var(--blue_1);
+}
+.login .button.wp-hide-pw {
+    color: var(--blue_1);
+}
+a {outline:none}
+a:focus {
+    color: var(--blue_1);
+    box-shadow: none;
+    outline: none;
+}
+.wp-cancel-pw>.dashicons, .wp-hide-pw>.dashicons {
+    font-size: 16px;
+}
+
+.widefat tfoot td input[type=checkbox]:before, .widefat th input[type=checkbox]:before, .widefat thead td input[type=checkbox]:before, input[type=checkbox]:checked:before {
+    height: 18px;
+    width: 18px;
+    margin: -1px -2px;
+}
+.login .message, .login .notice, .login .success {
+    border-left: none;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+}
+.login #nav {
+    margin: 0;
+    padding: 0;
+    float: inline-end;
+}
+
+.login #backtoblog, .login #nav {
+    margin: 0;
+    padding: 0;
+}
+input[type=checkbox]:focus, input[type=color]:focus, input[type=date]:focus, input[type=datetime-local]:focus, input[type=datetime]:focus, input[type=email]:focus, input[type=month]:focus, input[type=number]:focus, input[type=password]:focus, input[type=radio]:focus, input[type=search]:focus, input[type=tel]:focus, input[type=text]:focus, input[type=time]:focus, input[type=url]:focus, input[type=week]:focus, select:focus, textarea:focus {
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+
+/* ==========================================================================
+   ZenLib 2: страница входа
+   ========================================================================== */
+
+@font-face { font-family: 'Jost'; font-weight: 400; font-display: swap; src: url(../fonts/jost/jost-cyrillic-400-normal.woff2) format('woff2'); unicode-range: U+0400-045F; }
+@font-face { font-family: 'Jost'; font-weight: 400; font-display: swap; src: url(../fonts/jost/jost-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Jost'; font-weight: 600; font-display: swap; src: url(../fonts/jost/jost-cyrillic-600-normal.woff2) format('woff2'); unicode-range: U+0400-045F; }
+@font-face { font-family: 'Jost'; font-weight: 600; font-display: swap; src: url(../fonts/jost/jost-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+
+:root {
+    --blue_1: #11288A;
+    --blue_2: #7C89BF;
+    --blue_3: #5364AA;
+    --blue_4: #EEF0F7;
+    --bg_1: #FFFFFF;
+}
+
+body.login {
+    background: #FFFFFF;
+    color: #11288A;
+    font-family: 'Jost', system-ui, sans-serif;
+    font-size: 16px;
+}
+
+.login form {
+    padding: 22px 20px;
+    border: 1.5px solid #D9DDEC;
+    border-radius: 16px;
+    box-shadow: none;
+}
+
+.login label {
+    font-size: 15px;
+}
+
+.login form .input,
+.login input[type=text],
+.login input[type=password] {
+    height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid #D9DDEC;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #11288A;
+    font-family: 'Jost', system-ui, sans-serif;
+    font-size: 16px;
+}
+
+.login form .input:focus,
+.login input[type=text]:focus,
+.login input[type=password]:focus {
+    border-color: #11288A;
+}
+
+.wp-core-ui .button,
+.wp-core-ui .button.button-large {
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    background: #11288A;
+    font-family: 'Jost', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.login .button.wp-hide-pw {
+    min-height: 0;
+    background: none;
+    color: #11288A;
+}
+
+.login h1 a:before {
+    content: 'ZEN LIB';
+    height: auto;
+    background: none;
+    color: #11288A;
+    font-family: 'Jost', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.4;
+    letter-spacing: .28em;
+}
+
+.login #nav a,
+.login #backtoblog a {
+    color: #5364AA;
+}

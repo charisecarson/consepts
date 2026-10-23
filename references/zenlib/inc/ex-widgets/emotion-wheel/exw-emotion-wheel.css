@@ -1,0 +1,33 @@
+.exw--emotion-wheel .ew-work { border: 0; padding: 0; margin: 0; min-width: 0; }
+.exw--emotion-wheel .ew-stage { display: flex; justify-content: center; margin: 18px -6px; }
+.exw--emotion-wheel .ew-wheel { width: 100%; max-width: 480px; height: auto; overflow: visible; }
+.exw--emotion-wheel .ew-cell { cursor: pointer; outline: none; transform-box: view-box; transform-origin: 170px 170px; transition: transform .3s ease; }
+.exw--emotion-wheel .ew-cell path { fill: var(--exw-soft); stroke: #fff; stroke-width: 2; transition: fill .25s ease; }
+.exw--emotion-wheel .ew-cell[data-lvl="0"] path { fill: color-mix(in srgb, var(--exw-soft) 80%, var(--exw-3)); }
+.exw--emotion-wheel .ew-cell[data-lvl="2"] path { fill: color-mix(in srgb, var(--exw-soft) 55%, white); }
+.exw--emotion-wheel .ew-cell text { fill: var(--exw-accent); font-family: var(--font_main); pointer-events: none; font-weight: 500; }
+.exw--emotion-wheel .ew-cell:focus-visible path { stroke: var(--exw-3); stroke-width: 3; }
+.exw--emotion-wheel .ew-cell.is-on path { fill: var(--exw-3); }
+.exw--emotion-wheel .ew-cell.is-on text { fill: white; }
+.exw--emotion-wheel .ew-cell.is-appear { animation: ew-appear .6s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes ew-appear { from { opacity: 0; transform: scale(.4) rotate(-40deg); } }
+.exw--emotion-wheel .ew-center circle { fill: var(--exw-accent); stroke: white; stroke-width: 2; }
+.exw--emotion-wheel .ew-center text { fill: white; font-family: var(--font_accent); font-weight: 700; }
+.exw--emotion-wheel .ew-center { transform-box: view-box; transform-origin: 170px 170px; }
+.exw--emotion-wheel .ew-center.is-pop { animation: ew-pop .4s ease; }
+@keyframes ew-pop { 40% { transform: scale(1.08); } }
+.exw--emotion-wheel .ew-result { display: grid; gap: 12px; margin-top: 20px; }
+.exw--emotion-wheel .ew-item { padding: 18px; border-radius: 20px; background: var(--exw-soft); animation: exw-in .4s ease both; }
+.exw--emotion-wheel .ew-item b { font-size: 20px; }
+.exw--emotion-wheel .ew-item small { display: block; margin: 4px 0 10px; color: var(--exw-accent); opacity: .7; font-size: 13px; }
+.exw--emotion-wheel .ew-item p { margin: 0; font-size: 15px; line-height: 1.55; }
+.exw--emotion-wheel .ew-mix { padding: 18px; border: 1px solid var(--exw-soft); border-radius: 20px; animation: exw-in .4s ease both; }
+.exw--emotion-wheel .ew-mix h4 { margin: 0 0 10px; font-size: 16px; }
+.exw--emotion-wheel .ew-mix p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+.exw--emotion-wheel .ew-recommendations { margin-top: 24px; }
+.exw--emotion-wheel .ew-recommendations h3 { margin: 0 0 12px; font-size: 20px; }
+.exw--emotion-wheel .ew-rec { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; margin-top: 8px; border: 1px solid var(--exw-soft); border-radius: 18px; color: var(--exw-accent); text-decoration: none; transition: background .25s ease, transform .25s ease; }
+.exw--emotion-wheel .ew-rec:hover { background: var(--exw-soft); transform: translateY(-2px); }
+.exw--emotion-wheel .ew-rec small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; }
+.exw--emotion-wheel .ew-rec:focus-visible { outline: 2px solid var(--exw-3); outline-offset: 3px; }
+.exw--emotion-wheel [data-sp-work]:disabled .ew-cell { cursor: default; }

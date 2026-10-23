@@ -1,0 +1,794 @@
+[
+    {
+        "key": "group_exw_widget",
+        "title": "Виджет упражнения",
+        "fields": [
+            {
+                "key": "field_exw_widget",
+                "label": "Виджет",
+                "name": "ex_widget",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "Если выбран — вместо контента выводится интерактивный виджет, контент показывается под ним в блоке «О практике».",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "body-map": "Карта тела",
+                    "emotion-wheel": "Колесо эмоций",
+                    "leaves": "Листья на реке",
+                    "action-start": "Начать дело и фокус-сессия",
+                    "pleasant-plan": "План приятных и важных дел",
+                    "idea-bank": "Банка идей",
+                    "purchase": "Перед покупкой",
+                    "distortions": "Детектор искажений",
+                    "glitter-jar": "Аквариум",
+                    "grounding": "Заземление · два режима",
+                    "cocoon": "Тихий кокон",
+                    "anchors": "Сенсорные якоря",
+                    "focus-plant": "Фокус-сессия с растением",
+                    "checkup": "Быстрый чекап состояния",
+                    "needs": "Чекап базовых потребностей",
+                    "depression": "Тест на депрессию · PHQ-9",
+                    "bedtime-unload": "Разгрузка перед сном",
+                    "energy-release": "Разряд для тела",
+                    "shake": "Встряхнуться",
+                    "dissociation": "Возвращение в тело",
+                    "guilt-compass": "Компас вины",
+                    "self-compassion": "Голос поддержки",
+                    "tiny-step": "Один маленький шаг",
+                    "impulse-pause": "Пауза перед импульсом",
+                    "three-moments": "Три момента",
+                    "quit-smoking": "Когда тянет закурить",
+                    "values-compass": "Компас ценностей",
+                    "circle-of-influence": "Круг влияния",
+                    "pmr": "Напрячь и отпустить",
+                    "breath": "Дыхание · восемь техник",
+                    "thought-sort": "Разбор мыслей",
+                    "task-sort": "Разбор дел",
+                    "thought-analysis": "Анализ автоматических мыслей",
+                    "three-scenarios": "Три сценария",
+                    "heavy": "Тяжесть и тепло",
+                    "shuffle": "Перетасовка перед сном",
+                    "evening": "Ритуал завершения дня"
+                },
+                "default_value": false,
+                "allow_null": 1,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "placeholder": "",
+                "ajax": 0,
+                "create_options": 0,
+                "save_options": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "side",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [],
+        "active": true,
+        "description": "",
+        "show_in_rest": false,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "group_67d80968712b2",
+        "title": "Методика",
+        "fields": [
+            {
+                "key": "field_6825d9b9b56c8",
+                "label": "Код для визуализации дыхания",
+                "name": "kod_dyhaniya",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_67d8096873525",
+                            "operator": "==",
+                            "value": "breath"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "row",
+                "sub_fields": [
+                    {
+                        "key": "field_6825dd1a6b60f",
+                        "label": "Вдох",
+                        "name": "vdoh",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 4,
+                        "min": "",
+                        "max": "",
+                        "placeholder": "",
+                        "step": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_6825dd386b611",
+                        "label": "Задержка",
+                        "name": "zaderzhka",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 4,
+                        "min": "",
+                        "max": "",
+                        "placeholder": "",
+                        "step": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_6825dd2f6b610",
+                        "label": "Выдох",
+                        "name": "vydoh",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 4,
+                        "min": "",
+                        "max": "",
+                        "placeholder": "",
+                        "step": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_6825e1a7e02d1",
+                        "label": "Задержка",
+                        "name": "zaderzhka_2",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 0,
+                        "min": "",
+                        "max": "",
+                        "placeholder": "",
+                        "step": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_6825e21ae02d3",
+                        "label": "Количество повторов",
+                        "name": "povtori",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 4,
+                        "min": "",
+                        "max": "",
+                        "placeholder": "",
+                        "step": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68263a912b761",
+                        "label": "Текст для вдоха",
+                        "name": "text_vdoh",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Вдох",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68303966a7ac5",
+                        "label": "Комментарий для вдоха",
+                        "name": "text_vdoh_comment",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_6830382fa7ac3",
+                        "label": "Текст для паузы",
+                        "name": "text_pause",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Задержка",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68303c2e8b8f8",
+                        "label": "Комментарий для паузы",
+                        "name": "text_pause_comment",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68263aac2b762",
+                        "label": "Текст для выдоха",
+                        "name": "text_vydoh",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Выдох",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_683039d4a7ac6",
+                        "label": "Комментарий для выдоха",
+                        "name": "text_vydoh_comment",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68303954a7ac4",
+                        "label": "Текст для второй паузы",
+                        "name": "text_pause_2",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Пауза",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68303ba18b8f7",
+                        "label": "Комментарий для второй паузы",
+                        "name": "text_pause_2_comment",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68302891370e2",
+                        "label": "Описание действия от практики",
+                        "name": "desc",
+                        "aria-label": "",
+                        "type": "textarea",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "rows": 3,
+                        "placeholder": "",
+                        "new_lines": ""
+                    },
+                    {
+                        "key": "field_68303f878b8f9",
+                        "label": "Положение тела \/ поза",
+                        "name": "breath_pose",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_68304920d4149",
+                        "label": "Положение тела \/ поза (доп текст)",
+                        "name": "breath_pose_2",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_67d8096873525",
+                "label": "Техника, методика",
+                "name": "teh_type",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "kpt": "КПТ",
+                    "ast": "АСТ",
+                    "dpt": "ДПТ",
+                    "aromo": "Аромотерапия",
+                    "art": "Арт-терапия",
+                    "breath": "Дыхательная практика",
+                    "yoga": "Йога",
+                    "awareness": "Осознанность",
+                    "music": "Музыка",
+                    "food": "Питание",
+                    "sensor": "Сенсорика",
+                    "body": "Телесно-ориентированные практики",
+                    "fizra": "Физра",
+                    "sos": "SOS",
+                    "control": "Контроль циклов"
+                },
+                "default_value": [],
+                "return_format": "value",
+                "allow_custom": 0,
+                "layout": "horizontal",
+                "toggle": 0,
+                "save_custom": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_67d80a0873526",
+                "label": "Основное действие",
+                "name": "tech_act",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "fresh": "Бодрость",
+                    "attention": "Концентрация внимания",
+                    "organization": "Организованность",
+                    "mindfulness": "Осознанность",
+                    "kpd": "Продуктивность",
+                    "balance": "Профилактика",
+                    "relax": "Расслабление",
+                    "calmness": "Спокойствие",
+                    "stop": "Торможение",
+                    "confidence": "Уверенность",
+                    "happy": "Удовольствие"
+                },
+                "default_value": [],
+                "return_format": "value",
+                "allow_custom": 0,
+                "layout": "horizontal",
+                "toggle": 0,
+                "save_custom": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            },
+            {
+                "key": "field_67d9595d29c4f",
+                "label": "Состояние",
+                "name": "state",
+                "aria-label": "",
+                "type": "checkbox",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "mania": "Мания",
+                    "depression": "Депрессия",
+                    "azhitacija": "Ажитация",
+                    "apatija": "Апатия\/грусть",
+                    "insomnia": "Бессонница",
+                    "guilt": "Вина",
+                    "impulse": "Импульсивность",
+                    "obsessive": "Навязчивые мысли",
+                    "procrastination": "Прокрастинация",
+                    "mindedness": "Рассеяность",
+                    "trevozhnost": "Тревожность",
+                    "tyaga": "Тяга\/потребность",
+                    "fatigue": "Усталость",
+                    "chaost": "Хаос",
+                    "shop": "Шопоголизм",
+                    "ejforija": "Эйфория",
+                    "angry": "Злость\/раздражительность",
+                    "obida": "Обида"
+                },
+                "default_value": [],
+                "return_format": "value",
+                "allow_custom": 0,
+                "layout": "horizontal",
+                "toggle": 0,
+                "save_custom": 0,
+                "custom_choice_button_text": "Добавить новый выбор"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ],
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
+                }
+            ],
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "affirmation"
+                }
+            ]
+        ],
+        "menu_order": 7,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": ""
+    },
+    {
+        "key": "post_type_67d80ac24c88f",
+        "title": "Упражнения",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "ex",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "allow_ai_access": false,
+        "ai_description": "",
+        "labels": {
+            "name": "Упражнения",
+            "singular_name": "Упражнение",
+            "menu_name": "Упражнения",
+            "all_items": "Все Упражнения",
+            "edit_item": "Изменить Упражнение",
+            "view_item": "Посмотреть Упражнение",
+            "view_items": "Посмотреть Упражнения",
+            "add_new_item": "Добавить новое Упражнение",
+            "add_new": "Добавить новое Упражнение",
+            "new_item": "Новый Упражнение",
+            "parent_item_colon": "Родитель Упражнение:",
+            "search_items": "Поиск Упражнения",
+            "not_found": "Не найдено упражнения",
+            "not_found_in_trash": "В корзине не найдено упражнения",
+            "archives": "Архивы Упражнение",
+            "attributes": "Атрибуты Упражнение",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Вставить в упражнение",
+            "uploaded_to_this_item": "Загружено в это упражнение",
+            "filter_items_list": "Фильтровать список упражнения",
+            "filter_by_date": "Фильтр упражнения по дате",
+            "items_list_navigation": "Упражнения навигация по списку",
+            "items_list": "Упражнения список",
+            "item_published": "Упражнение опубликовано.",
+            "item_published_privately": "Упражнение опубликована приватно.",
+            "item_reverted_to_draft": "Упражнение преобразован в черновик.",
+            "item_scheduled": "Упражнение запланировано.",
+            "item_updated": "Упражнение обновлён.",
+            "item_link": "Cсылка на Упражнение",
+            "item_link_description": "Ссылка на упражнение."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": false,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": "",
+        "menu_icon": "",
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title",
+            "editor",
+            "revisions",
+            "thumbnail"
+        ],
+        "taxonomies": [
+            "post_tag"
+        ],
+        "has_archive": true,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
+    },
+    {
+        "key": "group_zl_ex_page",
+        "title": "Страница упражнения",
+        "fields": [
+            {
+                "key": "field_zl_ex_goals",
+                "name": "ex_goals",
+                "label": "Цели практики",
+                "type": "checkbox",
+                "instructions": "Выбери основные цели, обычно 1–3. По ним подбираются похожие практики. Начальные значения предложены по виджету и прежним меткам; их можно изменить или снять все.",
+                "choices": {
+                    "calm": "Снизить тревогу и напряжение",
+                    "emotions": "Справиться с сильными эмоциями",
+                    "ground": "Вернуться в настоящий момент",
+                    "body": "Почувствовать и расслабить тело",
+                    "understand": "Понять своё состояние и потребности",
+                    "thoughts": "Разобраться в мыслях",
+                    "impulse": "Сдержать импульс",
+                    "start": "Начать действовать",
+                    "focus": "Сосредоточиться",
+                    "support": "Поддержать себя",
+                    "sleep": "Подготовиться ко сну",
+                    "pleasant": "Заметить приятное"
+                },
+                "return_format": "value",
+                "layout": "vertical",
+                "default_value": []
+            },
+            {
+                "key": "field_zl_ex_about",
+                "name": "ex_about",
+                "label": "О практике",
+                "type": "wysiwyg",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "instructions": "Дополнительные пояснения под упражнением. Если поле пустое, у виджета используется основной текст записи; у текстовой или дыхательной практики — её цели."
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ]
+        ],
+        "active": true
+    },
+    {
+        "key": "group_exw_breath",
+        "title": "Дыхательный плеер",
+        "fields": [
+            {
+                "key": "field_exw_breath_default",
+                "name": "ex_breath_default",
+                "label": "Техника при открытии",
+                "type": "select",
+                "choices": {
+                    "long": "Длинный выдох",
+                    "box": "Квадратное дыхание",
+                    "relax": "Дыхание",
+                    "diaphragm": "Диафрагмальное дыхание",
+                    "nadi": "Нади Шодхана",
+                    "bee": "Бхрамари · Пчела",
+                    "urge": "Дыхание в тягу",
+                    "sigh": "Двойной вдох"
+                },
+                "default_value": "box",
+                "return_format": "value",
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_exw_widget",
+                            "operator": "==",
+                            "value": "breath"
+                        }
+                    ]
+                ],
+                "instructions": "Прямая ссылка #breath=box или ?breath=box имеет приоритет. Доступны long, box, relax, diaphragm, nadi, bee, urge, sigh."
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "ex"
+                }
+            ]
+        ],
+        "active": true
+    }
+]
+
+
+
+
+
+
+

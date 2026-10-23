@@ -1,0 +1,74 @@
+.exw--action-start .fp-plant-wrap { position: relative; display: flex; justify-content: center; margin-bottom: 8px; }
+.exw--action-start .fp-plant { width: min(62vw, 240px); height: auto; overflow: visible; }
+.exw--action-start .fp-shadow { fill: #1d293d14; }
+.exw--action-start .fp-pot { fill: #d9876a; }
+.exw--action-start .fp-rim { fill: #c7715a; }
+.exw--action-start .fp-soil { fill: #6b4b3a; }
+.exw--action-start .fp-stem { fill: none; stroke: #6fa84a; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.exw--action-start .fp-leaf path { fill: #8cc55a; stroke: #6fa84a; stroke-width: 1; }
+.exw--action-start .fp-leaf, .exw--action-start .fp-bud, .exw--action-start .fp-flower { transform: scale(0); transition: transform .8s cubic-bezier(.2, .9, .3, 1.4); }
+.exw--action-start .fp-leaf.is-on, .exw--action-start .fp-bud.is-on { transform: scale(1); }
+.exw--action-start .fp-bud ellipse { fill: #e98ba5; }
+.exw--action-start .fp-flower ellipse { fill: #f4a6bf; }
+.exw--action-start .fp-core { fill: #f9d85b; }
+.exw--action-start .fp-plant.is-bloom .fp-bud { transform: scale(0); }
+.exw--action-start .fp-plant.is-bloom .fp-flower { transform: scale(1) rotate(30deg); transition-duration: 1.4s; }
+.exw--action-start .fp-green { transform-origin: 100px 206px; transition: transform 1.5s ease, filter 1.5s ease; }
+.exw--action-start .fp-plant.is-grow .fp-green { animation: fp-sway 7s ease-in-out infinite; }
+@keyframes fp-sway { 50% { transform: rotate(1.8deg); } }
+
+.exw--action-start .fp-plant.is-paused .fp-green { animation-play-state: paused; }
+
+.exw--action-start .fp-petals { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.exw--action-start .fp-petals i {
+	position: absolute; top: 20%; left: 50%; width: 10px; height: 14px;
+	border-radius: 50% 50% 50% 0; background: var(--c, #f4a6bf);
+	animation: fp-fall var(--d, 2.4s) ease-in forwards;
+}
+@keyframes fp-fall {
+	from { transform: translate(0, 0) rotate(0); opacity: 1; }
+	to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+
+.exw--action-start [hidden] { display: none !important; }
+.exw--action-start .as-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.exw--action-start .as-modes { display: grid; gap: 12px; margin-bottom: 22px; }
+.exw--action-start .as-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; width: 100%; padding: 22px; border: 1px solid #e3e8dd; border-radius: 24px; background: #fff; color: var(--exw-3, #38513b); text-align: left; font: inherit; cursor: pointer; transition: border-color .2s, background-color .2s, transform .2s; }
+.exw--action-start .as-choice__art { display: block; line-height: 0; }
+.exw--action-start .as-choice__art .wash { fill: currentColor; stroke: none; opacity: .08; }
+.exw--action-start .as-choice__art .accent { fill: currentColor; stroke: none; }
+.exw--action-start .as-choice__title { font-size: 19px; font-weight: 700; line-height: 1.25; }
+.exw--action-start .as-choice__text { color: #61685d; font-size: 15px; line-height: 1.5; }
+.exw--action-start .as-choice:focus-visible { outline: 2px solid #749764; outline-offset: 3px; }
+@media (hover: hover) { .exw--action-start .as-choice:hover { border-color: #a4be91; background: #f8faf5; transform: translateY(-2px); } }
+@media (min-width: 600px) { .exw--action-start .as-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .exw--action-start .as-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.exw--action-start .exw-chip[aria-pressed="true"] { background: #e4edda; color: #38513b; border-color: #a4be91; }
+.exw--action-start .as-label { display: block; margin: 16px 0 10px; font-weight: 700; }
+.exw--action-start .as-label span { font-weight: 400; font-size: .85em; }
+.exw--action-start .as-options { margin: 14px 0; }
+.exw--action-start .as-methods { display: grid; gap: 12px; margin: 18px 0; }
+.exw--action-start .as-link { padding: 10px 0; border: 0; background: transparent; color: #53664b; text-decoration: underline; cursor: pointer; }
+.exw--action-start .as-check { display: flex; align-items: center; gap: 10px; margin: 16px 0; }
+.exw--action-start .as-path { position: relative; max-width: 360px; margin: 16px auto 28px; }
+.exw--action-start .as-path svg { display: block; width: 100%; overflow: visible; }
+.exw--action-start .as-path path { fill: none; stroke: #c6d7b8; stroke-width: 5; stroke-linecap: round; }
+.exw--action-start .as-path > svg > circle { fill: #e8e6de; stroke: #c2bfb2; stroke-width: 2; }
+.exw--action-start .as-walker { transform: translate(12px, 40px); transition: transform .8s ease; }
+.exw--action-start .as-walker-dot { fill: #749764; stroke: none; }
+.exw--action-start .as-walker-halo { fill: #b4c6a4; stroke: none; opacity: .25; animation: as-pulse 2.4s ease-in-out infinite; }
+@keyframes as-pulse { 50% { opacity: .5; } }
+.exw--action-start .as-task, .exw--action-start .as-step { margin: 8px 0; text-align: center; overflow-wrap: anywhere; }
+.exw--action-start .as-task { font-weight: 700; }
+.exw--action-start .as-clock { position: relative; width: min(60vw, 220px); margin: 18px auto; }
+.exw--action-start .as-clock svg { width: 100%; transform: rotate(-90deg); }
+.exw--action-start .as-clock circle { fill: none; stroke-width: 6; }
+.exw--action-start .as-guide { stroke: #e9eee4; }
+.exw--action-start .as-progress { stroke: #89a970; stroke-linecap: round; transition: stroke-dashoffset .3s linear; }
+.exw--action-start .as-clock span { position: absolute; inset: 0; display: grid; place-content: center; font-size: clamp(30px, 9vw, 48px); font-variant-numeric: tabular-nums; }
+.exw--action-start .as-clock--plain { width: 100%; height: 64px; }
+.exw--action-start .as-clock--plain svg { visibility: hidden; height: 64px; }
+.exw--action-start .as-message { text-align: center; min-height: 3em; }
+.exw--action-start .as-break-time { font-size: 48px; text-align: center; font-variant-numeric: tabular-nums; }
+.exw--action-start [data-as-past-content] { overflow-wrap: anywhere; }
+.exw--action-start .exw-actions { gap: 12px; }
+@media (max-width: 480px) { .exw--action-start .exw-actions .exw-btn { flex: 1 1 100%; } }

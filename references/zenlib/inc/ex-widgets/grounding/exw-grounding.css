@@ -1,0 +1,26 @@
+.gr-box { padding: 8px 0; text-align: center; }
+.gr-modes { display: grid; gap: 12px; }
+.gr-modes button { display: grid; gap: 6px; padding: 20px; text-align: left; }
+.gr-modes span { font-size: 15px; font-weight: 400; line-height: 1.5; }
+.gr-stage { position: relative; display: grid; place-items: center; width: min(100%, 300px); aspect-ratio: 1; margin: 12px auto 24px; }
+.gr-guide { position: absolute; inset: 4%; border: 1px dashed var(--exw-mid); border-radius: 50%; opacity: .5; }
+.zl-ex-page .gr-stage .gr-tap, .gr-tap { position: absolute; display: grid; place-items: center; inset: 8%; width: 84%; aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; color: var(--exw-accent); background: radial-gradient(circle at 36% 28%, #fff, var(--exw-soft) 75%); transform: scale(var(--gr-scale, 1)); transition: transform .7s ease, background .7s ease; cursor: pointer; touch-action: manipulation; }
+.gr-num { font-size: clamp(68px, 22vw, 100px); line-height: 1; font-weight: 500; }
+.gr-tap:focus-visible { outline: 3px solid var(--exw-accent); outline-offset: 5px; }
+.gr-dots { display: flex; justify-content: center; gap: 10px; min-height: 14px; margin: 0 0 20px; }
+.gr-dots i { width: 10px; height: 10px; border: 1px solid var(--exw-mid); border-radius: 50%; transition: background .3s, transform .3s; }
+.gr-dots i.is-on { background: var(--exw-mid); transform: scale(1.15); }
+.gr-title { margin: 0 0 10px; font-size: 24px; line-height: 1.25; }
+.gr-hint { max-width: 430px; min-height: 4.5em; margin: 0 auto 20px; font-size: 16px; line-height: 1.5; }
+.gr-time { margin: 0 0 12px; font-size: 14px; }
+.gr-actions { max-width: 430px; margin-inline: auto; justify-content: center; }
+.gr-actions [data-gr-skip], .gr-actions [data-gr-end] { width: 100%; }
+.gr-return { position: absolute; inset: 0; display: grid; place-items: center; }
+.gr-return i { position: absolute; width: 70%; height: 70%; border-radius: 42% 58% 54% 46%; border: 2px solid var(--exw-mid); background: color-mix(in srgb, var(--exw-soft) 50%, transparent); animation: gr-presence 7s ease-in-out infinite; }
+.gr-return i:nth-child(2) { width: 52%; height: 52%; animation-delay: -2s; }
+.gr-return i:nth-child(3) { width: 34%; height: 34%; animation-delay: -4s; background: var(--exw-soft); }
+@keyframes gr-presence { 50% { transform: rotate(20deg) scale(.88); border-radius: 55% 45% 43% 57%; } }
+.exw--grounding.is-paused .gr-return i { animation-play-state: paused; }
+.exw-sensory-past { padding: 20px; margin-top: 24px; background: var(--exw-soft); border-radius: 16px; }
+.exw--grounding [hidden], .exw--cocoon [hidden] { display: none !important; }
+

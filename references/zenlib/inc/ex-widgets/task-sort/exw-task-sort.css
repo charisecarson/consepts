@@ -1,0 +1,17 @@
+.ts-hint { margin: -4px 0 8px; }
+.ts-date { display: block; margin-top: 12px; }
+.ts-date .exw-note { display: block; margin: 0 0 6px; }
+.ts-custom { margin-top: 10px; }
+.ts-custom[hidden] { display: none; }
+.ts-time { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ts-time label { display: block; min-width: 0; }
+.ts-time label[hidden] { display: none; }
+.ts-time .exw-note { display: block; margin: 0 0 6px; }
+.ts-time select { min-height: 48px; }
+.th-q small { font-weight: 400; }
+.th-depbox { margin: 0 0 18px; }
+.th-depbox .th-q { margin-bottom: 6px; overflow-wrap: anywhere; }
+.th-depbox .exw-note { margin: 0 0 8px; }
+.th-dep { max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+.th-dep[disabled] { opacity: .35; pointer-events: none; }
+.th-group--later { margin-top: 28px; }

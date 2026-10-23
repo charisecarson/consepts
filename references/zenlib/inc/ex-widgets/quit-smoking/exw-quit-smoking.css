@@ -1,0 +1,32 @@
+.exw--quit-smoking .qs-work { border: 0; padding: 0; margin: 0; min-width: 0; width: 100%; }
+.exw--quit-smoking [hidden] { display: none !important; }
+.exw--quit-smoking .qs-work section:not([hidden]) { animation: qs-enter .4s ease both; }
+.exw--quit-smoking .qs-work h3 { margin: 24px 0 12px; }
+.exw--quit-smoking .qs-modes { display: grid; gap: 12px; margin: 20px 0 0; }
+.exw--quit-smoking .qs-mode { display: grid; grid-template-columns: 40px 1fr; gap: 4px 14px; width: 100%; padding: 18px; text-align: left; font: inherit; color: inherit; background: var(--exw-soft); border: 1px solid transparent; border-radius: 20px; cursor: pointer; transition: transform .2s, border-color .2s; }
+.exw--quit-smoking .qs-mode:hover { border-color: var(--exw-3); }
+.exw--quit-smoking .qs-mode:active { transform: scale(.98); }
+.exw--quit-smoking .qs-mode svg { grid-row: span 2; width: 36px; height: 36px; fill: none; stroke: var(--exw-3); stroke-width: 1.4; }
+.exw--quit-smoking .qs-mode span { font-size: .9rem; line-height: 1.5; }
+.exw--quit-smoking .qs-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.exw--quit-smoking .qs-tabs [aria-pressed="true"], .exw--quit-smoking .sp-scale [aria-pressed="true"] { background: var(--exw-3); border-color: var(--exw-3); color: white; }
+.exw--quit-smoking .qs-breath { position: relative; display: grid; place-items: center; width: min(70vw, 240px); aspect-ratio: 1; margin: 20px auto; }
+.exw--quit-smoking .qs-breath i { position: absolute; inset: 0; border-radius: 50%; background: var(--exw-3); box-shadow: 0 0 0 12px var(--exw-soft); will-change: transform; }
+.exw--quit-smoking .qs-breath span { position: relative; font-family: var(--font_accent); font-size: 1.6rem; font-weight: 700; color: white; }
+.exw--quit-smoking .qs-instruction { text-align: center; min-height: 3em; margin: 20px 0; }
+.exw--quit-smoking .qs-pop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: 100%; max-width: 420px; margin: 0 auto 24px; }
+.exw--quit-smoking .qs-bubble { aspect-ratio: 1; padding: 0; border-radius: 50%; border: 2px solid var(--exw-3); background: var(--exw-soft); cursor: pointer; touch-action: manipulation; transition: transform .15s; }
+.exw--quit-smoking .qs-bubble.is-popped { animation: qs-pop .35s ease forwards; }
+.exw--quit-smoking .qs-squeeze { display: grid; place-items: center; width: 150px; height: 150px; padding: 0; margin: 0 auto 24px; border: 0; border-radius: 50%; background: var(--exw-3); color: white; font: inherit; font-weight: 700; cursor: pointer; user-select: none; touch-action: none; transition: transform .15s ease, background-color .15s; }
+.exw--quit-smoking .qs-squeeze.is-down { transform: scale(.8); background: var(--exw-accent); }
+.exw--quit-smoking .sp-scale { display: flex; flex-wrap: wrap; gap: 6px; }
+.exw--quit-smoking .sp-scale button { flex: 1 0 36px; min-height: 44px; padding: 8px 0; border: 1px solid var(--exw-mid); border-radius: 12px; background: white; color: inherit; font: inherit; cursor: pointer; transition: background-color .2s, transform .2s; }
+.exw--quit-smoking .sp-scale-legend { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: .8rem; }
+.exw--quit-smoking .qs-note { display: block; margin: 24px 0; }
+.exw--quit-smoking .qs-note textarea { display: block; width: 100%; margin-top: 10px; box-sizing: border-box; }
+.exw--quit-smoking .qs-note-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.exw--quit-smoking .qs-status { min-height: 1.5em; }
+.exw--quit-smoking button:focus-visible { outline: 2px solid var(--exw-accent); outline-offset: 4px; }
+@keyframes qs-pop { to { transform: scale(.1); opacity: 0; } }
+@keyframes qs-enter { from { opacity: 0; transform: translateY(8px); } }
+@media (min-width: 600px) { .exw--quit-smoking .qs-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

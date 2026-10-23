@@ -1,0 +1,56 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const { JSDOM } = require('jsdom');
+const base = path.resolve(__dirname, '..');
+const markup = execFileSync(process.env.PHP_BIN || 'php', [path.join(__dirname, 'sensory.test.php'), '--', '--render'], { encoding: 'utf8' });
+const dom = new JSDOM(markup, { url: 'https://zenlib.example/ex/anchors/', runScripts: 'outside-only', pretendToBeVisual: true });
+const w = dom.window, records = [];
+let frame, now = 0, hidden = false, uuid = 0;
+Object.defineProperty(w.document, 'hidden', { get: () => hidden });
+w.performance.now = () => now;
+w.Date.now = () => 1800000000000 + now;
+w.requestAnimationFrame = fn => { frame = fn; return 1; };
+w.EXW = {
+    init: (slug, fn) => fn(w.document.querySelector('[data-exw="' + slug + '"]')),
+    sessionId: () => 'uuid-' + (++uuid),
+    history: () => ({ save: (data, sid) => { records.push({ data, sid }); return Promise.resolve({ durable: true }); } })
+};
+for (const file of ['sensory/session.js', 'anchors/exw-anchors.js']) w.eval(fs.readFileSync(path.join(base, 'inc/ex-widgets', file), 'utf8'));
+const root = w.document.querySelector('[data-exw="anchors"]');
+const q = selector => root.querySelector(selector);
+const tick = seconds => { for (let i = 0; i < seconds; i++) { now += 1000; frame(now); } };
+const visible = value => { hidden = !value; w.document.dispatchEvent(new w.Event('visibilitychange')); };
+q('[data-an-begin]').click();
+assert.equal(q('[data-an-title]').textContent, 'Почувствуй вес');
+assert.equal(q('[data-an-position]').textContent, 'Шаг 1 из 7');
+tick(20); assert.equal(q('[data-an-title]').textContent, 'Заметь температуру');
+q('[data-an-pause]').click(); tick(80);
+assert.equal(q('[data-an-position]').textContent, 'Шаг 2 из 7');
+q('[data-an-pause]').click(); tick(20);
+assert.equal(q('[data-an-position]').textContent, 'Шаг 3 из 7');
+visible(false); tick(80); visible(true); tick(30);
+assert.equal(q('[data-an-position]').textContent, 'Шаг 3 из 7');
+assert.equal(q('[data-an-pause]').textContent, 'Продолжить');
+q('[data-an-pause]').click(); tick(95);
+assert.equal(q('[data-an-run]').hidden, true);
+assert.equal(q('[data-sensory-result]').hidden, false);
+q('[data-relief="some"]').click(); q('[data-sensory-save]').click(); q('[data-sensory-save]').click();
+assert.equal(records.length, 1);
+assert.equal(records[0].data.mode, 'sequence');
+assert.equal(records[0].data.duration, 135);
+q('[data-sensory-again]').click(); q('[data-an-begin]').click(); tick(5);
+root.dispatchEvent(new w.CustomEvent('exw:history-open', { detail: { data: records[0].data } }));
+assert.equal(q('[data-sensory-past]').hidden, false);
+assert.equal(q('[data-an-run]').hidden, false);
+q('[data-an-skip]').click();
+assert.equal(q('[data-an-position]').textContent, 'Шаг 2 из 7');
+w.dispatchEvent(new w.Event('pagehide')); tick(100); w.dispatchEvent(new w.Event('pageshow')); tick(10);
+assert.equal(q('[data-an-position]').textContent, 'Шаг 2 из 7');
+q('[data-an-pause]').click(); tick(3); q('[data-an-end]').click();
+q('[data-relief="skip"]').click(); q('[data-sensory-save]').click();
+assert.equal(records[1].data.duration, 8);
+assert.notEqual(records[1].sid, records[0].sid);
+console.log('PASS anchors: seven automatic steps, exact active duration, pause, hidden page, page restore, skip, early finish, independent history and one save');
+dom.window.close();

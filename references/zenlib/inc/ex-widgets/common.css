@@ -1,0 +1,116 @@
+/* ===== Ex widgets: общее ===== */
+.exw {
+	--exw-accent: var(--blue_1, #1C3A6F);
+	--exw-mid: var(--blue_2, #94A2B5);
+	--exw-3: var(--blue_3, #47669D);
+	--exw-soft: var(--blue_4, #e6f0fb);
+	--exw-bg: var(--bg_1, #f1f2f4);
+	--exw-radius: var(--zl-r-card, 16px);
+	--font_accent: var(--zl-hand, 'Caveat', cursive);
+	position: relative;
+	margin: 6px 0 24px;
+	color: var(--exw-accent);
+	-webkit-tap-highlight-color: transparent;
+}
+.exw *, .exw *::before, .exw *::after { box-sizing: border-box; }
+.exw [hidden], .exw[hidden] { display: none !important; }
+
+.exw-screen { display: none; }
+.exw-screen.is-active { display: block; animation: exw-in .45s ease both; }
+@keyframes exw-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.exw-lead { margin: 0 0 16px; font-size: 16px; line-height: 1.45; }
+.exw-title { margin: 0 0 10px; font-family: var(--zl-font, inherit); font-size: 24px; font-weight: 700; line-height: 1.15; }
+.exw-note { margin: 12px 0 0; font-size: 13px; line-height: 1.4; color: var(--exw-3); }
+.exw-quote { margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--exw-mid); border-radius: 0 12px 12px 0; background: var(--exw-soft); font-size: 16px; font-style: italic; }
+
+.exw-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.exw-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+	min-height: 48px; margin: 0; padding: 12px 22px;
+	border: 0; border-radius: var(--zl-r-btn, 12px);
+	background: var(--exw-accent); color: #fff;
+	font-weight: 600;
+	font: inherit; font-size: 16px; line-height: 1.1;
+	cursor: pointer; touch-action: manipulation;
+	transition: transform .15s, background .2s, opacity .2s;
+}
+.exw-btn:active { transform: scale(.96); }
+.exw-btn--ghost { background: #fff; color: var(--exw-accent); box-shadow: inset 0 0 0 1.5px var(--zl-ink-16, #d9ddec); }
+.exw-btn--link { min-height: 40px; padding: 8px 4px; background: none; color: var(--exw-3); text-decoration: underline; text-underline-offset: 3px; }
+.exw-btn--block { width: 100%; }
+.exw-btn[disabled] { opacity: .4; pointer-events: none; }
+
+.exw-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.exw-chip {
+	min-height: 42px; margin: 0; padding: 9px 15px;
+	border: 1.5px solid var(--zl-ink-16, #d9ddec); border-radius: var(--zl-r-chip, 10px);
+	background: #fff; color: var(--exw-accent);
+	font: inherit; font-size: 15px; line-height: 1.2;
+	cursor: pointer; touch-action: manipulation;
+	transition: background .2s, color .2s, transform .15s;
+}
+.exw-chip:active { transform: scale(.95); }
+.exw-chip.is-on { border-color: var(--exw-accent); background: var(--exw-accent); color: #fff; }
+
+.exw-field {
+	display: block; width: 100%; padding: 13px 14px;
+	border: 1.5px solid var(--zl-ink-16, #d9ddec); border-radius: var(--zl-r-btn, 12px);
+	background: #fff; color: inherit;
+	font: inherit; font-size: 16px; line-height: 1.35;
+	resize: vertical;
+}
+.exw-field:focus { border-color: var(--exw-accent); outline: none; }
+
+.exw-range { display: block; margin: 8px 0 4px; }
+.exw-range input { width: 100%; accent-color: var(--exw-3); }
+.exw-range__row { display: flex; justify-content: space-between; font-size: 13px; color: var(--exw-3); }
+.exw-range__val { font-weight: 700; color: var(--exw-accent); }
+
+.exw-progress { height: 6px; margin-bottom: 18px; border-radius: 3px; background: var(--exw-soft); overflow: hidden; }
+.exw-progress i { display: block; width: 0; height: 100%; border-radius: 3px; background: var(--exw-3); transition: width .4s ease; }
+
+.exw-card { padding: 18px; border-radius: var(--exw-radius); background: #fff; box-shadow: inset 0 0 0 1.5px var(--zl-ink-16, #d9ddec); }
+
+.exw-links { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.exw-links li { padding: 14px 16px; border-radius: var(--zl-r-btn, 12px); background: var(--exw-soft); font-size: 15px; line-height: 1.4; }
+.exw-links b { display: block; margin-bottom: 3px; font-size: 16px; }
+.exw-links a { display: inline-block; margin-top: 6px; color: var(--exw-3); font-weight: 700; }
+
+.exw-page .thumbnail { height: 120px; }
+.exw-reward { margin: 22px 0 0; border-radius: var(--exw-radius); overflow: hidden; animation: exw-reward 1.2s ease both .3s; }
+.exw-reward img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: cover; }
+@keyframes exw-reward { from { opacity: 0; transform: scale(.98); } }
+.exw-about { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--exw-bg, #f1f2f4); }
+.exw-about summary { cursor: pointer; font-size: 16px; font-weight: 700; color: var(--blue_3, #47669D); }
+.exw-about__text { margin-top: 12px; }
+
+.exw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.exw-ambient { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; }
+.exw-ambient__label { font-size: 13px; color: var(--exw-3); }
+.exw-ambient__btn {
+	display: inline-flex; align-items: center; gap: 6px;
+	min-height: 38px; margin: 0; padding: 7px 14px;
+	border: 1.5px solid var(--zl-ink-16, #d9ddec); border-radius: var(--zl-r-chip, 10px);
+	background: transparent; color: var(--exw-3);
+	font: inherit; font-size: 14px; line-height: 1.1;
+	cursor: pointer; touch-action: manipulation;
+	transition: background .2s, color .2s, border-color .2s;
+}
+.exw-ambient__btn i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .5; }
+.exw-ambient__btn.is-on { border-color: var(--exw-accent); background: var(--exw-accent); color: #fff; }
+.exw-ambient__btn.is-on i { opacity: 1; animation: exw-amb-blink 1.6s ease-in-out infinite; }
+@keyframes exw-amb-blink { 50% { opacity: .3; } }
+
+.exw-compare { margin-top: 16px; padding: 16px; border-radius: var(--exw-radius); background: var(--exw-soft); }
+.exw-compare__bar { display: grid; grid-template-columns: 64px 1fr 48px; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 14px; }
+.exw-compare__bar i { display: block; height: 14px; width: 0; border-radius: 7px; background: var(--exw-3); transition: width 1.2s cubic-bezier(.2, .9, .3, 1); }
+.exw-compare__bar i.is-before { background: var(--exw-mid); }
+.exw-compare__bar b { text-align: right; }
+.exw-compare__text { margin: 6px 0 0; font-size: 15px; line-height: 1.4; }
+
+@media (min-width: 600px) {
+	.exw-lead { font-size: 17px; }
+	.exw-title { font-size: 28px; }
+}

@@ -1,0 +1,11 @@
+.ds-card {
+	min-height: 200px; display: flex; align-items: center; justify-content: center;
+	padding: 30px 24px; margin-bottom: 4px;
+	border-radius: 10px; background: #fff;
+	border: 2px solid var(--exw-accent);
+	box-shadow: 4px 4px 0 var(--exw-soft);
+}
+.ds-card.is-in { animation: ds-in .3s ease both; }
+@keyframes ds-in { from { opacity: 0; transform: translateY(8px); } }
+.ds-text { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.35; text-align: center; }
+.ds-now { font-weight: 700; }

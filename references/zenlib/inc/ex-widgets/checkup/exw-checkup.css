@@ -1,0 +1,46 @@
+.ck-q { min-height: 300px; }
+.ck-q h3 { margin: 0 0 16px; font-size: 21px; line-height: 1.25; }
+.ck-q.is-in { animation: ck-in .35s ease both; }
+@keyframes ck-in { from { opacity: 0; transform: translateX(24px); } }
+.ck-opts { display: grid; gap: 10px; }
+.ck-opt {
+	display: flex; align-items: center; gap: 12px;
+	min-height: 54px; margin: 0; padding: 12px 16px;
+	border: 2px solid transparent; border-radius: 16px;
+	background: var(--exw-soft); color: var(--exw-accent);
+	font: inherit; font-size: 16px; line-height: 1.25; text-align: left;
+	cursor: pointer; touch-action: manipulation;
+	transition: border-color .2s, background .2s, transform .15s;
+}
+.ck-opt:active { transform: scale(.98); }
+.ck-opt.is-on { border-color: var(--exw-3); background: #fff; }
+.ck-opt i { flex: 0 0 12px; height: 12px; border-radius: 50%; background: var(--c, var(--exw-mid)); }
+
+.ck-map {
+	position: relative;
+	display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+	aspect-ratio: 1; max-width: 360px; margin: 0 auto 20px;
+	border-radius: var(--exw-radius); overflow: hidden;
+}
+.ck-map span { display: flex; padding: 12px; font-size: 13px; font-weight: 700; color: #1C3A6Fb0; }
+.ck-q1 { background: linear-gradient(135deg, #f8c9c0, #fbe0d8); }
+.ck-q2 { justify-content: flex-end; background: linear-gradient(225deg, #fbe7a6, #fdf1cf); }
+.ck-q3 { align-items: flex-end; background: linear-gradient(45deg, #bcd2f3, #dce8fa); }
+.ck-q4 { align-items: flex-end; justify-content: flex-end; background: linear-gradient(315deg, #c4e8cf, #e2f4e7); }
+.ck-dot {
+	position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px;
+	border: 4px solid #fff; border-radius: 50%; background: var(--exw-accent);
+	box-shadow: 0 0 0 6px #1C3A6F26, 0 4px 12px #1d293d40;
+	transition: left 1.4s cubic-bezier(.2, .9, .3, 1.2), top 1.4s cubic-bezier(.2, .9, .3, 1.2);
+	animation: ck-pulse 2.4s ease-in-out infinite;
+}
+@keyframes ck-pulse { 50% { box-shadow: 0 0 0 14px #1C3A6F10, 0 4px 12px #1d293d40; } }
+.ck-axis { position: absolute; font-size: 11px; font-style: normal; color: #1C3A6F80; }
+.ck-axis--x { left: 50%; bottom: 4px; transform: translateX(-50%); }
+.ck-axis--y { left: 2px; top: 50%; transform: rotate(-90deg) translateX(50%); transform-origin: left top; }
+
+.ck-result h3 { margin: 0 0 6px; font-family: var(--font_accent); font-size: 34px; line-height: 1; }
+.ck-result > p { margin: 0 0 14px; font-size: 16px; line-height: 1.45; }
+.ck-result h4 { margin: 20px 0 10px; font-size: 16px; }
+.ck-result .exw-links li { animation: exw-in .4s ease both; }
+.ck-care { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: #fbe4e4; font-size: 15px; line-height: 1.45; }

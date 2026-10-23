@@ -1,0 +1,105 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const { JSDOM } = require('jsdom');
+const base = path.resolve(__dirname, '..');
+const markup = execFileSync(process.env.PHP_BIN || 'php', [path.join(__dirname, 'three-scenarios.test.php'), '--', '--render'], { encoding: 'utf8' });
+assert.ok(markup.includes('data-ts-form'), markup);
+const dom = new JSDOM(markup, { url: 'https://zenlib.example/ex/3-varianta-razvitiya-sobytij/', runScripts: 'outside-only', pretendToBeVisual: true });
+const w = dom.window, rows = [], calls = [];
+let now = 0, hidden = false, owner = 42, fail = false, offline = false;
+w.performance.now = () => now;
+w.Date.now = () => Date.now() + now;
+Object.defineProperty(w.document, 'hidden', { get: () => hidden });
+w.HTMLElement.prototype.scrollIntoView = function () {};
+w.EXW_HISTORY = { ajax: '/ajax', practice: 688, login: '/login' };
+w.fetch = async (url, options) => {
+ const form = options.body, action = form.get('action'); calls.push({ action, sid: form.get('sid') });
+ if (offline) throw Error('offline');
+ let data;
+ if (action === 'exw_history_bootstrap') data = { auth: !!owner, user: owner, nonce: 'test', practice: 688, selected: false };
+ else if (action === 'exw_history_list') { const own = rows.filter(item => item.user === owner); data = { items: own, total: own.length, more: false }; }
+ else if (action === 'exw_history_save') {
+  let item = rows.find(item => item.sid === form.get('sid') && item.user === owner);
+  if (!item) { item = { id: rows.length + 1, sid: form.get('sid'), user: owner, date: '9 октября 2026', data: JSON.parse(form.get('data')) }; rows.push(item); }
+  if (fail) { fail = false; throw Error('lost response'); }
+  data = { id: item.id };
+ } else if (action === 'exw_history_select') data = { selected: form.get('selected') === '1' };
+ else throw Error(action);
+ return { ok: true, json: async () => ({ success: true, data }) };
+};
+for (const file of ['common.js', 'history.js', 'three-scenarios/exw-three-scenarios.js']) w.eval(fs.readFileSync(path.join(base, 'inc/ex-widgets', file), 'utf8'));
+w.document.dispatchEvent(new w.Event('DOMContentLoaded'));
+const root = w.document.querySelector('[data-exw]');
+const q = selector => root.querySelector(selector);
+const click = selector => { const el = q(selector); assert.ok(el, selector); el.click(); };
+const input = (key, value) => { const el = q('[data-ts-field="' + key + '"]'); el.value = value; el.dispatchEvent(new w.Event('input', { bubbles: true })); };
+const next = () => q('[data-ts-form]').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+const advance = seconds => { now += seconds * 1000; };
+const visible = value => { hidden = !value; w.document.dispatchEvent(new w.Event('visibilitychange')); };
+const wait = () => new Promise(resolve => setTimeout(resolve, 70));
+const screen = name => q('[data-screen="' + name + '"]').classList.contains('is-active');
+(async () => {
+ await wait();
+ assert.ok(screen('situation')); assert.equal(q('[data-ts-recap]').hidden, true); assert.equal(q('.ts-hint'), null);
+ assert.equal(q('[data-ts-form]').firstElementChild, q('[data-ts-fork]')); assert.equal(q('[data-ts-fork]').nextElementSibling, q('[data-ts-recap]'));
+ assert.deepEqual(Array.from(root.querySelectorAll('[data-screen]')).map(n => n.dataset.screen), ['situation', 'worst', 'actions', 'best', 'real', 'result']);
+ assert.match(q('[data-ts-field="support"]').previousElementSibling.textContent, /Кто или что/);
+ assert.equal(q('[data-ts-field="worstFactors"]').previousElementSibling.textContent, 'Что может привести к такому результату?');
+ assert.equal(q('[data-ts-field="now"]').closest('[data-screen]').dataset.screen, 'real');
+ assert.equal(q('[data-ts-field="now"]').closest('[data-ts-middle]'), null);
+ assert.equal(q('[data-ts-field="real"]').closest('.ts-field').nextElementSibling, q('[data-ts-field="now"]').closest('.ts-field'));
+ assert.equal(root.querySelectorAll('[data-ts-middle]').length, 2);
+ for (const key of ['probabilityWorst', 'probabilityBest', 'probabilityReal']) assert.equal(q('[data-ts-field="' + key + '"]').value, '');
+ assert.equal(root.querySelectorAll('[data-ts-mark][aria-pressed="true"]').length, 0);
+ next(); assert.equal(q('[data-ts-error="about"]').hidden, false); assert.ok(screen('situation'));
+ input('about', 'Встреча <img src=x>'); advance(10); next(); assert.ok(screen('worst')); assert.equal(q('[data-ts-recap]').hidden, false); assert.equal(q('[data-ts-recap] img'), null);
+ next(); assert.ok(screen('worst')); input('worst', 'Не справлюсь'); input('worstFactors', 'Не подготовлюсь <script>bad()</script>');
+ input('probabilityWorst', '101'); next(); assert.ok(screen('worst')); assert.equal(q('[data-ts-error="probabilityWorst"]').hidden, false);
+ click('[data-ts-unknown="probabilityWorst"]'); next(); assert.ok(screen('actions'));
+ input('support', 'Попрошу помощь'); next(); assert.ok(screen('best'));
+ next(); assert.ok(screen('best')); input('best', 'Всё получится'); input('bestFactors', 'Подготовлюсь');
+ input('probabilityBest', '-1'); next(); assert.ok(screen('best')); input('probabilityBest', '25.5'); next(); assert.ok(screen('best'));
+ click('[data-ts-mark="0"][data-ts-probability="probabilityBest"]');
+ advance(20); visible(false); advance(100); visible(true); advance(5); click('[data-ts-back]'); assert.ok(screen('actions')); click('[data-ts-back]'); assert.ok(screen('worst'));
+ click('[data-ts-mark="100"][data-ts-probability="probabilityWorst"]'); next(); next(); assert.equal(q('[data-ts-field="best"]').value, 'Всё получится'); advance(10); next(); assert.ok(screen('real'));
+ assert.equal(q('[data-ts-middle]').hidden, true); assert.equal(q('[data-ts-field="real"]').disabled, true); assert.equal(q('[data-ts-field="now"]').disabled, false);
+ next(); assert.ok(screen('real')); assert.equal(q('[data-ts-choice-error]').hidden, false);
+ click('[data-ts-choice="real"]'); assert.equal(q('[data-ts-middle]').hidden, false); next(); assert.ok(screen('real')); assert.equal(q('[data-ts-error="real"]').hidden, false); input('now', 'Подготовлю вопросы');
+ input('real', 'Часть получится'); input('probabilityReal', '101'); next(); assert.ok(screen('real'));
+ click('[data-ts-mark="75"][data-ts-probability="probabilityReal"]');
+ click('[data-ts-choice="worst"]'); assert.equal(q('[data-ts-middle]').hidden, true); assert.equal(q('[data-ts-fork]').dataset.tsFork, 'worst');
+ click('[data-ts-choice="real"]'); assert.equal(q('[data-ts-field="real"]').value, 'Часть получится'); assert.equal(q('[data-ts-field="probabilityReal"]').value, '75'); next();
+ assert.ok(screen('result')); assert.equal(q('[data-ts-result] script'), null); assert.equal(q('[data-ts-result] img'), null); assert.equal(q('[data-ts-result] .ts-compare'), null);
+ assert.ok(q('[data-ts-result]').textContent.includes('Средний · 75%')); assert.ok(q('[data-ts-result]').textContent.includes('100%')); assert.ok(q('[data-ts-result]').textContent.includes('0%')); assert.equal(q('[data-ts-result] .is-selected').classList.contains('ts-scenario--real'), true);
+ click('[data-ts-edit]'); assert.ok(screen('real')); input('now', 'Исправленный шаг'); next(); fail = true; click('[data-ts-save]'); click('[data-ts-save]'); await wait();
+ assert.equal(rows.length, 1); const first = rows[0]; assert.equal(first.data.schema, 3); assert.equal(first.data.duration, 45); assert.equal(first.data.state.now, 'Исправленный шаг'); assert.equal(first.data.state.selectedScenario, 'real'); assert.equal(first.data.state.probabilityWorst, 100); assert.equal(first.data.state.probabilityBest, 0); assert.equal(first.data.state.probabilityReal, 75);
+ assert.equal(first.data.state.worstFactors, 'Не подготовлюсь <script>bad()</script>'); assert.equal(first.data.state.bestFactors, 'Подготовлюсь');
+ w.dispatchEvent(new w.Event('online')); await wait(); assert.equal(rows.length, 1); assert.equal(calls.filter(call => call.action === 'exw_history_save' && call.sid === first.sid).length, 2); assert.match(q('[data-ts-status]').textContent, /сохранён/); assert.equal(q('[data-ts-edit]').disabled, true); assert.match(q('[data-history-list]').textContent, /Средний · 75%/);
+ click('[data-ts-again]'); input('about', 'Вторая ситуация'); next(); input('worst', 'Плохо'); next();
+ click('[data-history-list] button'); assert.equal(q('[data-ts-past]').hidden, false); assert.equal(q('[data-ts-form]').hidden, true); advance(90); assert.equal(q('[data-ts-past-result] img'), null); click('[data-ts-past-close]'); assert.equal(q('[data-ts-form]').hidden, false); assert.ok(screen('actions')); assert.equal(q('[data-ts-field="about"]').value, 'Вторая ситуация');
+ const legacy = { schema: 1, widget: 'three-scenarios', state: { about: 'Старый разбор', worst: 'Худший', best: 'Лучший', real: 'Средний', facts: 'Старые факты', now: 'Действие', support: 'Опора', probabilityBefore: 100, probabilityAfter: 25 } };
+ root.dispatchEvent(new w.CustomEvent('exw:history-open', { detail: { data: legacy, date: '8 октября 2026' } }));
+ assert.ok(q('[data-ts-past-result] .ts-compare').textContent.includes('25%')); assert.ok(q('[data-ts-past-result]').textContent.includes('Старые факты')); assert.equal(q('[data-ts-past-result] .ts-scenario-probability'), null); click('[data-ts-past-close]');
+ const legacy2 = { schema: 2, widget: 'three-scenarios', state: { ...first.data.state } }; delete legacy2.state.selectedScenario;
+ root.dispatchEvent(new w.CustomEvent('exw:history-open', { detail: { data: legacy2, date: '8 октября 2026' } })); assert.equal(q('[data-ts-past-result] .ts-selected'), null); assert.equal(q('[data-ts-past-result]').querySelectorAll('.ts-scenario').length, 3); assert.match(q('[data-ts-past-result]').textContent, /Часть получится/); click('[data-ts-past-close]');
+ next(); input('best', 'Хорошо'); advance(5); w.dispatchEvent(new w.Event('pagehide')); visible(false); advance(100); visible(true); advance(5); w.dispatchEvent(new w.PageTransitionEvent('pageshow', { persisted: true })); await wait(); next();
+ click('[data-ts-choice="real"]'); input('real', 'Скрытый черновик'); input('probabilityReal', '101'); click('[data-ts-choice="worst"]'); next(); assert.ok(screen('result')); assert.equal(q('[data-ts-result]').textContent.includes('Скрытый черновик'), false); assert.equal(q('[data-ts-result]').querySelectorAll('.ts-scenario').length, 2); click('[data-ts-save]'); await wait();
+ assert.equal(rows.length, 2); assert.equal(rows[1].data.duration, 5); assert.equal(rows[1].data.state.selectedScenario, 'worst'); assert.equal(rows[1].data.state.real, ''); assert.equal(rows[1].data.state.probabilityReal, null); assert.match(q('[data-history-list]').textContent, /Худший · без оценки/);
+ for (const [choice, mark, label] of [['worst', '100', 'Худший'], ['best', '0', 'Лучший']]) {
+  click('[data-ts-again]'); input('about', 'Проверка выбора'); next(); input('worst', 'Плохо'); click('[data-ts-mark="100"][data-ts-probability="probabilityWorst"]'); next(); next(); input('best', 'Хорошо'); click('[data-ts-mark="0"][data-ts-probability="probabilityBest"]'); next(); click('[data-ts-choice="' + choice + '"]'); input('now', 'Действие для ' + choice); assert.equal(q('[data-ts-field="now"]').disabled, false); next(); assert.match(q('[data-ts-result] .ts-selected').textContent, new RegExp(label + ' · ' + mark + '%')); click('[data-ts-save]'); await wait(); assert.ok(q('[data-history-list]').textContent.includes(label + ' · ' + mark + '%')); assert.equal(rows.at(-1).data.state.now, 'Действие для ' + choice);
+ }
+ assert.equal(rows.length, 4);
+ click('[data-ts-again]'); input('about', 'Текст прежнего аккаунта'); owner = 43; click('[data-history-refresh]'); await wait(); assert.equal(q('[data-history-list]').children.length, 0); assert.equal(q('[data-ts-field="about"]').value, ''); assert.equal(q('[data-ts-result]').children.length, 0); assert.equal(q('[data-ts-past-result]').children.length, 0); assert.equal(root.querySelectorAll('[data-ts-choice]:checked').length, 0);
+ input('about', 'Новая попытка'); next(); input('worst', 'Плохо'); next(); next(); input('best', 'Хорошо'); next(); click('[data-ts-choice="best"]'); next(); click('[data-ts-save]'); await wait(); assert.equal(rows.length, 4); assert.equal(w.localStorage.length, 0);
+ const guest = new JSDOM(markup, { url: 'https://zenlib.example/ex/test/', runScripts: 'outside-only' }); const gw = guest.window; let guestSaves = 0;
+ gw.HTMLElement.prototype.scrollIntoView = function () {}; gw.EXW_HISTORY = { ajax: '/ajax', practice: 688, login: '/login' };
+ gw.fetch = async (url, options) => { if (options.body.get('action') === 'exw_history_save') guestSaves++; return { ok: true, json: async () => ({ success: true, data: { auth: false, user: 0, practice: 688 } }) }; };
+ for (const file of ['common.js', 'history.js', 'three-scenarios/exw-three-scenarios.js']) gw.eval(fs.readFileSync(path.join(base, 'inc/ex-widgets', file), 'utf8'));
+ gw.document.dispatchEvent(new gw.Event('DOMContentLoaded')); await wait(); const guestForm = gw.document.querySelector('[data-ts-form]');
+ for (const [key, text] of [['about', 'Гостевая ситуация'], ['worst', 'Плохо'], ['best', 'Хорошо']]) { const field = guestForm.querySelector('[data-ts-field="' + key + '"]'); field.value = text; field.dispatchEvent(new gw.Event('input')); }
+ guestForm.querySelector('[data-ts-choice="best"]').click(); for (let i = 0; i < 5; i++) guestForm.dispatchEvent(new gw.Event('submit', { cancelable: true })); guestForm.querySelector('[data-ts-save]').click(); await wait();
+ assert.equal(guestSaves, 0); assert.match(guestForm.querySelector('[data-ts-status]').textContent, /Войди/); guest.window.close();
+ console.log('PASS three-scenarios DOM: header/order, all choices, conditional middle/rating, draft retention/omission, selected history badges, schemas 1/2, UUID retry, timing/bfcache and privacy'); dom.window.close();
+})().catch(error => { console.error(error); dom.window.close(); process.exitCode = 1; });

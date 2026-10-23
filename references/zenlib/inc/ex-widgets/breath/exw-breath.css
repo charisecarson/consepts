@@ -1,0 +1,74 @@
+.exw--breath .zbr {
+	--br-color: color-mix(in srgb, var(--a6, #b67e91) 75%, var(--d2, #33453f));
+	--br-light: color-mix(in srgb, var(--br-color) 35%, #fff);
+	--br-wash: color-mix(in srgb, var(--br-color) 12%, #fff);
+	--br-button: color-mix(in srgb, var(--a3, #a6b49e) 65%, var(--d1, #1d2a27));
+	--br-button-wash: color-mix(in srgb, var(--br-button) 12%, #fff);
+	--br-muted: var(--d3, #4e635e);
+	max-width: 620px;
+	margin: 0 auto;
+	color: var(--d1, #1d2a27);
+	font: 400 16px/1.4 var(--zl-font);
+}
+[data-palette="sage"] .exw--breath .zbr { --br-color: #b67e91; }
+.exw--breath .zbr * { box-sizing: border-box; }
+.exw--breath .zbr [hidden] { display: none !important; }
+.exw--breath .zbr button { font: inherit; cursor: pointer; border: 0; box-shadow: none; text-transform: none; min-height: 44px; transition: background-color .2s, color .2s, transform .2s; }
+.exw--breath .zbr button:focus-visible { outline: 2px solid var(--d2); outline-offset: 3px; }
+.exw--breath .zbr button:hover { filter: brightness(.97); }
+.exw--breath .zbr-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-height: 64px; margin: 0 0 20px; }
+.exw--breath .zbr-head > div { min-width: 0; }
+.exw--breath .zbr-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.exw--breath .zbr h2 { margin: 0; font: 500 22px/1.2 var(--zl-font); color: inherit; overflow-wrap: anywhere; }
+.exw--breath .zbr-sub { margin: 5px 0 0; font-size: 14px; line-height: 1.35; color: var(--br-muted); }
+.exw--breath .zbr-badge { display: inline-flex; width: max-content; padding: 3px 8px; border-radius: 6px; background: var(--br-wash); color: var(--d2); font: 500 12px/1.2 var(--zl-font); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.exw--breath .zbr-icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 11px; border-radius: 12px; background: var(--br-button-wash); color: var(--br-button); }
+.exw--breath .zbr button svg { width: 22px; height: 22px; }
+.exw--breath .zbr-head .zbr-icon { background: var(--br-wash); color: var(--br-color); }
+.exw--breath .zbr-views { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.exw--breath .zbr-views button { width: 100%; background: var(--br-wash); color: var(--br-color); }
+.exw--breath .zbr-views button[aria-pressed="true"] { background: var(--br-color); color: #fff; }
+.exw--breath .zbr-stage { background: #fff; display: grid; place-items: center; padding: 8px; margin: 12px auto 0; max-width: 330px; }
+.exw--breath .zbr-stage > svg { width: 100%; height: auto; aspect-ratio: 1; overflow: visible; }
+.exw--breath .zbr-phase { display: grid; gap: 7px; text-align: center; margin: 5px 0 0; }
+.exw--breath .zbr-phase strong { font: 500 20px/1.25 var(--zl-font); }
+.exw--breath .zbr-phase b { font: 500 40px/1.05 var(--zl-font); font-variant-numeric: tabular-nums; min-height: 42px; }
+.exw--breath .zbr-phase p { margin: 1px auto 0; max-width: 360px; min-height: 40px; color: var(--br-muted); font: 400 14px/1.4 var(--zl-font); }
+.exw--breath .zbr-progress { margin: 17px 0 0; height: 6px; border-radius: 6px; overflow: hidden; background: var(--br-button-wash); }
+.exw--breath .zbr-progress i { display: block; width: 0; height: 100%; background: var(--br-button); }
+.exw--breath .zbr-time { margin: 8px 0 18px; text-align: center; font: 400 13px/1.3 var(--zl-font); color: var(--br-muted); font-variant-numeric: tabular-nums; }
+.exw--breath .zbr-controls { display: grid; grid-template-columns: 1fr 66px 1fr; align-items: center; gap: 10px; }
+.exw--breath [data-br-vibrate] { justify-self: end; }
+.exw--breath .zbr-controls [aria-pressed="true"] { color: #fff; background: var(--br-button); }
+.exw--breath .zbr-play { width: 66px; height: 66px; display: grid; place-items: center; padding: 18px; border-radius: 50%; background: var(--br-button); color: #fff; }
+.exw--breath .zbr-play svg { width: 26px !important; height: 26px !important; fill: currentColor; }
+.exw--breath .zbr-end { display: flex; justify-content: center; margin-top: 13px; }
+.exw--breath .zbr-text { padding: 8px 12px; background: transparent; color: var(--d2); font-size: 14px !important; border-radius: 12px; }
+.exw--breath .zbr-status { margin: 6px 0 0; font: 400 13px/1.4 var(--zl-font); text-align: center; }
+.exw--breath .zbr-settings { padding: 0; }
+.exw--breath .zbr-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.exw--breath .zbr-filters button { padding: 8px 12px; border-radius: 10px; background: var(--br-button-wash); color: var(--br-button); font-size: 13px; line-height: 1.3; }
+.exw--breath .zbr-filters [aria-pressed="true"] { background: var(--br-button); color: #fff; }
+.exw--breath .zbr-settings h3 { margin: 24px 0 12px; font: 500 16px/1.3 var(--zl-font); }
+.exw--breath .zbr-techniques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.exw--breath .zbr-techniques button { display: grid; align-content: start; justify-items: start; gap: 8px; padding: 16px 14px; border-radius: 14px; text-align: left; background: var(--br-button-wash); color: var(--d1); }
+.exw--breath .zbr-techniques b { font: 500 15px/1.3 var(--zl-font); overflow-wrap: anywhere; }
+.exw--breath .zbr-techniques span:not(.zbr-badge) { font: 400 13px/1.4 var(--zl-font); }
+.exw--breath .zbr-techniques [aria-pressed="true"] { background: var(--br-button); color: #fff; }
+.exw--breath .zbr-techniques .zbr-badge { background: #ffffff99; color: inherit; font-size: 11px; }
+.exw--breath .zbr-techniques [aria-pressed="true"] .zbr-badge { background: #ffffff26; }
+.exw--breath .zbr-music { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.exw--breath .zbr-music button { display: grid; justify-items: center; align-content: center; gap: 8px; padding: 14px 6px; border-radius: 12px; background: var(--br-button-wash); color: var(--br-button); font-size: 12px; }
+.exw--breath .zbr-music [aria-pressed="true"] { background: var(--br-button); color: #fff; }
+.exw--breath .zbr-return { margin-top: 24px; padding: 12px 20px; border-radius: 13px; background: var(--br-button); color: #fff; }
+.exw--breath .zbr-settings > .zbr-return { width: 100%; }
+.exw--breath .zbr-result { padding: 12px 8px; }
+.exw--breath .zbr-result p { font: 400 15px/1.45 var(--zl-font); }
+@media (max-width: 540px) {
+	.exw--breath .zbr-music { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.exw--breath .zbr h2 { font-size: 20px; }
+	.exw--breath .zbr-stage { max-width: 285px; }
+}
+@media (max-width: 480px) {
+	.exw--breath .zbr-techniques { grid-template-columns: 1fr; }
+}

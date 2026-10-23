@@ -1,0 +1,61 @@
+.exw--three-scenarios .ts-field { margin: 24px 0; min-width: 0; }
+.exw--three-scenarios .ts-field > label:not(.exw-sr), .exw--three-scenarios legend { display: block; margin-bottom: 8px; padding: 0; font-size: 17px; font-weight: 600; }
+.exw--three-scenarios .exw-field { transition: background .2s; }
+.exw--three-scenarios .exw-field:focus { border-color: var(--zl-ink-16, #d9ddec); outline: 2px solid var(--exw-mid); outline-offset: 2px; box-shadow: none; background: var(--exw-soft); }
+.exw--three-scenarios .ts-step { margin: 0 0 8px; color: var(--exw-3); font-size: 13px; }
+.exw--three-scenarios .ts-nav [data-ts-next] { flex: 1; }
+.exw--three-scenarios .ts-error { color: var(--zl-red-ink, #9a334e); font-size: 14px; }
+.exw--three-scenarios [aria-invalid="true"] { border-color: var(--zl-red-ink, #9a334e); }
+.exw--three-scenarios .ts-probability { margin: 24px 0; padding: 16px; min-width: 0; border: 0; border-radius: var(--exw-radius); background: var(--exw-soft); }
+.exw--three-scenarios .ts-probability legend { float: left; width: 100%; }
+.exw--three-scenarios .ts-probability legend + * { clear: both; }
+.exw--three-scenarios .ts-number { display: flex; align-items: center; gap: 8px; margin: 10px 0; width: 125px; font-weight: 600; }
+.exw--three-scenarios .ts-probability-row { min-width: 0; }
+.exw--three-scenarios .ts-number input { min-width: 0; width: 100%; font-size: 20px; }
+.exw--three-scenarios .ts-marks { display: flex; flex-wrap: wrap; gap: 6px; }
+.exw--three-scenarios .ts-marks button { padding: 8px 10px; min-height: 44px; font-size: 14px; }
+.exw--three-scenarios .ts-recap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.exw--three-scenarios .ts-recap { margin: 0 0 20px; padding: 14px 16px; border-radius: var(--exw-radius); background: var(--exw-soft); font-weight: 700; font-style: normal; border-left: 0; }
+.exw--three-scenarios .ts-fork { width: min(100%, 240px); margin: 14px auto 18px; }
+.exw--three-scenarios .ts-fork svg { width: 100%; height: auto; overflow: visible; }
+.exw--three-scenarios .ts-fork path { fill: none; stroke: var(--exw-mid); stroke-width: 3; stroke-linecap: round; transition: stroke .4s, opacity .4s; }
+.exw--three-scenarios .ts-fork circle { fill: var(--exw-mid); }
+.exw--three-scenarios .ts-branch { opacity: .45; }
+.exw--three-scenarios :is([data-ts-fork="all"] .ts-branch, [data-ts-fork="worst"] .ts-branch--worst, [data-ts-fork="best"] .ts-branch--best, [data-ts-fork="real"] .ts-branch--real) { stroke: var(--exw-accent); opacity: 1; stroke-dasharray: 5 8; animation: ts-path 3s linear infinite; }
+@keyframes ts-path { to { stroke-dashoffset: -26; } }
+.exw--three-scenarios .ts-trio { display: grid; gap: 12px; margin: 18px 0; }
+.exw--three-scenarios .ts-scenario { min-width: 0; padding: 16px; border-radius: var(--exw-radius); background: color-mix(in srgb, var(--exw-soft) 55%, #fff); }
+.exw--three-scenarios .ts-scenario.is-selected, .exw--three-scenarios .ts-trio--legacy .ts-scenario--real { background: var(--exw-soft); box-shadow: inset 0 0 0 2px var(--exw-mid); }
+.exw--three-scenarios :is(.ts-detail, .ts-situation) { margin: 18px 0; }
+.exw--three-scenarios :is(.ts-detail, .ts-situation, .ts-scenario, .ts-factors) h3, .exw--three-scenarios .ts-compare-title { margin: 0 0 8px; font-size: 16px; }
+.exw--three-scenarios :is(.ts-detail, .ts-situation, .ts-scenario, .ts-factors) p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.exw--three-scenarios .ts-scenario p { font-weight: 600; }
+.exw--three-scenarios .ts-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 10px 0 24px; padding: 16px; border-radius: var(--exw-radius); background: var(--exw-bg); }
+.exw--three-scenarios .ts-compare :is(small, strong) { display: block; }
+.exw--three-scenarios .ts-compare strong { margin-top: 6px; font-size: 22px; }
+.exw--three-scenarios .ts-past { scroll-margin-top: 24px; animation: exw-in .4s ease both; }
+.exw--three-scenarios .exw-history__item { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; gap: 12px; }
+.exw--three-scenarios .ts-history-text { min-width: 0; }
+.exw--three-scenarios .ts-history-text strong { overflow-wrap: anywhere; white-space: pre-wrap; }
+.exw--three-scenarios .ts-history-text small { display: block; margin-top: 6px; color: var(--exw-3); font-size: 12px; }
+.exw--three-scenarios .ts-history-compare { padding: 7px 10px; border-radius: var(--zl-r-chip, 10px); background: var(--exw-soft); font-size: 12px; line-height: 1.5; }
+.exw--three-scenarios .ts-history-compare span { display: block; }
+.exw--three-scenarios button:focus-visible { outline: 2px solid var(--exw-3); outline-offset: 3px; }
+@media (min-width: 760px) { .exw--three-scenarios .ts-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.exw--three-scenarios .ts-scenario-probability { display: block; margin-top: 12px; color: var(--exw-3); }
+.exw--three-scenarios .ts-factors { margin-top: 16px; }
+.exw--three-scenarios .ts-factors h3 { font-size: 14px; }
+.exw--three-scenarios .ts-factors p { font-size: 14px; font-weight: 400; }
+@media (min-width: 760px) {
+	.exw--three-scenarios .ts-probability-row { display: flex; align-items: center; gap: 16px; }
+	.exw--three-scenarios .ts-number { flex: 0 0 125px; }
+	.exw--three-scenarios .ts-marks { flex-wrap: nowrap; }
+}
+
+.exw--three-scenarios .ts-choices { margin: 20px 0; padding: 0; min-width: 0; border: 0; }
+.exw--three-scenarios .ts-choices label { cursor: pointer; }
+.exw--three-scenarios .ts-choices label:focus-within { outline: 2px solid var(--exw-3); outline-offset: 3px; }
+.exw--three-scenarios .ts-selected { margin: 18px 0; padding: 16px; border-radius: var(--exw-radius); background: var(--exw-soft); }
+.exw--three-scenarios .ts-selected h3 { margin: 0 0 8px; font-size: 16px; }
+.exw--three-scenarios .ts-selected p { margin: 0; font-weight: 600; }
+@media (min-width: 760px) { .exw--three-scenarios .ts-trio--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

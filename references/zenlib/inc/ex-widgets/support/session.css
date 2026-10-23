@@ -1,0 +1,56 @@
+.exw--self-compassion, .exw--guilt-compass {
+	--sp-ink: var(--exw-accent);
+	--sp-soft: color-mix(in srgb, var(--exw-accent) 65%, white);
+	--sp-line: color-mix(in srgb, var(--exw-accent) 22%, white);
+	--sp-accent: var(--exw-3);
+	--sp-paper: #fff;
+}
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-work { border: 0; padding: 0; margin: 0; min-width: 0; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-work:disabled { opacity: 1; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-work:disabled button { cursor: default; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-screen { animation: sp-screen-in .45s ease both; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-screen h2 { margin: 14px 0; font-size: clamp(1.6rem, 5vw, 2.1rem); line-height: 1.2; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-screen h3 { margin: 24px 0 12px; font-size: 1.05rem; line-height: 1.4; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-screen .exw-field { margin: 12px 0 0; padding: 16px 18px; border-radius: 20px; line-height: 1.6; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-screen .exw-field:focus { border-color: var(--sp-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sp-accent) 22%, transparent); }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-period { margin: 18px 0 0; color: var(--sp-soft); font-size: .88rem; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-status { min-height: 1.4em; margin: 12px 0 0; font-size: .9rem; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-saved { margin: 0 0 22px; padding: 16px 18px; border: 1px solid var(--sp-line); border-radius: 20px; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-saved summary { cursor: pointer; font-weight: 600; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-saved-phrase { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--sp-line); white-space: pre-wrap; }
+.exw--self-compassion .sp-scale, .exw--guilt-compass .sp-scale { display: flex; flex-wrap: wrap; gap: 6px; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-scale button { flex: 1 0 36px; min-height: 42px; border-radius: 12px; border: 1px solid var(--sp-line); background: white; color: var(--sp-ink); font: inherit; cursor: pointer; transition: background-color .25s, border-color .25s, transform .2s; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-scale button[aria-pressed="true"] { background: var(--sp-accent); border-color: var(--sp-accent); color: white; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-scale button:active { transform: scale(.96); }
+:is(.exw--self-compassion, .exw--guilt-compass) .sp-scale-legend { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: .8rem; color: var(--sp-soft); }
+:is(.exw--self-compassion, .exw--guilt-compass) .hint-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+:is(.exw--self-compassion, .exw--guilt-compass) .hint-chip { text-align: left; padding: 9px 14px; border-radius: 16px; border: 1px dashed var(--sp-line); background: transparent; color: inherit; font: inherit; font-size: .92rem; line-height: 1.35; cursor: pointer; transition: border-color .3s, background-color .3s, opacity .3s; }
+:is(.exw--self-compassion, .exw--guilt-compass) .hint-chip:hover { border-color: var(--sp-ink); }
+:is(.exw--self-compassion, .exw--guilt-compass) .hint-chip.used { opacity: .5; border-style: solid; }
+:is(.exw--self-compassion, .exw--guilt-compass) .critic-quote { margin: 8px 0 20px; padding: 14px 18px; border-left: 2px solid var(--sp-line); color: var(--sp-soft); font-style: italic; font-size: 1.2rem; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+:is(.exw--self-compassion, .exw--guilt-compass) .kind-card { margin: 18px 0 0; padding: 30px 26px; border-radius: 26px; background: var(--sp-accent); color: white; animation: sp-kind-in 2.4s ease both; }
+:is(.exw--self-compassion, .exw--guilt-compass) .kind-card p { margin: 0; font-size: 1.45rem; font-weight: 500; line-height: 1.3; white-space: pre-wrap; overflow-wrap: anywhere; }
+:is(.exw--self-compassion, .exw--guilt-compass) .rise { animation: sp-screen-in .7s ease both; }
+:is(.exw--self-compassion, .exw--guilt-compass) .sit-line { margin: 10px 0 0; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--sp-accent) 9%, white); color: var(--sp-soft); font-size: .92rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.exw--guilt-compass .compass { width: min(62vw, 240px); margin: 6px auto 18px; }
+:is(.exw--self-compassion, .exw--guilt-compass) .compass svg { width: 100%; overflow: visible; }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-ring { fill: none; stroke: var(--sp-line); stroke-width: 1; }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-ring-in { stroke-dasharray: 2 5; }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-tick { stroke: var(--sp-line); stroke-width: 1.4; stroke-linecap: round; transition: stroke .6s .9s; }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-tick.on { stroke: var(--sp-accent); stroke-width: 2.4; }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-lab { font: 500 10px sans-serif; fill: var(--sp-soft); text-anchor: middle; transition: fill .6s 1s; }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-lab.start { text-anchor: start; }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-lab.end { text-anchor: end; }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-lab.on { fill: var(--sp-accent); }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-needle { transform-box: view-box; transform-origin: 100px 100px; transform: rotate(-200deg); transition: transform 2.2s cubic-bezier(.25, 1.6, .4, 1); }
+:is(.exw--self-compassion, .exw--guilt-compass) .compass.set .c-needle { transform: rotate(var(--a)); }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-needle path { fill: var(--sp-line); }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-needle .c-north { fill: var(--sp-accent); }
+:is(.exw--self-compassion, .exw--guilt-compass) .c-pin { fill: var(--sp-paper); stroke: var(--sp-ink); stroke-width: 1.2; }
+.exw--guilt-compass .opts { display: grid; gap: 10px; margin-top: 24px; }
+.exw--guilt-compass .opt { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 12px 18px; text-align: left; border-radius: 18px; border: 1px solid var(--sp-line); background: white; color: inherit; font: inherit; line-height: 1.35; cursor: pointer; transition: border-color .25s, box-shadow .25s, transform .2s, background-color .6s; }
+:is(.exw--self-compassion, .exw--guilt-compass) .opt-key { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--sp-line); display: grid; place-items: center; font-size: .8rem; color: var(--sp-soft); transition: background-color .25s, border-color .25s, color .25s; }
+.exw--guilt-compass .opt.sel { border-color: var(--sp-accent); box-shadow: inset 0 0 0 1px var(--sp-accent); }
+:is(.exw--self-compassion, .exw--guilt-compass) .opt.sel .opt-key { background: var(--sp-accent); border-color: var(--sp-accent); color: white; }
+@keyframes sp-kind-in { from { opacity: 0; transform: scale(.96); filter: blur(10px); } }
+@keyframes sp-screen-in { from { opacity: 0; transform: translateY(8px); } }
