@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F8F5EF">
+<title>Матвей Ладов — психолог</title>
+<meta name="description" content="Матвей Ладов, психолог. 19 лет частной практики. Консультации очно и онлайн: семья, психосоматика, отношения, поиск своего дела, тревога и подавленность.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Literata:ital,opsz,wght@0,7..72,300..500;1,7..72,300..500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F5EF; --paper:#FFFDF9; --peach:#F4DFCF; --mint:#D6E6DA; --mint-d:#8FB09C;
+  --deep:#1F3B38; --deep-2:#2A4D49;
+  --ink:#1E2528; --ink-2:#555C5F; --line:rgba(30,37,40,.16);
+  --apricot:#E9A23B; --apricot-d:#8A5A10; --rose:#EBBBA4; --clay-d:#8A5A44;
+  --serif:'Literata','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --sans:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --hand:'Bad Script','Segoe Script','Bradley Hand',cursive;
+  --pad:clamp(20px,4vw,48px);
+  --gap:clamp(12px,2vw,28px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --st:clamp(4px,3.2vw,46px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+section[id]{scroll-margin-top:64px}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--apricot-d);outline-offset:3px;border-radius:4px}
+.dark :focus-visible{outline-color:var(--apricot)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:100;border-radius:8px}
+.skip:focus{left:8px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
+.grid12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.hand{font-family:var(--hand);color:var(--clay-d);line-height:1.35;font-weight:400}
+.dark .hand{color:var(--rose)}
+.ln{display:block}
+.h1,.h2{font-family:var(--serif);font-weight:300;line-height:1.1;text-wrap:balance}
+.h1{font-size:clamp(2.1rem,1rem + 4.3vw,4.5rem)}
+.h2{font-size:clamp(1.8rem,1rem + 3.1vw,3.4rem)}
+.sub{max-width:36rem;color:var(--ink-2);margin-top:1.3rem}
+.dark .sub{color:rgba(248,245,239,.74)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.95em 1.55em;background:var(--apricot);color:var(--ink);border-radius:999px;font:500 1rem/1 var(--sans);text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:#F0B04F}
+.btn:active{transform:translateY(1px)}
+.btn-sm{padding:.7em 1.15em;font-size:.9rem}
+.textlink{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;color:inherit}
+.textlink:hover{text-decoration-color:var(--apricot)}
+
+/* header */
+.bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:12px var(--pad);transition:transform .3s var(--ease),background .3s}
+.bar.solid{background:rgba(248,245,239,.97);border-bottom:1px solid var(--line)}
+.bar.hide{transform:translateY(-100%)}
+.brand{font:italic 400 1.2rem/1 var(--serif);text-decoration:none;display:inline-flex;align-items:center;gap:.55rem}
+.brand::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--apricot)}
+.nav{display:flex;gap:clamp(14px,2.4vw,34px);font-size:.95rem}
+.nav a{text-decoration:none;padding:.3rem 0;border-bottom:1px solid transparent}
+.nav a:hover{border-bottom-color:var(--apricot)}
+@media(max-width:900px){.nav{display:none}}
+
+/* thread scrollbar */
+#sb{position:fixed;right:2px;top:76px;bottom:20px;width:24px;z-index:35}
+#sb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sb-hit{position:absolute;inset:0;cursor:pointer;touch-action:none}
+.sb-dot{position:absolute;left:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--bg);border:1px solid #8a9296;transition:background .25s,border-color .25s,transform .2s;z-index:2}
+.sb-dot.on{background:var(--apricot);border-color:var(--apricot)}
+.sb-dot::after{content:attr(data-label);position:absolute;right:16px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.8rem;background:var(--ink);color:var(--bg);padding:.25em .7em;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.sb-dot:hover::after,.sb-dot:focus-visible::after{opacity:1}
+.sb-dot:hover{transform:scale(1.5)}
+@media(max-width:700px){#sb{width:16px;right:0}.sb-dot::after{display:none}}
+
+/* hero */
+.hero{padding:clamp(104px,14vh,150px) 0 0}
+.hero-grid{align-items:center;row-gap:44px}
+.hero-copy{grid-column:1/8}
+.hero-copy .h1{margin-bottom:clamp(20px,2.6vw,34px)}
+.lead{font-size:clamp(1.05rem,1rem + .35vw,1.25rem);max-width:32em;color:var(--ink-2)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.8rem;margin-top:clamp(24px,3vw,40px)}
+.hero-art{grid-column:8/13;position:relative;aspect-ratio:4/5;margin:0}
+.arch{position:absolute;bottom:0;border-radius:999px 999px 0 0}
+.a1{left:0;width:58%;height:78%;background:var(--mint)}
+.a2{right:0;width:52%;height:64%;background:var(--peach)}
+.a3{left:21%;width:56%;height:94%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:end center;padding-bottom:1.3rem}
+.a3 .hand{font-size:1.05rem;text-align:center;padding-inline:.5rem}
+.sun{position:absolute;right:7%;top:1%;width:19%;aspect-ratio:1;border-radius:50%;background:var(--apricot)}
+.ground{position:absolute;left:-6%;right:-6%;bottom:0;border-top:1px solid var(--ink);opacity:.5}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:clamp(36px,6vw,70px);padding:1.3rem 0 1.5rem;border-top:1px solid var(--line);list-style:none}
+.facts li{font:300 clamp(1.05rem,.95rem + .4vw,1.3rem)/1.35 var(--serif)}
+@media(max-width:900px){
+  .hero-copy{grid-column:1/-1}
+  .hero-art{grid-column:1/-1;width:min(340px,82%);margin-left:auto}
+  .facts{grid-template-columns:1fr 1fr}
+}
+
+/* phrases */
+.phrases{padding:clamp(80px,11vw,140px) 0 clamp(80px,10vw,130px)}
+.sec-head{margin-bottom:clamp(44px,6vw,86px);max-width:50rem}
+.stairs{list-style:none;padding:0;display:flex;flex-direction:column;gap:clamp(26px,3.4vw,48px)}
+.stairs li{margin-left:calc(var(--i) * var(--st));display:flex;align-items:flex-end;flex-wrap:wrap;column-gap:1.3rem}
+.ph{all:unset;box-sizing:border-box;position:relative;display:block;cursor:pointer;padding:.12em .12em .5em;font:300 clamp(1.3rem,.9rem + 1.45vw,2.3rem)/1.15 var(--serif);-webkit-tap-highlight-color:transparent}
+.ph:focus-visible{outline:2px solid var(--apricot-d);outline-offset:4px;border-radius:6px}
+.ph-mark{position:absolute;left:0;bottom:.05em;width:100%;height:.5em;overflow:visible;pointer-events:none}
+.ph-mark path{fill:none;stroke:var(--apricot);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s var(--ease)}
+.ph:hover .ph-mark path{stroke-dashoffset:.8}
+.ph[aria-pressed="true"] .ph-mark path{stroke-dashoffset:0;transition-duration:.8s}
+.ph-note{font:400 clamp(1.05rem,1rem + .3vw,1.3rem)/1.3 var(--hand);color:var(--clay-d);padding-bottom:.55rem;opacity:0;transform:translateX(-10px);transition:opacity .4s,transform .5s var(--ease)}
+.stairs li.on .ph-note{opacity:1;transform:none}
+.ph-sum{margin:clamp(44px,6vw,80px) 0 0 calc(var(--st) * 3);display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.6rem;max-width:52rem}
+.ph-sum p{flex:1 1 20rem}
+@media(max-width:700px){
+  .stairs li{display:block;position:relative;padding-bottom:1.9rem}
+  .ph-note{position:absolute;left:.15rem;bottom:0;padding:0}
+  .ph-sum{margin-left:0}
+}
+
+/* methods */
+.dark{position:relative;isolation:isolate;background:var(--deep);color:var(--bg);padding:clamp(80px,10vw,140px) 0;margin-inline:clamp(8px,1.4vw,20px);border-radius:clamp(26px,4vw,56px)}
+.dark::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--mx,72%) var(--my,28%),rgba(233,162,59,.13),transparent 65%)}
+.meth-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:clamp(30px,4vw,56px)}
+.meth-head{grid-column:1/10}
+.meth-left{grid-column:1/6;grid-row:2}
+.stage-wrap{grid-column:6/13;grid-row:2}
+.mlist{list-style:none;padding:0;border-top:1px solid rgba(248,245,239,.22)}
+.mlist li{border-bottom:1px solid rgba(248,245,239,.22)}
+.mbtn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem .2rem;font:300 clamp(1.15rem,1rem + .55vw,1.45rem)/1.25 var(--serif);color:rgba(248,245,239,.8);transition:color .2s;-webkit-tap-highlight-color:transparent}
+.mbtn::after{content:"";flex:none;width:.55rem;height:.55rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s var(--ease)}
+.mbtn:hover{color:var(--bg)}
+.mbtn[aria-expanded="true"]{color:var(--bg)}
+.mbtn[aria-expanded="true"]::after{transform:rotate(-135deg) translate(-2px,-2px);border-color:var(--apricot)}
+.mbtn:focus-visible{outline:2px solid var(--apricot);outline-offset:-2px}
+.mdesc{padding:0 .2rem 1.3rem;max-width:30rem;color:rgba(248,245,239,.8)}
+.mdesc[hidden]{display:none}
+.mdesc.in{animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stage{position:relative;width:100%;aspect-ratio:1.12/1}
+#knot{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.chips{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.chips[hidden]{display:none}
+.chip-b{background:rgba(31,59,56,.82);border:1px solid rgba(248,245,239,.45);border-radius:999px;padding:.45em 1em;font-size:.9rem;cursor:pointer;color:var(--bg);transition:background .2s,color .2s}
+.chip-b:hover{border-color:var(--bg)}
+.chip-b[aria-pressed="true"]{background:var(--apricot);border-color:var(--apricot);color:var(--ink)}
+.stage-cap{margin-top:.9rem;font-size:1.2rem;min-height:2.6rem}
+@media(max-width:900px){
+  .meth-head{grid-column:1/-1}
+  .stage-wrap{grid-column:1/-1;grid-row:2}
+  .meth-left{grid-column:1/-1;grid-row:3}
+  .stage{aspect-ratio:1/.95}
+}
+
+/* about */
+.about{padding:clamp(90px,12vw,160px) 0 clamp(50px,6vw,90px)}
+.about-grid{row-gap:clamp(50px,7vw,100px)}
+.about-head{grid-column:1/10}
+.principles{grid-column:5/13;display:flex;flex-direction:column;position:relative;padding-left:clamp(26px,3vw,44px)}
+.principles::before{content:"";position:absolute;left:5px;top:.6rem;bottom:.6rem;border-left:1px solid var(--line)}
+.pr{position:relative;padding-bottom:clamp(26px,3.4vw,44px)}
+.pr:last-child{padding-bottom:0}
+.pr::before{content:"";position:absolute;left:calc(clamp(26px,3vw,44px) * -1);top:.55rem;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--apricot)}
+.pr h3{font:400 clamp(1.25rem,1.05rem + .8vw,1.65rem)/1.25 var(--serif);margin-bottom:.5rem}
+.pr p{color:var(--ink-2);max-width:34rem}
+.areas-box{grid-column:1/7}
+.edu{grid-column:8/13;align-self:end}
+.areas-box h3,.edu h3{font:400 1.35rem/1.25 var(--serif);margin-bottom:1.1rem}
+.areas{list-style:none;padding:0}
+.area{position:relative;padding:.75rem 0 .75rem 1.9rem;border-top:1px solid var(--line)}
+.area:last-child{border-bottom:1px solid var(--line)}
+.area::before{content:"";position:absolute;left:.15rem;top:1.2rem;width:.7rem;height:.7rem;border-radius:50%;border:1px solid rgba(30,37,40,.45);transition:background .3s,border-color .3s}
+.area.has::before{background:var(--apricot);border-color:var(--apricot)}
+.area .hand{display:block;font-size:1rem;max-height:0;opacity:0;overflow:hidden;transition:opacity .4s}
+.area.has .hand{max-height:2rem;opacity:1}
+.edu p{color:var(--ink-2);margin-bottom:.8rem}
+@media(max-width:900px){.about-head,.principles,.areas-box,.edu{grid-column:1/-1}}
+
+/* price */
+.price{padding:clamp(50px,8vw,110px) 0 clamp(90px,11vw,150px)}
+.price-grid{row-gap:44px;align-items:start}
+.price-head{grid-column:1/6}
+.price-body{grid-column:6/13}
+.prices{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.prices li{display:grid;grid-template-columns:1fr auto;gap:.3rem 1.5rem;padding:1.3rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prices h3{font:400 clamp(1.2rem,1.05rem + .6vw,1.5rem)/1.25 var(--serif)}
+.prices .pv{font:300 clamp(1.5rem,1.2rem + 1.2vw,2.2rem)/1 var(--serif);white-space:nowrap}
+.prices p{grid-column:1/2;color:var(--ink-2);font-size:.97rem;max-width:30rem}
+.price-notes{margin-top:2rem;display:grid;gap:1.2rem}
+.price-notes p{color:var(--ink-2);max-width:34rem}
+.fixed-box{margin-top:1.8rem;padding:1.3rem 1.4rem;background:var(--mint);border-radius:16px 16px 16px 4px;max-width:34rem}
+.fixed-box p{color:var(--ink);margin-bottom:.7rem}
+@media(max-width:900px){.price-head,.price-body{grid-column:1/-1}}
+
+/* booking */
+.booking{padding:clamp(30px,5vw,70px) 0 clamp(90px,11vw,150px)}
+.book-grid{row-gap:44px;align-items:start}
+.book-side{grid-column:1/6}
+.book-card{grid-column:6/13;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:clamp(22px,3.4vw,46px);box-shadow:0 24px 40px -30px rgba(30,37,40,.35)}
+.book-card::before{content:"";position:absolute;top:-13px;left:34px;width:96px;height:26px;background:rgba(233,162,59,.55);transform:rotate(-3deg)}
+.tray-wrap{margin-top:2.2rem;max-width:30rem}
+.tray-empty{color:var(--ink-2);font-size:.95rem}
+.tray{list-style:none;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.tray li{display:flex;gap:.6rem;align-items:flex-start;font:italic 300 1.05rem/1.4 var(--serif);padding:.55rem .8rem;background:var(--paper);border-left:3px solid var(--apricot);border-radius:2px 8px 8px 2px;box-shadow:0 8px 16px -14px rgba(30,37,40,.5)}
+.tray button{margin-left:auto;flex:none;border:0;background:none;cursor:pointer;font-size:1.2rem;line-height:1;color:var(--ink-2);padding:0 .2rem}
+.tray button:hover{color:var(--ink)}
+.field{margin-bottom:1.5rem}
+.field label,.field legend{display:block;font:500 .92rem/1.3 var(--sans);margin-bottom:.35rem;padding:0}
+.field input[type=text],.field textarea{width:100%;font:400 1.05rem/1.5 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(30,37,40,.45);padding:.5rem 0;border-radius:0;transition:border-color .2s}
+.field textarea{resize:vertical;min-height:5.4rem;border:1px solid rgba(30,37,40,.3);border-radius:10px;padding:.7rem .85rem}
+.field input::placeholder,.field textarea::placeholder{color:#7a8083}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--apricot-d);box-shadow:0 1px 0 0 var(--apricot-d)}
+.field textarea:focus{box-shadow:0 0 0 1px var(--apricot-d)}
+.field fieldset{border:0;padding:0;min-width:0}
+.chiprow{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:block;padding:.45em .95em;border:1px solid rgba(30,37,40,.3);border-radius:999px;font-size:.92rem;transition:background .2s,color .2s,border-color .2s}
+.chip:hover span{border-color:var(--ink)}
+.chip input:checked+span{background:var(--deep);color:var(--bg);border-color:var(--deep)}
+.chip input:focus-visible+span{outline:2px solid var(--apricot-d);outline-offset:3px}
+.hint-b{background:none;border:1px dashed rgba(30,37,40,.4);border-radius:999px;padding:.4em .9em;font-size:.88rem;cursor:pointer;transition:border-color .2s,background .2s}
+.hint-b:hover{border-color:var(--ink);background:rgba(233,162,59,.18)}
+.err{display:block;color:#9A3B2A;font-size:.88rem;margin-top:.3rem}
+.consent{font-size:.82rem;color:var(--ink-2);margin-top:1rem;max-width:26rem}
+.done{display:none}
+.book-card.sent form{display:none}
+.book-card.sent .done{display:block;animation:rise .8s var(--ease) both}
+.done h3{font:300 clamp(1.8rem,1.3rem + 2vw,2.6rem)/1.15 var(--serif);margin-bottom:1rem}
+.done p{color:var(--ink-2);max-width:30rem;margin-bottom:.8rem}
+@media(max-width:900px){.book-side,.book-card{grid-column:1/-1}}
+
+.foot{padding:40px 0 70px;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink-2)}
+.foot-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:26px}
+.foot-a{grid-column:1/6}
+.foot-b{grid-column:6/13}
+.foot-b p{max-width:40rem}
+.foot-links{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1rem}
+@media(max-width:900px){.foot-a,.foot-b{grid-column:1/-1}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#top">Матвей Ладов</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#uznat">Слова</a>
+    <a href="#sposoby">Способы работы</a>
+    <a href="#obo-mne">Обо мне</a>
+    <a href="#put">Стоимость</a>
+  </nav>
+  <a class="btn btn-sm" href="#zapis">Записаться</a>
+</header>
+
+<nav id="sb" aria-label="Положение на странице">
+  <svg aria-hidden="true" focusable="false">
+    <path id="sbBase" fill="none" stroke="#8a9296" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line id="sbDone" stroke="#E9A23B" stroke-width="2.4" stroke-linecap="round"/>
+    <circle id="sbBead" r="5.5" fill="#E9A23B"/>
+  </svg>
+  <div class="sb-hit" id="sbHit"></div>
+  <div id="sbDots"></div>
+</nav>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap grid12 hero-grid">
+    <div class="hero-copy">
+      <h1 class="h1">Когда внутри запутано, а объяснить трудно</h1>
+      <p class="lead">Я Матвей Ладов, психолог. Помогаю взрослым разобраться, что с ними происходит, и найти собственный выход. Принимаю очно и онлайн.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#zapis">Записаться на консультацию</a>
+        <a class="textlink" href="#uznat">Узнать себя в словах</a>
+      </div>
+    </div>
+    <figure class="hero-art" id="portrait">
+      <span class="sun" aria-hidden="true"></span>
+      <div class="arch a1" aria-hidden="true"></div>
+      <div class="arch a2" aria-hidden="true"></div>
+      <div class="arch a3"><span class="hand">здесь будет портрет</span></div>
+      <span class="ground" aria-hidden="true"></span>
+    </figure>
+    <ul class="facts">
+      <li>19 лет частной практики</li>
+      <li>Очно и онлайн</li>
+      <li>Первые результаты обычно через 3–5 встреч</li>
+      <li>Консультация от 6 000 ₽</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= PHRASES ================= -->
+<section class="phrases" id="uznat">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 class="h2"><span class="ln">Слова, которые</span><span class="ln">звучат внутри</span></h2>
+      <p class="sub">Отмечайте то, что откликается. Пока вы не записались, отметки остаются только на этой странице. А если решите записаться, фразы перейдут в форму, и вам не придётся объяснять всё с нуля.</p>
+    </header>
+    <ul class="stairs" id="stairs">
+      <li style="--i:0" data-area="family"><button class="ph" type="button" aria-pressed="false" data-id="p1" data-text="Я до сих пор угадываю настроение по шагам в коридоре"><span class="ph-text"><span class="ln">Я до сих пор угадываю</span><span class="ln">настроение по шагам</span><span class="ln">в коридоре</span></span><svg class="ph-mark" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C 50 3, 90 17, 140 9 S 230 4, 280 12 S 360 8, 396 10"/></svg></button><span class="ph-note">взрослые из семей, где пили</span></li>
+      <li style="--i:1" data-area="family"><button class="ph" type="button" aria-pressed="false" data-id="p2" data-text="Дома лучше было не шуметь, и привычка осталась"><span class="ph-text"><span class="ln">Дома лучше было не шуметь,</span><span class="ln">а привычка осталась</span></span><svg class="ph-mark" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 10 C 60 16, 100 4, 160 11 S 250 15, 300 8 S 365 12, 396 9"/></svg></button><span class="ph-note">неблагополучная семья</span></li>
+      <li style="--i:2" data-area="psy"><button class="ph" type="button" aria-pressed="false" data-id="p3" data-text="Врачи говорят: всё в порядке, а мне нет"><span class="ph-text"><span class="ln">Врачи говорят: всё в порядке,</span><span class="ln">а мне — нет</span></span><svg class="ph-mark" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 11 C 40 5, 110 16, 170 8 S 260 14, 320 9 S 372 11, 396 12"/></svg></button><span class="ph-note">психосоматика</span></li>
+      <li style="--i:3" data-area="psy"><button class="ph" type="button" aria-pressed="false" data-id="p4" data-text="Голова раскалывается, когда нужно отказать"><span class="ph-text"><span class="ln">Голова раскалывается,</span><span class="ln">когда нужно отказать</span></span><svg class="ph-mark" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 9 C 70 15, 120 5, 180 12 S 270 6, 330 12 S 380 9, 396 11"/></svg></button><span class="ph-note">мигрень и другие симптомы тела</span></li>
+      <li style="--i:4" data-area="neuro"><button class="ph" type="button" aria-pressed="false" data-id="p5" data-text="Накрывает так, что не хватает воздуха, а причины нет"><span class="ph-text"><span class="ln">Накрывает так, что</span><span class="ln">не хватает воздуха,</span><span class="ln">а причины нет</span></span><svg class="ph-mark" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C 50 4, 120 16, 190 9 S 280 14, 340 8 S 380 12, 396 10"/></svg></button><span class="ph-note">панические атаки</span></li>
+      <li style="--i:5" data-area="couple"><button class="ph" type="button" aria-pressed="false" data-id="p6" data-text="Мы живём рядом, а говорим только о быте"><span class="ph-text"><span class="ln">Мы живём рядом,</span><span class="ln">а говорим только о быте</span></span><svg class="ph-mark" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 10 C 40 14, 100 5, 150 11 S 240 16, 300 9 S 370 8, 396 12"/></svg></button><span class="ph-note">отношения в паре</span></li>
+      <li style="--i:6" data-area="work"><button class="ph" type="button" aria-pressed="false" data-id="p7" data-text="Всё делаю правильно, но не понимаю, зачем"><span class="ph-text"><span class="ln">Всё делаю правильно,</span><span class="ln">но не понимаю, зачем</span></span><svg class="ph-mark" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 11 C 60 5, 110 15, 170 10 S 270 5, 320 13 S 375 9, 396 10"/></svg></button><span class="ph-note">поиск своего дела</span></li>
+      <li style="--i:7" data-area="neuro"><button class="ph" type="button" aria-pressed="false" data-id="p8" data-text="Знаю, что бояться нечего, но боюсь"><span class="ph-text"><span class="ln">Знаю, что бояться</span><span class="ln">нечего, но боюсь</span></span><svg class="ph-mark" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 9 C 50 15, 110 6, 170 12 S 260 5, 320 11 S 372 14, 396 8"/></svg></button><span class="ph-note">страхи и навязчивости</span></li>
+      <li style="--i:8" data-area="neuro"><button class="ph" type="button" aria-pressed="false" data-id="p9" data-text="Держусь за отношения, в которых мне плохо"><span class="ph-text"><span class="ln">Держусь за отношения,</span><span class="ln">в которых мне плохо</span></span><svg class="ph-mark" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C 70 6, 120 16, 180 9 S 270 13, 330 7 S 378 12, 396 11"/></svg></button><span class="ph-note">тяжёлые привязанности</span></li>
+      <li style="--i:9" data-area="neuro"><button class="ph" type="button" aria-pressed="false" data-id="p10" data-text="Ничего не случилось, а радости нет"><span class="ph-text"><span class="ln">Ничего не случилось,</span><span class="ln">а радости нет</span></span><svg class="ph-mark" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 10 C 50 14, 100 6, 160 12 S 250 6, 310 12 S 370 8, 396 10"/></svg></button><span class="ph-note">подавленное состояние</span></li>
+    </ul>
+    <div class="ph-sum">
+      <p id="phSum" aria-live="polite">Отметьте то, что откликается. Можно ничего не отмечать.</p>
+      <button class="textlink" id="phClear" type="button" hidden>Снять все отметки</button>
+      <a class="btn btn-sm" id="phGo" href="#zapis" hidden>Перейти к записи</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHODS ================= -->
+<section class="dark" id="sposoby">
+  <div class="wrap">
+    <div class="meth-grid">
+      <header class="meth-head">
+        <h2 class="h2"><span class="ln">Одна и та же путаница.</span><span class="ln">Шесть способов подойти.</span></h2>
+        <p class="sub">Я работаю в нескольких направлениях и подбираю то, что подходит именно вам. Выберите способ, и узел справа изменится.</p>
+      </header>
+      <div class="meth-left">
+        <ul class="mlist" id="methList"></ul>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage">
+          <canvas id="knot" aria-hidden="true"></canvas>
+          <div class="chips" id="symptoms" hidden></div>
+        </div>
+        <p class="hand stage-cap" id="stageCap" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="obo-mne">
+  <div class="wrap grid12 about-grid">
+    <header class="about-head">
+      <h2 class="h2"><span class="ln">Я работаю так,</span><span class="ln">чтобы решение было вашим</span></h2>
+    </header>
+    <div class="principles">
+      <div class="pr">
+        <h3>Каждая встреча — ступенька</h3>
+        <p>Это маленький осознанный шаг к решению. Решение вы выстраиваете сами, я помогаю. В конце консультации мы структурируем полученный опыт и подводим итог.</p>
+      </div>
+      <div class="pr">
+        <h3>Между встречами я на связи</h3>
+        <p>Можно позвонить, прояснить вопрос и обсудить, что изменилось после консультации. Если вопрос того требует, договоримся о внеочередной встрече.</p>
+      </div>
+      <div class="pr">
+        <h3>Когда важно знать срок</h3>
+        <p>При работе с детскими травмами и смыслами жизни есть методы, где точно известно количество сессий. Можно заранее рассчитать время и стоимость всей работы.</p>
+      </div>
+    </div>
+    <div class="areas-box">
+      <h3>С чем я работаю</h3>
+      <ul class="areas" id="areas">
+        <li class="area" data-area="family">Взрослые, выросшие в семьях алкоголиков и в неблагополучных семьях<span class="hand">вы отметили похожее</span></li>
+        <li class="area" data-area="psy">Психосоматические расстройства: мигрень, панические атаки, нейродермит, аллергия и другие<span class="hand">вы отметили похожее</span></li>
+        <li class="area" data-area="couple">Личные отношения и сложности во взаимоотношениях в паре<span class="hand">вы отметили похожее</span></li>
+        <li class="area" data-area="work">Поиск своего дела, изменение эффективности жизни<span class="hand">вы отметили похожее</span></li>
+        <li class="area" data-area="neuro">Невротические состояния: депрессия без органических причин, навязчивости, страхи, неадекватные привязанности<span class="hand">вы отметили похожее</span></li>
+      </ul>
+    </div>
+    <div class="edu">
+      <h3>Образование и обучение</h3>
+      <p>Высшее психологическое образование. Профессиональная переподготовка по клинической психологии и психотерапии.</p>
+      <p>Обучение когнитивной терапии, арт-терапии, телесно-ориентированным и образным методам, терапии психосоматических расстройств.</p>
+      <p>Регулярная супервизия и обмен опытом с коллегами.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICE ================= -->
+<section class="price" id="put">
+  <div class="wrap grid12 price-grid">
+    <header class="price-head">
+      <h2 class="h2"><span class="ln">Стоимость</span><span class="ln">консультаций</span></h2>
+      <p class="sub">Первые результаты обычно появляются через 3–5 встреч. Стоимость одной консультации указана ниже.</p>
+    </header>
+    <div class="price-body">
+      <ul class="prices">
+        <li><h3>Консультация очно</h3><span class="pv">7 000 ₽</span><p>Живая встреча в кабинете.</p></li>
+        <li><h3>Консультация онлайн</h3><span class="pv">6 000 ₽</span><p>Видеосвязь из любого удобного места.</p></li>
+        <li><h3>Телесно-ориентированная инсайт-терапия</h3><span class="pv">7 000 ₽</span><p>За один сеанс, он длится до 3 часов. Времени достаточно, чтобы дойти до сути и не остановиться на полпути.</p></li>
+      </ul>
+      <div class="price-notes">
+        <div class="fixed-box">
+          <p>Для работы с детскими травмами и смыслами жизни есть методы, где число сессий известно заранее. Тогда можно рассчитать время и стоимость всей работы.</p>
+          <a class="textlink" id="fixedGo" href="#zapis">Обсудить такой формат</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section class="booking" id="zapis">
+  <div class="wrap grid12 book-grid">
+    <div class="book-side">
+      <h2 class="h2"><span class="ln">Первый шаг</span><span class="ln">можно сделать мягко</span></h2>
+      <p class="sub">Заполните только то, что хотите. Я свяжусь с вами, и мы договоримся о времени. Готовиться ничего не нужно.</p>
+      <div class="tray-wrap">
+        <p class="tray-empty" id="trayEmpty">Фразы, которые вы отметили выше, появятся здесь. Они помогут мне подготовиться к встрече. Если вы ничего не отмечали, это тоже нормально.</p>
+        <ul class="tray" id="tray"></ul>
+      </div>
+    </div>
+    <div class="book-card" id="bookCard">
+      <!-- ЗАГЛУШКА: форма никуда не отправляется. Подключить реальную отправку на месте preventDefault в скрипте. -->
+      <form id="form" action="#" method="post" novalidate>
+        <div class="field">
+          <fieldset>
+            <legend>Что вам сейчас нужнее</legend>
+            <div class="chiprow">
+              <label class="chip"><input type="radio" name="intent" value="book" checked><span>Записаться на консультацию</span></label>
+              <label class="chip"><input type="radio" name="intent" value="ask"><span>Сначала задать вопрос</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="field">
+          <label for="fName">Как к вам обращаться</label>
+          <input id="fName" name="name" type="text" autocomplete="given-name" placeholder="Имя">
+          <span class="err" id="eName" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="fContact">Как с вами связаться</label>
+          <input id="fContact" name="contact" type="text" autocomplete="tel" placeholder="Телефон или мессенджер">
+          <span class="err" id="eContact" role="alert"></span>
+        </div>
+        <div class="field" id="fmtField">
+          <fieldset>
+            <legend>Формат</legend>
+            <div class="chiprow">
+              <label class="chip"><input type="radio" name="bfmt" value="offline"><span>Очно</span></label>
+              <label class="chip"><input type="radio" name="bfmt" value="online"><span>Онлайн</span></label>
+              <label class="chip"><input type="radio" name="bfmt" value="insight"><span>Инсайт-терапия, до 3 часов</span></label>
+              <label class="chip"><input type="radio" name="bfmt" value="unknown" checked><span>Пока не знаю</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="field">
+          <fieldset>
+            <legend>Когда удобно</legend>
+            <div class="chiprow">
+              <label class="chip"><input type="checkbox" name="time" value="morning"><span>Утро</span></label>
+              <label class="chip"><input type="checkbox" name="time" value="day"><span>День</span></label>
+              <label class="chip"><input type="checkbox" name="time" value="evening"><span>Вечер</span></label>
+              <label class="chip"><input type="checkbox" name="time" value="weekend"><span>Выходные</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="field">
+          <label for="fMsg" id="msgLab">Хотите что-то добавить? Необязательно</label>
+          <textarea id="fMsg" name="message" placeholder="Можно оставить пустым или написать одной строкой"></textarea>
+          <span class="err" id="eMsg" role="alert"></span>
+          <div class="chiprow" style="margin-top:.7rem">
+            <button class="hint-b" type="button" data-hint="Не знаю, с чего начать.">Не знаю, с чего начать</button>
+            <button class="hint-b" type="button" data-hint="Хочу понять, подойдёт ли мне терапия.">Хочу понять, подойдёт ли мне терапия</button>
+            <button class="hint-b" type="button" data-hint="Хочу уточнить стоимость.">Хочу уточнить стоимость</button>
+          </div>
+        </div>
+        <button class="btn" id="submitBtn" type="submit">Записаться</button>
+        <p class="consent">Нажимая кнопку, вы соглашаетесь на <a href="#">обработку персональных данных</a>.</p>
+      </form>
+      <div class="done" id="done" tabindex="-1">
+        <h3 id="doneTitle">Спасибо.</h3>
+        <p>Заявка принята. Я свяжусь с вами по указанным данным, и мы вместе выберем время. Готовиться к встрече не нужно.</p>
+        <p id="doneMarks" hidden>Фразы, которые вы отметили, я прочту заранее.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-a">
+      <a class="brand" href="#top">Матвей Ладов</a>
+      <p style="margin-top:.8rem">Психолог. Частная практика, очно и онлайн.</p>
+      <div class="foot-links">
+        <a href="#">Позвонить</a>
+        <a href="#">Написать в мессенджер</a>
+        <a href="#">Политика конфиденциальности</a>
+      </div>
+    </div>
+    <div class="foot-b">
+      <p>Если вам плохо прямо сейчас, не ждите записи: обратитесь в экстренную службу своей страны или к близкому человеку. Психологическая консультация не заменяет медицинскую помощь.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const html=document.documentElement;
+const mqReduce=matchMedia('(prefers-reduced-motion: reduce)');
+let calm=mqReduce.matches;
+const ptr={x:-9999,y:-9999};
+const state={marked:new Map()};
+const AREA={family:'взрослые из неблагополучных семей',psy:'психосоматика',couple:'отношения в паре',work:'поиск своего дела',neuro:'страхи, навязчивости, подавленность'};
+
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;},{passive:true});
+addEventListener('pointerdown',e=>{ptr.x=e.clientX;ptr.y=e.clientY;},{passive:true});
+addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){ptr.x=-9999;ptr.y=-9999;}},{passive:true});
+addEventListener('pointercancel',()=>{ptr.x=-9999;ptr.y=-9999;},{passive:true});
+html.addEventListener('pointerleave',()=>{ptr.x=-9999;ptr.y=-9999;});
+
+/* ---------- header ---------- */
+(()=>{
+  const bar=$('#bar');let lastY=scrollY;
+  addEventListener('scroll',()=>{
+    const y=scrollY;
+    bar.classList.toggle('solid',y>30);
+    if(y>180&&y>lastY+4)bar.classList.add('hide');
+    else if(y<lastY-4||y<180)bar.classList.remove('hide');
+    lastY=y;
+  },{passive:true});
+  bar.addEventListener('focusin',()=>bar.classList.remove('hide'));
+})();
+
+/* ---------- thread as scrollbar ---------- */
+const sbar=(()=>{
+  const sb=$('#sb'),base=$('#sbBase'),done=$('#sbDone'),bead=$('#sbBead'),hit=$('#sbHit'),dotsBox=$('#sbDots');
+  const SEC=[['top','Начало'],['uznat','Слова'],['sposoby','Способы работы'],['obo-mne','Обо мне'],['put','Стоимость'],['zapis','Запись']];
+  const CX=12,Y0=46;
+  let Ht=0,maxScroll=1,dots=[];
+  function layout(){
+    Ht=sb.clientHeight;maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    /* маленький клубок в начале нити, дальше прямая линия */
+    let d='';const n=34;
+    for(let i=0;i<=n;i++){
+      const a=i*.95,amp=7.5*(1-i/n),x=CX+amp*Math.cos(a),y=5+i*1.2+amp*.8*Math.sin(a);
+      d+=(i?' L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    d+=' L'+CX+' '+Y0+' L'+CX+' '+Ht;
+    base.setAttribute('d',d);
+    dotsBox.textContent='';dots=[];
+    SEC.forEach(([id,label])=>{
+      const el=document.getElementById(id);if(!el)return;
+      const top=el.getBoundingClientRect().top+scrollY;
+      const p=clamp(top/maxScroll,0,1);
+      const a=document.createElement('a');a.href='#'+id;a.className='sb-dot';a.dataset.label=label;a.setAttribute('aria-label',label);
+      a.style.top=(Y0+p*(Ht-Y0-6)).toFixed(1)+'px';
+      dotsBox.appendChild(a);dots.push({a,p});
+    });
+    update();
+  }
+  function update(){
+    const p=clamp(scrollY/maxScroll,0,1),y=Y0+p*(Ht-Y0-6);
+    done.setAttribute('x1',CX);done.setAttribute('x2',CX);done.setAttribute('y1',Y0);done.setAttribute('y2',y.toFixed(1));
+    bead.setAttribute('cx',CX);bead.setAttribute('cy',y.toFixed(1));
+    dots.forEach(o=>o.a.classList.toggle('on',p>=o.p-.002));
+  }
+  let drag=false;
+  function jump(e){
+    const r=sb.getBoundingClientRect();
+    const p=clamp((e.clientY-r.top-Y0)/(Ht-Y0-6),0,1);
+    html.style.scrollBehavior='auto';
+    scrollTo(0,p*maxScroll);
+    html.style.scrollBehavior='';
+  }
+  hit.addEventListener('pointerdown',e=>{drag=true;hit.setPointerCapture(e.pointerId);jump(e);});
+  hit.addEventListener('pointermove',e=>{if(drag)jump(e);});
+  hit.addEventListener('pointerup',()=>{drag=false;});
+  hit.addEventListener('pointercancel',()=>{drag=false;});
+  addEventListener('scroll',update,{passive:true});
+  return {layout,update};
+})();
+
+/* ---------- light in dark section ---------- */
+(()=>{
+  const d=$('#sposoby');
+  d.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect();d.style.setProperty('--mx',(e.clientX-r.left)+'px');d.style.setProperty('--my',(e.clientY-r.top)+'px');},{passive:true});
+})();
+
+/* ---------- phrases ---------- */
+const trayEl=$('#tray'),trayEmpty=$('#trayEmpty');
+function refreshMarks(){
+  const k=state.marked.size;
+  const areas=[...new Set([...state.marked.values()].map(m=>m.area))];
+  $('#phSum').textContent=k?('Отмечено: '+k+'. С этим я работаю: '+areas.map(a=>AREA[a]).join('; ')+'.'):'Отметьте то, что откликается. Можно ничего не отмечать.';
+  $('#phClear').hidden=!k;$('#phGo').hidden=!k;
+  $$('.area').forEach(a=>a.classList.toggle('has',areas.includes(a.dataset.area)));
+  trayEl.textContent='';
+  state.marked.forEach((m,id)=>{
+    const li=document.createElement('li');
+    const sp=document.createElement('span');sp.textContent='«'+m.text+'»';
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Убрать фразу');b.textContent='×';
+    b.addEventListener('click',()=>setMark($('.ph[data-id="'+id+'"]').closest('li'),false));
+    li.append(sp,b);trayEl.appendChild(li);
+  });
+  trayEmpty.hidden=k>0;
+}
+function setMark(li,on){
+  const b=$('.ph',li);
+  b.setAttribute('aria-pressed',String(on));li.classList.toggle('on',on);
+  if(on)state.marked.set(b.dataset.id,{text:b.dataset.text,area:li.dataset.area});else state.marked.delete(b.dataset.id);
+  refreshMarks();
+}
+$$('#stairs li').forEach(li=>{
+  const b=$('.ph',li);
+  b.addEventListener('click',()=>setMark(li,b.getAttribute('aria-pressed')!=='true'));
+});
+$('#phClear').addEventListener('click',()=>{$$('#stairs li.on').forEach(li=>setMark(li,false));});
+refreshMarks();
+
+/* ---------- methods + knot ---------- */
+const METHODS={
+  idle:{t:'Узел',p:'',h:'Проведите по узлу: он реагирует на касание. Выберите способ слева, и он изменится.'},
+  cbt:{t:'Когнитивная терапия',p:'Разбираем, какие мысли запускают тревогу, подавленность и напряжение, и проверяем, насколько они соответствуют реальности. Вы сами находите, где можно думать иначе.',h:'Узел разложился на шаги. Нижний ряд — другая мысль и другой результат.'},
+  art:{t:'Арт-терапия',p:'Рисунок, цвет, форма. Уметь рисовать не нужно: образ на бумаге часто говорит то, для чего пока нет слов.',h:'Проведите пальцем или курсором по холсту: можно рисовать.'},
+  body:{t:'Телесно-ориентированная терапия',p:'Тело хранит напряжение, которое не удалось прожить. Работаем с ощущениями, дыханием и движением, чтобы оно отпускало.',h:'Подведите курсор к тёплым местам: напряжение понемногу уходит.'},
+  img:{t:'Эмоционально-образная терапия',p:'Работа с образами, которые возникают, когда вы думаете о проблеме. Образ можно рассмотреть и изменить, и вместе с ним меняется чувство.',h:'Ведите курсор слева направо: образ становится чётче.'},
+  psy:{t:'Психосоматика',p:'Мигрень, панические атаки, нейродермит, аллергия. Медицинская диагностика остаётся за врачом, а я работаю с тем, как эмоции и напряжение связаны с симптомом.',h:'Выберите симптом: нить покажет, откуда тянется напряжение.'},
+  ins:{t:'Телесно-ориентированная инсайт-терапия',p:'Один длинный сеанс, до 3 часов. Времени достаточно, чтобы дойти до сути и не останавливаться на полпути.',h:'Спираль раскрывается постепенно. Нажмите на неё, чтобы пройти заново.'}
+};
+const SYM={
+  migraine:{t:'Мигрень',z:[[-.12,-.7],[.12,-.7]],sp:.05},
+  panic:{t:'Панические атаки',z:[[0,-.14]],sp:.11},
+  skin:{t:'Нейродермит',z:[[-.4,-.05],[.4,-.05],[-.2,.28],[.2,.38],[0,-.3]],sp:.06},
+  allergy:{t:'Аллергия',z:[[0,-.62],[0,-.47]],sp:.05}
+};
+const knot=(()=>{
+  const cv=$('#knot');if(!cv)return null;
+  const ctx=cv.getContext('2d'),stage=cv.parentElement;
+  const N=innerWidth<700?950:1500;
+  /* 0 молочный, 1 абрикос, 2 розовый, 3 мята, 4 персик, 5 тёмная мята */
+  const PAL=[[248,245,239],[233,162,59],[235,187,164],[183,208,189],[244,223,207],[127,163,141]];
+  const ART=[[233,162,59],[183,208,189],[235,187,164],[244,223,207],[248,245,239]];
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const gauss=r=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+  const rnd=mulberry32(11);
+  const X=new Float32Array(N),Y=new Float32Array(N),OX=new Float32Array(N),OY=new Float32Array(N),SZ=new Float32Array(N),AL=new Float32Array(N),CR=new Float32Array(N),CG=new Float32Array(N),CB=new Float32Array(N),K=new Float32Array(N),JX=new Float32Array(N),JY=new Float32Array(N),PH=new Float32Array(N);
+  for(let i=0;i<N;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*1.15;X[i]=Math.cos(a)*r;Y[i]=Math.sin(a)*r;K[i]=.05+rnd()*.09;JX[i]=gauss(rnd);JY[i]=gauss(rnd);PH[i]=rnd()*6.283;SZ[i]=1;AL[i]=0;CR[i]=248;CG[i]=245;CB[i]=239;}
+  let w=0,h=0,u=1,dpr=1,sc=1,kd=true,vis=false;
+  function resize(){
+    w=stage.clientWidth;h=stage.clientHeight;dpr=Math.min(2,devicePixelRatio||1);
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    u=Math.min(w,h)/2*.95;sc=clamp(u/240,.7,1.25);kd=true;
+  }
+  const alloc=()=>({x:new Float32Array(N),y:new Float32Array(N),s:new Float32Array(N),a:new Float32Array(N),c:new Uint8Array(N),g:new Int8Array(N).fill(-1),u:new Float32Array(N),cx:[],cy:[],labels:[],p:0});
+  function put(o,x,y,s,a,c,g,uu){const i=o.p;if(i>=N)return;o.x[i]=x;o.y[i]=y;o.s[i]=s;o.a[i]=a;o.c[i]=c;if(g!==undefined&&g!==null)o.g[i]=g;if(uu!==undefined)o.u[i]=uu;o.p++;}
+  function finish(o,r){while(o.p<N){const j=Math.floor(r()*Math.max(1,o.p));put(o,o.x[j]+(r()-.5)*.03,o.y[j]+(r()-.5)*.03,o.s[j]*.8,o.a[j]*.6,o.c[j],o.g[j],o.u[j]);}return o;}
+  const circ=(cx,cy,r,n=40)=>{const p=[];for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}return p;};
+  const plen=p=>{let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L;};
+  function sampleItems(o,items,count,r){
+    const tot=items.reduce((s,it)=>s+plen(it.pts)*(it.w||1),0)||1;
+    items.forEach(it=>{
+      const cum=[0];for(let i=1;i<it.pts.length;i++)cum.push(cum[i-1]+Math.hypot(it.pts[i][0]-it.pts[i-1][0],it.pts[i][1]-it.pts[i-1][1]));
+      const L=cum[cum.length-1]||1e-6,nn=Math.max(2,Math.round(count*L*(it.w||1)/tot));
+      for(let j=0;j<nn;j++){
+        const d=Math.min(L,(j+r()*.6)/nn*L);let i=1;while(i<cum.length-1&&cum[i]<d)i++;
+        const seg=(cum[i]-cum[i-1])||1e-6,t=(d-cum[i-1])/seg,jt=it.j||.004;
+        put(o,it.pts[i-1][0]+(it.pts[i][0]-it.pts[i-1][0])*t+(r()-.5)*jt,it.pts[i-1][1]+(it.pts[i][1]-it.pts[i-1][1])*t+(r()-.5)*jt,(it.s||1.1)*(.85+r()*.4),it.a||.85,it.c||0,it.g,j/nn);
+      }
+    });
+  }
+  function catmull(P,seg){const out=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];for(let k=0;k<seg;k++){const t=k/seg,t2=t*t,t3=t2*t;const f=j=>.5*((2*p1[j])+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3);out.push([f(0),f(1)]);}}out.push(P[P.length-1]);return out;}
+  function knotInto(o,r,cx,cy,s,count,size,a){
+    for(let i=0;i<count;i++){const t=i/count*Math.PI*2;
+      const x=.60*Math.sin(3*t+.5)+.22*Math.sin(8*t+1.3)+.06*Math.sin(13*t);
+      const y=.58*Math.sin(2*t+.2)+.24*Math.cos(7*t+.4)+.06*Math.cos(11*t);
+      put(o,cx+x*s,cy+y*s,size*(.85+r()*.45),a,0,-1,i/count);}
+  }
+  function bKnot(){
+    const r=mulberry32(3),o=alloc(),main=Math.round(N*.9);
+    knotInto(o,r,0,0,1,main,1.1,.88);
+    const x0=.4996,y0=.396,tail=N-main;
+    for(let i=0;i<tail;i++){const t=i/tail;put(o,x0+(.92-x0)*t+.05*Math.sin(t*8)*t,y0+(.82-y0)*t+.04*Math.sin(t*6+1)*t,1.2*(.9+r()*.3),.95,1,-1,t);}
+    return finish(o,r);
+  }
+  function bCbt(){
+    const r=mulberry32(5),o=alloc(),items=[];
+    const rr=.075,xs=[-.75,-.25,.25,.75],yt=-.30,yb=.32;
+    const chev=(ex,ey,col)=>[{pts:[[ex,ey],[ex-.03,ey-.025]],c:col,a:.9,w:.5},{pts:[[ex,ey],[ex-.03,ey+.025]],c:col,a:.9,w:.5}];
+    xs.forEach(x=>items.push({pts:circ(x,yt,rr),c:0,a:.8,s:1.1}));
+    for(let i=0;i<3;i++){const a=xs[i]+rr,b=xs[i+1]-rr;items.push({pts:[[a,yt],[b,yt]],c:0,a:.7,s:1.05});items.push(...chev(b,yt,0));}
+    [-.25,.25,.75].forEach(x=>items.push({pts:circ(x,yb,rr),c:1,a:.95,s:1.2}));
+    items.push({pts:[[-.75,yt+rr],[-.75,yb],[-.25-rr,yb]],c:1,a:.9,s:1.15});items.push(...chev(-.25-rr,yb,1));
+    for(let i=0;i<2;i++){const a=[-.25,.25][i]+rr,b=[.25,.75][i]-rr;items.push({pts:[[a,yb],[b,yb]],c:1,a:.9,s:1.15});items.push(...chev(b,yb,1));}
+    sampleItems(o,items,Math.round(N*.97),r);
+    o.labels=[{x:-.75,y:yt+.17,t:'ситуация',c:'#F8F5EF'},{x:-.25,y:yt+.17,t:'мысль',c:'#F8F5EF'},{x:.25,y:yt+.17,t:'чувство',c:'#F8F5EF'},{x:.75,y:yt+.17,t:'действие',c:'#F8F5EF'},
+      {x:-.25,y:yb+.17,t:'другая мысль',c:'#E9A23B'},{x:.25,y:yb+.17,t:'спокойнее',c:'#E9A23B'},{x:.75,y:yb+.17,t:'иное действие',c:'#E9A23B'}];
+    return finish(o,r);
+  }
+  function bArt(){
+    const r=mulberry32(9),o=alloc();
+    const S=[{a:[-.85,.35],b:[-.2,.85],c:[.55,.2],w:.15,col:0},{a:[-.75,-.2],b:[0,-.55],c:[.85,-.05],w:.13,col:1},{a:[-.35,-.8],b:[-.1,.05],c:[.35,.6],w:.1,col:2},{a:[.5,-.75],b:[.95,-.15],c:[.55,.65],w:.085,col:3},{a:[-.6,.65],b:[0,.35],c:[.7,.75],w:.07,col:4}];
+    const per=[.27,.25,.2,.17,.11];
+    S.forEach((st,k)=>{
+      const nn=Math.round(N*per[k]);
+      for(let j=0;j<nn;j++){
+        const t=r(),m=1-t;
+        const bx=m*m*st.a[0]+2*m*t*st.b[0]+t*t*st.c[0],by=m*m*st.a[1]+2*m*t*st.b[1]+t*t*st.c[1];
+        const dx=2*m*(st.b[0]-st.a[0])+2*t*(st.c[0]-st.b[0]),dy=2*m*(st.b[1]-st.a[1])+2*t*(st.c[1]-st.b[1]);
+        const L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
+        const lane=Math.floor(r()*14),off=((lane+.5)/14-.5)*2*st.w*Math.pow(Math.sin(Math.PI*clamp(t,.03,.97)),.55);
+        const col=r()<.12?(st.col+2)%5:st.col;
+        put(o,bx+nx*off+(r()-.5)*.012,by+ny*off+(r()-.5)*.012,2.2+r()*3.4,.32+r()*.45,[1,3,2,4,0][col],-1,t);
+      }
+    });
+    return finish(o,r);
+  }
+  const BL=[[-.07,-.52],[-.1,-.47],[-.32,-.41],[-.43,-.30],[-.45,0],[-.34,.2],[-.30,.5],[-.33,.82]];
+  function bodyLines(tf,a){
+    const mir=P=>P.map(p=>[-p[0],p[1]]);
+    return [{pts:circ(0,-.66,.125,36).map(tf),c:0,a:a,s:1.1,w:.8},{pts:catmull(BL,10).map(tf),c:0,a:a,s:1.1},{pts:catmull(mir(BL),10).map(tf),c:0,a:a,s:1.1}];
+  }
+  const CL=[[-.27,-.36],[.27,-.36],[0,-.12],[0,.3]];
+  function dust(o,r,tf,count,a){
+    for(let i=0;i<count;i++){const y=-.42+r()*1.2,hw=.40-.1*((y+.4)/1.2),x=(r()*2-1)*hw*.9,p=tf([x,y]);put(o,p[0],p[1],.8,a,3);}
+  }
+  function bBody(){
+    const r=mulberry32(21),o=alloc(),id=p=>p;
+    sampleItems(o,bodyLines(id,.8),Math.round(N*.28),r);
+    CL.forEach((c,g)=>{for(let j=0;j<Math.round(N*.12);j++)put(o,c[0]+gauss(r)*.07,c[1]+gauss(r)*.06,1.6+r()*2.2,.55+r()*.4,r()<.6?1:2,g);});
+    dust(o,r,id,Math.round(N*.2),.28);
+    o.cx=CL.map(c=>c[0]);o.cy=CL.map(c=>c[1]);
+    return finish(o,r);
+  }
+  function bImg(){
+    const r=mulberry32(33),o=alloc();
+    const cnt=f=>Math.round(N*f);
+    for(let i=0;i<cnt(.2);i++){const a=r()*6.283,rr=.22*Math.sqrt(r());put(o,.3+Math.cos(a)*rr,-.34+Math.sin(a)*rr,1.8+r()*1.2,.9,r()<.5?2:1);}
+    for(let i=0;i<cnt(.05);i++)put(o,(r()*2-1)*.95,-.9+r()*.55,1,.35,0);
+    for(let i=0;i<cnt(.22);i++){const x=(r()*2-1)*.98,top=.08+.09*Math.sin(2.3*x+1);put(o,x,top+r()*(.55-top),1.5+r(),.8,r()<.7?3:5);}
+    for(let i=0;i<cnt(.28);i++){const x=(r()*2-1)*.98,top=.40+.08*Math.sin(1.7*x-.4);put(o,x,top+r()*(.9-top),1.6+r(),.85,r()<.55?5:4);}
+    for(let i=0;i<cnt(.14);i++){const v=Math.pow(r(),.75),y=lerp(.88,.14,v),wd=lerp(.2,.015,v),cx=.08+.17*Math.sin(v*2.3);put(o,cx+(r()*2-1)*wd,y,1.4,.95,0);}
+    return finish(o,r);
+  }
+  function bIns(){
+    const r=mulberry32(41),o=alloc(),TURNS=3;
+    const R=th=>.06+.8*th/(TURNS*Math.PI*2);
+    for(let i=0;i<N;i++){const uu=i/N,th=uu*TURNS*Math.PI*2,rr=R(th);put(o,Math.cos(th)*rr,Math.sin(th)*rr,1.1+r()*.6,.9,0,-1,uu);}
+    for(let k=1;k<=3;k++)o.labels.push({x:R(k*Math.PI*2)+.025,y:-.035,t:k+(k===1?' час':' часа'),c:'#E9A23B',th:k/3-.06});
+    return o;
+  }
+  function bPsy(key){
+    const r=mulberry32(55),o=alloc(),S=SYM[key]||SYM.migraine;
+    const sc0=.74,ox=.36,oy=.1,tf=p=>[p[0]*sc0+ox,p[1]*sc0+oy];
+    sampleItems(o,bodyLines(tf,.5),Math.round(N*.3),r);
+    dust(o,r,tf,Math.round(N*.06),.2);
+    const kx=-.52,ky=-.38;
+    knotInto(o,r,kx,ky,.27,Math.round(N*.22),1.1,.88);
+    const zc=tf(S.z[0]),ctrl=[(kx+zc[0])/2,(ky+zc[1])/2+.4],tn=Math.round(N*.12);
+    for(let i=0;i<tn;i++){const t=i/tn,m=1-t;
+      put(o,m*m*(kx+.12)+2*m*t*ctrl[0]+t*t*zc[0]+.012*Math.sin(t*30),m*m*(ky+.12)+2*m*t*ctrl[1]+t*t*zc[1]+.012*Math.cos(t*26),1.2,.95,1,-1,t);}
+    const zn=Math.round(N*.3);
+    for(let i=0;i<zn;i++){const c=tf(S.z[i%S.z.length]);put(o,c[0]+gauss(r)*S.sp*sc0*1.3,c[1]+gauss(r)*S.sp*sc0*1.3,1.8+r()*2.4,.5+r()*.4,r()<.6?1:2,-1,0);}
+    o.labels=[{x:kx-.1,y:ky+.34,t:'узел',c:'#F8F5EF'},{x:zc[0]+.1,y:zc[1]-.1,t:S.t.toLowerCase(),c:'#E9A23B',left:1}];
+    return finish(o,r);
+  }
+  const builders={idle:bKnot,cbt:bCbt,art:bArt,body:bBody,img:bImg,ins:bIns};
+  let mode='idle',M=bKnot(),labelA=0,symKey='migraine';
+  const relief=[0,0,0,0];let focus=.12,prog=0;
+  const paint=[];let lastPaint=null;
+  const build=m=>m==='psy'?bPsy(symKey):builders[m]();
+  function snap(){for(let i=0;i<N;i++){X[i]=M.x[i];Y[i]=M.y[i];}}
+  /* список способов */
+  const list=$('#methList');
+  ['cbt','art','body','img','psy','ins'].forEach(m=>{
+    const li=document.createElement('li');
+    li.innerHTML='<button class="mbtn" type="button" data-m="'+m+'" aria-expanded="false" aria-controls="md-'+m+'"></button><div class="mdesc" id="md-'+m+'" hidden><p></p></div>';
+    $('.mbtn',li).textContent=METHODS[m].t;$('p',li).textContent=METHODS[m].p;
+    list.appendChild(li);
+    $('.mbtn',li).addEventListener('click',()=>setMode(mode===m?'idle':m));
+  });
+  function setMode(m){
+    mode=m;M=build(m);labelA=0;
+    if(m==='img')focus=.12;
+    if(m==='ins')prog=calm?1:0;
+    cv.style.touchAction=m==='art'?'none':'pan-y';
+    $('#symptoms').hidden=m!=='psy';
+    $('#stageCap').textContent=METHODS[m].h;
+    $$('.mbtn').forEach(b=>{
+      const on=b.dataset.m===m,d=$('#md-'+b.dataset.m);
+      b.setAttribute('aria-expanded',String(on));d.hidden=!on;
+      d.classList.remove('in');if(on){void d.offsetWidth;d.classList.add('in');}
+    });
+    kd=true;if(calm)snap();
+  }
+  const symBox=$('#symptoms');
+  Object.keys(SYM).forEach(k=>{
+    const b=document.createElement('button');b.type='button';b.className='chip-b';b.textContent=SYM[k].t;b.setAttribute('aria-pressed',String(k===symKey));
+    b.addEventListener('click',()=>{symKey=k;$$('.chip-b',symBox).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));M=bPsy(k);labelA=0;kd=true;if(calm)snap();});
+    symBox.appendChild(b);
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(mode!=='art')return;
+    const r=cv.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];
+    if(lastPaint){
+      const d=Math.hypot(p[0]-lastPaint[0],p[1]-lastPaint[1]),steps=Math.max(1,Math.floor(d/6));
+      for(let s=1;s<=steps;s++)paint.push({x:lerp(lastPaint[0],p[0],s/steps),y:lerp(lastPaint[1],p[1],s/steps),r:(7+Math.random()*10)*sc,life:1,c:ART[Math.floor(Math.random()*ART.length)]});
+      while(paint.length>700)paint.shift();
+    }
+    lastPaint=p;kd=true;
+  });
+  cv.addEventListener('pointerleave',()=>{lastPaint=null;});
+  cv.addEventListener('pointerup',()=>{lastPaint=null;});
+  cv.addEventListener('click',()=>{if(mode==='ins'){prog=calm?1:0;kd=true;}});
+  function frame(t,dt){
+    if(!vis)return;
+    if(calm&&!kd)return;
+    const r=cv.getBoundingClientRect();
+    const inside=ptr.x>r.left-30&&ptr.x<r.right+30&&ptr.y>r.top-30&&ptr.y<r.bottom+30;
+    const pn={on:inside,x:(ptr.x-r.left-w/2)/u,y:(ptr.y-r.top-h/2)/u,fx:clamp((ptr.x-r.left)/w,0,1)};
+    if(mode==='body'){
+      for(let g=0;g<4;g++){
+        const hov=pn.on&&Math.hypot(pn.x-M.cx[g],pn.y-M.cy[g])<.24;
+        relief[g]=clamp(relief[g]+(hov?dt*.8:-dt*.03),0,1);
+      }
+    }
+    if(mode==='img'&&pn.on)focus+=(pn.fx-focus)*(1-Math.exp(-dt*5));
+    else if(mode==='img'&&focus<.3)focus+=dt*.02;
+    if(mode==='ins'&&prog<1)prog=Math.min(1,prog+dt/8);
+    labelA=Math.min(1,labelA+dt*.9);
+    const tsec=t/1000,breath=1+.05*Math.sin(tsec*1.3);
+    ctx.clearRect(0,0,w,h);
+    for(let i=paint.length-1;i>=0;i--){
+      const p=paint[i];p.life-=calm?0:(mode==='art'?.0022:.02);
+      if(p.life<=0){paint.splice(i,1);continue;}
+      ctx.globalAlpha=p.life*.5;ctx.fillStyle='rgb('+p.c[0]+','+p.c[1]+','+p.c[2]+')';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r*(1.3-p.life*.3),0,6.283);ctx.fill();
+    }
+    let lr=-1,lg=-1,lb=-1;
+    for(let i=0;i<N;i++){
+      let tx=M.x[i],ty=M.y[i],ts=M.s[i],ta=M.a[i],ci=M.c[i];
+      if(mode==='body'){
+        const g=M.g[i];
+        if(g>=0){const f=(.55+.95*relief[g])*breath;tx=M.cx[g]+(tx-M.cx[g])*f;ty=M.cy[g]+(ty-M.cy[g])*f;if(relief[g]>.5)ci=3;ta*=1-.45*relief[g];}
+      }else if(mode==='img'){
+        const j=1-focus;tx+=JX[i]*j*.09;ty+=JY[i]*j*.09;ts=lerp(ts*4.2,ts,focus);ta=lerp(ta*.28,ta,Math.pow(focus,.7));
+      }else if(mode==='ins'){
+        const ord=clamp((prog-M.u[i])*14,0,1);
+        tx+=JX[i]*(1-ord)*.1;ty+=JY[i]*(1-ord)*.1;ta*=lerp(.25,1,ord);
+        if(Math.abs(M.u[i]-prog)<.012&&prog<1){ts*=1.9;ci=1;}
+      }
+      const kk=calm?1:1-Math.pow(1-K[i],dt*60);
+      X[i]+=(tx-X[i])*kk;Y[i]+=(ty-Y[i])*kk;SZ[i]+=(ts-SZ[i])*kk;AL[i]+=(ta-AL[i])*kk;
+      const pc=PAL[ci];CR[i]+=(pc[0]-CR[i])*kk;CG[i]+=(pc[1]-CG[i])*kk;CB[i]+=(pc[2]-CB[i])*kk;
+      if(!calm&&mode!=='art'&&pn.on){
+        const dx=X[i]-pn.x,dy=Y[i]-pn.y,d2=dx*dx+dy*dy;
+        if(d2<.09&&d2>1e-6){const d=Math.sqrt(d2),f=Math.pow(1-d/.3,2)*.03;OX[i]+=dx/d*f;OY[i]+=dy/d*f;}
+      }
+      OX[i]*=.9;OY[i]*=.9;
+      let al=AL[i];
+      if(!calm&&(mode==='idle'||mode==='cbt'))al*=.88+.12*Math.sin(tsec*1.6+PH[i]);
+      if(al<.02)continue;
+      const rr=CR[i]|0,gg=CG[i]|0,bb=CB[i]|0;
+      if(rr!==lr||gg!==lg||bb!==lb){ctx.fillStyle='rgb('+rr+','+gg+','+bb+')';lr=rr;lg=gg;lb=bb;}
+      ctx.globalAlpha=al;
+      ctx.beginPath();ctx.arc(w/2+(X[i]+OX[i])*u,h/2+(Y[i]+OY[i])*u,Math.max(.4,SZ[i]*sc),0,6.283);ctx.fill();
+    }
+    if(M.labels.length&&labelA>.15){
+      ctx.font='400 '+clamp(u*.05,11,14)+'px Onest,system-ui,sans-serif';ctx.textBaseline='middle';
+      M.labels.forEach(L=>{
+        let a=(labelA-.15)/.85;if(L.th!==undefined)a*=clamp((prog-L.th)*12,0,1);
+        if(a<=0)return;
+        ctx.globalAlpha=a*.9;ctx.fillStyle=L.c;ctx.textAlign=(L.left||L.th!==undefined)?'left':'center';
+        ctx.fillText(L.t,w/2+L.x*u,h/2+L.y*u);
+      });
+    }
+    ctx.globalAlpha=1;
+    kd=!calm||(mode==='ins'&&prog<1);
+  }
+  new ResizeObserver(resize).observe(stage);resize();
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kd=true;},{rootMargin:'80px'}).observe(stage);
+  function onCalm(){kd=true;if(calm){snap();prog=1;}}
+  setMode('idle');
+  return {frame,onCalm};
+})();
+
+/* ---------- fixed-format hint + form ---------- */
+const form=$('#form'),msg=$('#fMsg');
+function addHint(text){if(!msg.value.includes(text))msg.value=(msg.value?msg.value.trim()+' ':'')+text;}
+$('#fixedGo').addEventListener('click',()=>addHint('Хочу обсудить формат с известным числом сессий.'));
+$$('.hint-b').forEach(b=>b.addEventListener('click',()=>{addHint(b.dataset.hint);msg.focus();}));
+function setIntent(v){
+  const ask=v==='ask';
+  $('#msgLab').textContent=ask?'Ваш вопрос':'Хотите что-то добавить? Необязательно';
+  msg.placeholder=ask?'Напишите, что хотите узнать':'Можно оставить пустым или написать одной строкой';
+  $('#submitBtn').textContent=ask?'Задать вопрос':'Записаться';
+  $('#fmtField').style.display=ask?'none':'';
+}
+$$('input[name="intent"]').forEach(r=>r.addEventListener('change',()=>setIntent(r.value)));
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#fName').value.trim(),contact=$('#fContact').value.trim(),ask=$('input[name="intent"]:checked').value==='ask';
+  $('#eName').textContent=name?'':'Подскажите, как к вам обращаться.';
+  $('#eContact').textContent=contact?'':'Оставьте телефон или мессенджер, чтобы я мог с вами связаться.';
+  $('#eMsg').textContent=(ask&&!msg.value.trim())?'Напишите вопрос одной строкой, и я отвечу.':'';
+  const bad=!name?$('#fName'):!contact?$('#fContact'):(ask&&!msg.value.trim())?msg:null;
+  if(bad){bad.focus();return;}
+  /* ЗАГЛУШКА: здесь должна быть отправка данных формы. Сейчас ничего никуда не уходит. */
+  $('#doneTitle').textContent='Спасибо, '+name+'.';
+  $('#doneMarks').hidden=state.marked.size===0;
+  $('#bookCard').classList.add('sent');
+  $('#done').focus({preventScroll:true});
+  setTimeout(()=>sbar.layout(),60);
+});
+
+/* ---------- loop & layout ---------- */
+const T0=performance.now();let last=T0;
+function loop(now){
+  const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;
+  if(!document.hidden&&knot)knot.frame(now-T0,dt);
+  requestAnimationFrame(loop);
+}
+let rlT=0;
+const relayout=()=>{clearTimeout(rlT);rlT=setTimeout(()=>sbar.layout(),120);};
+addEventListener('resize',relayout);
+new ResizeObserver(relayout).observe(document.body);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
+addEventListener('load',relayout);
+if(mqReduce.addEventListener)mqReduce.addEventListener('change',e=>{calm=e.matches;if(knot)knot.onCalm();});
+setIntent('book');
+sbar.layout();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
