@@ -3,7 +3,7 @@
 ## Этапы
 1. Портреты специалистов → `research/portraits.md` — готово
 2. Механики и пути по сайту → `research/mechanics.md` — готово
-2а. Разбор референсов (vdoh, zenlib) → `research/references.md` — черновик по описаниям страниц и коду референсов, без запуска в браузере, согласование
+2а. Разбор референсов (vdoh, zenlib) → `research/references.md` — готово; решения внесены в `mechanics.md` и CLAUDE.md, кандидаты К1–К11 из `references.md` отбираем на этапе 4
 3. Обязательные блоки: о психологе, границы, запись → `research/blocks.md` — готово, согласовано
 4. Матрица концептов (ниже) — согласование
 5. Разбор почти готовых концептов (watercolor, semejnyj-psihoterapevt, podrostkovyj-psiholog, alexey-gromov) → места в матрице
