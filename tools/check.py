@@ -6,7 +6,10 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 CONCEPTS = ROOT / "concepts"
 ORIGIN = "http://concept.local"
-ALLOWED_HOSTS = ("fonts.googleapis.com", "fonts.gstatic.com")
+VIEWPORTS = ((320, 640), (375, 812), (1440, 900))
+BLOCKED = []
+DATA_URI = re.compile(r"data:[\w/+.\-]+(?:;[\w=\-]+)*;base64,[A-Za-z0-9+/=]+")
+SCRIPT_BODY = re.compile(r"(<script\b[^>]*>)(.*?)(</script>)", re.I | re.S)
 
 PROBE = """() => {
   const out = [];
@@ -32,6 +35,10 @@ PROBE = """() => {
 
 def static_checks(html, slug):
     out = []
+    clean = DATA_URI.sub("data:", html)
+    styles = re.findall(r"<style\b[^>]*>(.*?)</style>", clean, re.I | re.S)
+    scripts = [m[1] for m in SCRIPT_BODY.findall(clean)]
+    markup = re.sub(r"<!--.*?-->", "", SCRIPT_BODY.sub(r"\1\3", clean), flags=re.S)
     if re.search(r"<title\b", html, re.I):
         out.append("есть <title>")
     for m in re.finditer(r"<a\b[^>]*\bhref\s*=\s*[\"']([^\"']*)", html, re.I):
@@ -40,9 +47,13 @@ def static_checks(html, slug):
     for m in re.finditer(r"<form\b[^>]*>", html, re.I):
         if re.search(r"\baction\s*=|method\s*=\s*[\"']?post", m.group(0), re.I):
             out.append("форма с отправкой: " + m.group(0))
-    for m in re.finditer(r"(?:src|srcset|poster)\s*=\s*[\"']([^\"']+)|url\(\s*[\"']?([^\"')]+)", html, re.I):
+    if re.search(r"<link\b[^>]*\bhref\s*=\s*[\"']?(?:https?:)?//", clean, re.I):
+        out.append("внешний <link>")
+    if re.search(r"@import\b", clean, re.I):
+        out.append("@import в CSS")
+    for m in re.finditer(r"(?:src|srcset|poster)\s*=\s*[\"']([^\"']+)|url\(\s*[\"']?([^\"')]+)", markup, re.I):
         url = (m.group(1) or m.group(2)).strip()
-        if url.startswith(("data:", "#")) or any(h in url for h in ALLOWED_HOSTS):
+        if url.startswith(("data:", "#", "%23")):
             continue
         if not url.startswith(f"/wp-content/concepts/{slug}/"):
             out.append("путь к файлу не /wp-content/concepts/<slug>/: " + url)
@@ -50,8 +61,17 @@ def static_checks(html, slug):
         out.append("есть prefers-reduced-motion")
     if re.search(r"<marquee\b", html, re.I):
         out.append("бегущая строка <marquee>")
-    if re.search(r":hover[^{]*\{[^}]*transform", html, re.I):
-        out.append("transform при :hover")
+    if re.search(r":hover[^{]*\{[^}]*(?<![-\w])(?:transform|translate|scale|rotate)\s*:", clean, re.I):
+        out.append("transform, translate, scale или rotate при :hover")
+    m = re.search(r"\b(localStorage|sessionStorage|indexedDB)\b|document\.cookie", clean)
+    if m:
+        out.append("хранение данных: " + m.group(0))
+    for body in scripts:
+        if re.search(r"\blocation\s*\.\s*(?:href|assign|replace)\b|\blocation\s*=(?!=)|\bwindow\s*\.\s*open\s*\(|\b(?:mailto|tel):", body):
+            out.append("уход с сайта из скрипта (location, window.open, mailto, tel)")
+            break
+    if any("/*" in b for b in styles + scripts) or any(re.search(r"(?m)(?:^|[\s;{}()])//(?!/)", b) for b in scripts):
+        out.append("комментарий в CSS или JS")
     if re.search(r"<!--", html):
         out.append("комментарий в HTML")
     return out
@@ -64,8 +84,8 @@ def route(route_obj):
         if path.is_file():
             return route_obj.fulfill(path=str(path))
         return route_obj.fulfill(status=404, body="")
-    if any(h in url for h in ALLOWED_HOSTS):
-        return route_obj.continue_()
+    if not url.startswith(ORIGIN):
+        BLOCKED.append(url)
     return route_obj.abort()
 
 
@@ -78,7 +98,7 @@ def main(slug):
     missing, errors = set(), []
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for width, height in ((375, 812), (1440, 900)):
+        for width, height in VIEWPORTS:
             page = browser.new_page(viewport={"width": width, "height": height})
             page.route("**/*", route)
             page.on("pageerror", lambda e: errors.append(str(e)))
@@ -89,6 +109,7 @@ def main(slug):
             page.screenshot(path=str(shots / f"{width}.png"), full_page=True)
             page.close()
         browser.close()
+    problems += ["внешний запрос: " + u for u in sorted(set(BLOCKED))]
     problems += ["нет файла: " + u for u in sorted(missing)]
     problems += ["ошибка JS: " + e for e in dict.fromkeys(errors)]
     print("\n".join(dict.fromkeys(problems)) or "OK")
