@@ -24,7 +24,7 @@ function gdpsy_vdoh_media( $name ) {
 	return get_theme_file_uri( 'media/vdoh/' . $name );
 }
 
-function gdpsy_related_projects( $post_id ) {
+function gdpsy_related_projects( $post_id, $types = array( 'project', 'consept' ) ) {
 	$items = array();
 	$exclude = array( absint( $post_id ) );
 	$base = array(
@@ -36,7 +36,7 @@ function gdpsy_related_projects( $post_id ) {
 		'orderby'            => array( 'date' => 'DESC', 'ID' => 'DESC' ),
 		'meta_key'           => 'case-type',
 	);
-	foreach ( array( 'project', 'consept' ) as $type ) {
+	foreach ( $types as $type ) {
 		$remaining = 9 - count( $items );
 		if ( $remaining <= 0 ) {
 			break;
@@ -51,19 +51,4 @@ function gdpsy_related_projects( $post_id ) {
 	}
 	return $items;
 }
-
-function gdpsy_project_schema( $data ) {
-	if ( ! gdpsy_is_project_case() ) {
-		return $data;
-	}
-	foreach ( $data as $key => $entity ) {
-		if ( in_array( 'BreadcrumbList', (array) ( $entity['@type'] ?? array() ), true ) ) {
-			unset( $data[ $key ] );
-		} elseif ( isset( $entity['breadcrumb'] ) ) {
-			unset( $data[ $key ]['breadcrumb'] );
-		}
-	}
-	return $data;
-}
-add_filter( 'rank_math/json_ld', 'gdpsy_project_schema', 99 );
 

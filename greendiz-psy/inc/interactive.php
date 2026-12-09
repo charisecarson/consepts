@@ -21,10 +21,6 @@ function gdpsy_interactive_goals() {
 	);
 }
 
-function gdpsy_interactive_goal() {
-	return gdpsy_interactive_filters()['goal'];
-}
-
 function gdpsy_interactive_filter_definitions() {
 	return array(
 		'goal' => array( 'taxonomy' => 'gdpsy_i_goal', 'label' => 'Задача', 'all' => 'Все задачи' ),
@@ -35,6 +31,12 @@ function gdpsy_interactive_filter_definitions() {
 }
 
 function gdpsy_interactive_filter_options() {
+	static $options = null;
+	if ( $options !== null ) {
+		return $options;
+	}
+	global $wpdb;
+	$legacy_goals = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT gdpsy_m.meta_value FROM {$wpdb->postmeta} gdpsy_m INNER JOIN {$wpdb->posts} gdpsy_p ON gdpsy_p.ID = gdpsy_m.post_id WHERE gdpsy_m.meta_key = %s AND gdpsy_p.post_type = %s AND gdpsy_p.post_status = %s", 'interactive_details_goal', 'interactive', 'publish' ) );
 	$options = array();
 	foreach ( gdpsy_interactive_filter_definitions() as $key => $definition ) {
 		$options[ $key ] = array();
@@ -44,18 +46,113 @@ function gdpsy_interactive_filter_options() {
 		$terms = get_terms( array( 'taxonomy' => $definition['taxonomy'], 'hide_empty' => false, 'orderby' => 'name', 'order' => 'ASC' ) );
 		if ( ! is_wp_error( $terms ) ) {
 			foreach ( $terms as $term ) {
-				$options[ $key ][ $term->slug ] = $term->name;
+				if ( (int) $term->count > 0 || ( $key === 'goal' && in_array( $term->slug, $legacy_goals, true ) ) ) {
+					$options[ $key ][ $term->slug ] = $term->name;
+				}
 			}
 		}
 	}
 	return $options;
 }
 
+function gdpsy_interactive_reference() {
+	static $groups = null;
+	if ( $groups !== null ) {
+		return $groups;
+	}
+	$groups = array();
+	$definitions = gdpsy_interactive_filter_definitions();
+	$options = gdpsy_interactive_filter_options();
+	$hints = array(
+		'goal' => 'Что вы получаете или делаете с помощью инструмента.',
+		'topic' => 'О чём ваша ситуация.',
+		'type' => 'Как устроен инструмент и что вы в нём делаете.',
+		'approach' => 'На какой метод опирается инструмент.',
+	);
+	foreach ( array( 'goal', 'topic', 'type', 'approach' ) as $key ) {
+		if ( empty( $definitions[ $key ] ) || empty( $options[ $key ] ) ) {
+			continue;
+		}
+		$terms = get_terms( array( 'taxonomy' => $definitions[ $key ]['taxonomy'], 'hide_empty' => false, 'orderby' => 'name', 'order' => 'ASC' ) );
+		$items = array();
+		foreach ( is_wp_error( $terms ) ? array() : $terms as $term ) {
+			if ( ! isset( $options[ $key ][ $term->slug ] ) ) {
+				continue;
+			}
+			$items[] = array(
+				'slug' => $term->slug,
+				'name' => $term->name,
+				'description' => gdpsy_text( $term->description ),
+				'url' => add_query_arg( urlencode_deep( array( $key => array( $term->slug ) ) ), gdpsy_interactive_archive_url() ),
+			);
+		}
+		if ( $items ) {
+			$groups[ $key ] = array( 'label' => $definitions[ $key ]['label'], 'hint' => $hints[ $key ], 'items' => $items );
+		}
+	}
+	return $groups;
+}
+
+function gdpsy_interactive_reference_schema() {
+	$groups = gdpsy_interactive_reference();
+	if ( ! $groups ) {
+		return array();
+	}
+	$archive = gdpsy_interactive_archive_url();
+	$graph = array();
+	foreach ( $groups as $key => $group ) {
+		$set_id = $archive . '#gz-reference-' . $key;
+		$terms = array();
+		foreach ( $group['items'] as $item ) {
+			$term = array(
+				'@type' => 'DefinedTerm',
+				'name' => $item['name'],
+				'termCode' => $item['slug'],
+				'url' => $item['url'],
+				'inDefinedTermSet' => array( '@id' => $set_id ),
+			);
+			if ( $item['description'] !== '' ) {
+				$term['description'] = $item['description'];
+			}
+			$terms[] = $term;
+		}
+		$graph[] = array(
+			'@type' => 'DefinedTermSet',
+			'@id' => $set_id,
+			'name' => $group['label'] . ': фильтр каталога интерактивов',
+			'description' => $group['hint'],
+			'url' => $archive . '#gz-interactive-reference',
+			'inLanguage' => 'ru',
+			'hasDefinedTerm' => $terms,
+		);
+	}
+	return array( '@context' => 'https://schema.org', '@graph' => $graph );
+}
+
+function gdpsy_interactive_reference_schema_output() {
+	if ( ! is_post_type_archive( 'interactive' ) || is_paged() || gdpsy_interactive_is_selection() || array_filter( gdpsy_interactive_filters() ) ) {
+		return;
+	}
+	$schema = gdpsy_interactive_reference_schema();
+	$json = $schema ? wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) : false;
+	if ( $json !== false ) {
+		echo '<script type="application/ld+json" class="gdpsy-interactive-reference-schema">' . $json . '</script>' . "\n";
+	}
+}
+add_action( 'wp_head', 'gdpsy_interactive_reference_schema_output', 30 );
+
 function gdpsy_interactive_filters() {
 	$filters = array();
 	foreach ( gdpsy_interactive_filter_options() as $key => $options ) {
-		$value = isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? wp_unslash( $_GET[ $key ] ) : '';
-		$filters[ $key ] = isset( $options[ $value ] ) ? $value : '';
+		$raw = isset( $_GET[ $key ] ) ? wp_unslash( $_GET[ $key ] ) : array();
+		$raw = is_array( $raw ) ? $raw : array( $raw );
+		$values = array();
+		foreach ( array_slice( $raw, 0, 50 ) as $value ) {
+			if ( is_string( $value ) && isset( $options[ $value ] ) && ! in_array( $value, $values, true ) ) {
+				$values[] = $value;
+			}
+		}
+		$filters[ $key ] = $values;
 	}
 	return $filters;
 }
@@ -102,12 +199,17 @@ function gdpsy_interactive_catalog_clauses( $clauses, $query ) {
 	global $wpdb;
 	$filters = $query->get( '_gdpsy_interactive_filters' );
 	foreach ( gdpsy_interactive_filter_definitions() as $key => $definition ) {
-		$slug = is_array( $filters ) ? ( $filters[ $key ] ?? '' ) : '';
-		if ( ! is_string( $slug ) || $slug === '' ) {
-			continue;
+		$slugs = is_array( $filters ) && is_array( $filters[ $key ] ?? null ) ? $filters[ $key ] : array();
+		$matches = array();
+		foreach ( $slugs as $slug ) {
+			if ( ! is_string( $slug ) || $slug === '' ) {
+				continue;
+			}
+			$matches[] = $key === 'goal' ? gdpsy_interactive_goal_match_sql( $slug ) : gdpsy_interactive_tax_match_sql( $definition['taxonomy'], $slug );
 		}
-		$match = $key === 'goal' ? gdpsy_interactive_goal_match_sql( $slug ) : gdpsy_interactive_tax_match_sql( $definition['taxonomy'], $slug );
-		$clauses['where'] .= ' AND ' . $match;
+		if ( $matches ) {
+			$clauses['where'] .= ' AND (' . implode( ' OR ', $matches ) . ')';
+		}
 	}
 	$clauses['orderby'] = gdpsy_interactive_priority_sql() . " DESC, {$wpdb->posts}.post_title ASC, {$wpdb->posts}.ID ASC";
 	return $clauses;
@@ -124,24 +226,86 @@ function gdpsy_interactive_goal_label( $post_id, $fallback ) {
 	return implode( ' · ', $labels );
 }
 
-function gdpsy_interactive_concept_query( $args ) {
-	return gdpsy_interactive_portfolio_query( $args, 'consept' );
-}
-function gdpsy_interactive_project_query( $args ) {
-	return gdpsy_interactive_portfolio_query( $args, 'project' );
-}
-function gdpsy_interactive_portfolio_query( $args, $kind ) {
+function gdpsy_interactive_portfolio_query( $args ) {
 	$args['post_type'] = array( 'portfolio' );
 	$args['post_status'] = 'publish';
 	$args['has_password'] = false;
-	$condition = array( 'key' => 'case-type', 'value' => $kind, 'compare' => '=' );
+	$condition = array( 'key' => 'case-type', 'value' => array( 'consept', 'project' ), 'compare' => 'IN' );
 	$args['meta_query'] = empty( $args['meta_query'] ) ? array( $condition ) : array( 'relation' => 'AND', $args['meta_query'], $condition );
 	return $args;
 }
-add_filter( 'acf/fields/relationship/query/key=field_gdpsy_interactive_concepts', 'gdpsy_interactive_concept_query' );
-add_filter( 'acf/fields/relationship/query/key=field_gdpsy_interactive_projects', 'gdpsy_interactive_project_query' );
+add_filter( 'acf/fields/relationship/query/key=field_gdpsy_interactive_concepts', 'gdpsy_interactive_portfolio_query' );
 
-function gdpsy_interactive_data( $post_id, $with_concepts = true ) {
+function gdpsy_interactive_prose( $value ) {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+	$html = wp_kses_post( wpautop( $value ) );
+	if ( trim( wp_strip_all_tags( $html ) ) === '' ) {
+		return '';
+	}
+	$site = wp_parse_url( home_url(), PHP_URL_HOST );
+	$tags = new WP_HTML_Tag_Processor( $html );
+	while ( $tags->next_tag( 'a' ) ) {
+		$href = $tags->get_attribute( 'href' );
+		$parts = is_string( $href ) ? wp_parse_url( $href ) : false;
+		if ( ! $parts || empty( $parts['host'] ) || strcasecmp( $parts['host'], (string) $site ) === 0 || ! in_array( $parts['scheme'] ?? 'https', array( 'http', 'https' ), true ) ) {
+			continue;
+		}
+		$tags->set_attribute( 'target', '_blank' );
+		$tags->set_attribute( 'rel', 'noopener noreferrer' );
+	}
+	return $tags->get_updated_html();
+}
+
+function gdpsy_interactive_frames( $rows ) {
+	$frames = array();
+	foreach ( is_array( $rows ) ? $rows : array() as $row ) {
+		$image = is_array( $row ) ? ( $row['image'] ?? 0 ) : 0;
+		$id = absint( is_array( $image ) ? ( $image['ID'] ?? 0 ) : $image );
+		if ( $id > 0 && wp_attachment_is_image( $id ) ) {
+			$frames[] = array( 'id' => $id, 'alt' => gdpsy_text( $row['alt'] ?? '' ) );
+		}
+	}
+	return $frames;
+}
+
+function gdpsy_interactive_frame_image( $id, $alt, $first ) {
+	$image = wp_get_attachment_image_src( $id, 'full' );
+	if ( ! $image ) {
+		return '';
+	}
+	$size = $image[1] > 0 && $image[2] > 0 ? ' width="' . (int) $image[1] . '" height="' . (int) $image[2] . '"' : '';
+	return '<img src="' . esc_url( $image[0] ) . '"' . $size . ' alt="' . esc_attr( $alt ) . '" loading="' . ( $first ? 'eager' : 'lazy' ) . '" decoding="async"' . ( $first ? ' fetchpriority="high"' : '' ) . '>';
+}
+
+function gdpsy_interactive_demo_label( $post_id, $custom ) {
+	$custom = mb_substr( gdpsy_text( $custom ), 0, 40 );
+	if ( $custom !== '' ) {
+		return $custom;
+	}
+	$labels = array(
+		'quiz' => 'Пройти квиз',
+		'questionnaire' => 'Пройти опрос',
+		'test-screening' => 'Пройти тест',
+		'exercise' => 'Попробовать упражнение',
+		'practice' => 'Попробовать практику',
+		'journal' => 'Открыть дневник',
+		'game' => 'Попробовать игру',
+		'map' => 'Открыть карту',
+		'planner' => 'Составить план',
+		'checklist' => 'Открыть чек-лист',
+	);
+	$terms = taxonomy_exists( 'gdpsy_i_type' ) ? get_the_terms( $post_id, 'gdpsy_i_type' ) : false;
+	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+		if ( isset( $labels[ $term->slug ] ) ) {
+			return $labels[ $term->slug ];
+		}
+	}
+	return 'Попробовать';
+}
+
+function gdpsy_interactive_data( $post_id, $full = true ) {
 	$raw = gdpsy_field( 'interactive_details', $post_id );
 	$raw = is_array( $raw ) ? $raw : array();
 	$data = array();
@@ -149,16 +313,31 @@ function gdpsy_interactive_data( $post_id, $with_concepts = true ) {
 		$data[ $key ] = gdpsy_text( $raw[ $key ] ?? '' );
 	}
 	$data['goal_label'] = gdpsy_interactive_goal_label( $post_id, gdpsy_interactive_goals()[ $data['goal'] ] ?? '' );
-	foreach ( array( 'scenario', 'basis_ref' ) as $key ) {
-		$value = $raw[ $key ] ?? '';
-		$data[ $key ] = is_string( $value ) ? wp_kses_post( wpautop( $value ) ) : '';
-		if ( trim( wp_strip_all_tags( $data[ $key ] ) ) === '' ) { $data[ $key ] = ''; }
-	}
 	$price = $raw['price'] ?? null;
 	$data['price'] = is_scalar( $price ) && is_numeric( $price ) && is_finite( (float) $price ) && (float) $price >= 0 ? (float) $price : null;
 	$data['price_from'] = in_array( $raw['price_from'] ?? false, array( true, 1, '1' ), true );
-	$data['concepts'] = $with_concepts ? gdpsy_interactive_portfolio( $post_id, 'consept' ) : array();
-	$data['projects'] = $with_concepts ? gdpsy_interactive_portfolio( $post_id, 'project' ) : array();
+	$data['scenario'] = '';
+	$data['demo_label'] = '';
+	$data['frames'] = array();
+	$data['time'] = '';
+	$data['sections'] = array();
+	$data['concepts'] = array();
+	$data['projects'] = array();
+	if ( ! $full ) {
+		return $data;
+	}
+	$data['scenario'] = gdpsy_interactive_prose( $raw['scenario'] ?? '' );
+	$data['demo_label'] = gdpsy_interactive_demo_label( $post_id, $raw['demo_label'] ?? '' );
+	$data['frames'] = gdpsy_interactive_frames( $raw['frames'] ?? array() );
+	$data['time'] = gdpsy_text( $raw['facts_time'] ?? '' );
+	foreach ( array( 'basis_ref' => 'На чём основан', 'sources' => 'Источники', 'privacy' => 'Приватность' ) as $key => $label ) {
+		$html = gdpsy_interactive_prose( $raw[ $key ] ?? '' );
+		if ( $html !== '' ) {
+			$data['sections'][] = array( 'key' => $key, 'label' => $label, 'html' => $html );
+		}
+	}
+	$data['concepts'] = gdpsy_interactive_portfolio( $post_id, 'consept' );
+	$data['projects'] = gdpsy_interactive_portfolio( $post_id, 'project' );
 	return $data;
 }
 
@@ -170,62 +349,60 @@ function gdpsy_interactive_price( $data ) {
 	return ( $data['price_from'] ? 'от ' : '' ) . number_format_i18n( $data['price'], $decimals ) . ' ₽';
 }
 
+function gdpsy_interactive_contact_message() {
+	return 'Здравствуйте, Анастасия! Хочу обсудить подключение интерактива «' . gdpsy_text( get_the_title( get_queried_object_id() ) ) . '» к моему сайту.';
+}
+
 function gdpsy_interactive_breadcrumbs( $post_id = 0 ) {
 	$items = array( array( 'title' => 'Главная', 'url' => home_url( '/' ) ) );
 	$items[] = array( 'title' => 'Интерактивы', 'url' => $post_id ? gdpsy_interactive_archive_url() : '' );
-	if ( $post_id ) {
-		$items[] = array( 'title' => get_the_title( $post_id ), 'url' => '' );
-	}
 	return $items;
 }
 
-function gdpsy_interactive_schema( $data ) {
-	if ( ! gdpsy_is_interactive() ) {
-		return $data;
+function gdpsy_interactive_menu_current( $classes, $item ) {
+	if ( ! is_singular( 'interactive' ) || ! is_string( $item->url ) ) {
+		return $classes;
 	}
-	foreach ( $data as $key => $entity ) {
-		if ( in_array( 'BreadcrumbList', (array) ( $entity['@type'] ?? array() ), true ) ) {
-			unset( $data[ $key ] );
-		} elseif ( isset( $entity['breadcrumb'] ) ) {
-			unset( $data[ $key ]['breadcrumb'] );
-		}
+	$path = static fn( $url ) => untrailingslashit( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+	$host = wp_parse_url( $item->url, PHP_URL_HOST );
+	if ( ( $host === null || strcasecmp( (string) $host, (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) === 0 ) && $path( $item->url ) === $path( gdpsy_interactive_archive_url() ) ) {
+		$classes[] = 'current-menu-item';
 	}
-	return $data;
+	return array_unique( $classes );
 }
-add_filter( 'rank_math/json_ld', 'gdpsy_interactive_schema', 99 );
-
+add_filter( 'nav_menu_css_class', 'gdpsy_interactive_menu_current', 10, 2 );
 
 function gdpsy_interactive_demo_file( $post_id ) {
 	$post = get_post( $post_id );
 	if ( ! $post || $post->post_type !== 'interactive' || post_password_required( $post ) ) { return ''; }
-	$slug = rawurldecode( $post->post_name );
-	if ( ! preg_match( '/^[\p{L}\p{N}_-]+$/u', $slug ) ) { return ''; }
-	$directory = realpath( WP_CONTENT_DIR . '/interactives' );
-	$file = $directory ? realpath( $directory . '/' . $slug . '.html' ) : false;
-	return $file && dirname( $file ) === $directory && is_file( $file ) && is_readable( $file ) && filesize( $file ) > 0 ? $file : '';
+	return gdpsy_demo_file( 'interactives', rawurldecode( $post->post_name ) );
 }
 
-function gdpsy_interactive_document( $post_id ) {
+function gdpsy_interactive_demo_html( $post_id ) {
 	static $documents = array();
-	if ( post_password_required( $post_id ) ) { return false; }
-	if ( array_key_exists( $post_id, $documents ) ) { return $documents[ $post_id ]; }
-	$file = gdpsy_interactive_demo_file( $post_id );
-	$html = $file !== '' ? file_get_contents( $file ) : '';
-	$documents[ $post_id ] = false;
-	if ( ! is_string( $html ) || ! preg_match( '/<head\b[^>]*>(.*?)<\/head>/is', $html, $head ) || ! preg_match( '/<body\b([^>]*)>(.*?)<\/body>/is', $html, $body ) || trim( $body[2] ) === '' ) { return false; }
-	$head = preg_replace( '#<title\b[^>]*>.*?</title>|<meta\b[^>]*>#is', '', $head[1] );
-	$documents[ $post_id ] = array( 'head' => $head, 'body_attributes' => $body[1], 'body' => $body[2] );
+	if ( post_password_required( $post_id ) ) {
+		return '';
+	}
+	if ( ! isset( $documents[ $post_id ] ) ) {
+		$file = gdpsy_interactive_demo_file( $post_id );
+		$html = $file !== '' ? gdpsy_demo_html( $file, 'interactives' ) : '';
+		$valid = is_string( $html ) && preg_match( '/<head\b[^>]*>/i', $html ) && preg_match( '/<body\b[^>]*>(.*?)<\/body>/is', $html, $body ) && trim( $body[1] ) !== '';
+		$documents[ $post_id ] = $valid ? $html : '';
+	}
 	return $documents[ $post_id ];
 }
 
-function gdpsy_interactive_render_mobile_demo() {
+function gdpsy_interactive_render_demo() {
 	if ( ! is_singular( 'interactive' ) || ! isset( $_GET['gdpsy-interactive-demo'] ) || ! is_string( $_GET['gdpsy-interactive-demo'] ) || wp_unslash( $_GET['gdpsy-interactive-demo'] ) !== '1' ) { return; }
-	$post_id = get_queried_object_id();
-	$valid = (bool) gdpsy_interactive_document( $post_id );
-	$file = $valid ? gdpsy_interactive_demo_file( $post_id ) : '';
-	$html = $file !== '' ? file_get_contents( $file ) : false;
-	$valid = is_string( $html ) && trim( $html ) !== '';
-	if ( ! $valid ) { $html = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><p>Демонстрация сейчас недоступна.</p></body></html>'; }
+	$html = gdpsy_interactive_demo_html( get_queried_object_id() );
+	$valid = $html !== '';
+	if ( $valid ) {
+		$html = preg_replace( '#<link\b[^>]*href\s*=\s*[\x22\x27](?:https?:)?//fonts\.(?:googleapis|gstatic)\.com[^\x22\x27]*[\x22\x27][^>]*>#i', '', $html );
+		$fonts = '<style data-gdpsy-fonts>' . gdpsy_shadow_css( 'interactive', array( 'styles' ) )['fonts'] . '</style>';
+		$html = preg_replace_callback( '/<head\b[^>]*>/i', function ( $match ) use ( $fonts ) { return $match[0] . $fonts; }, $html, 1 );
+	} else {
+		$html = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><p>Демонстрация сейчас недоступна.</p></body></html>';
+	}
 	status_header( $valid ? 200 : 404 );
 	nocache_headers();
 	header( 'Content-Type: text/html; charset=utf-8' );
@@ -235,45 +412,7 @@ function gdpsy_interactive_render_mobile_demo() {
 	echo $html;
 	exit;
 }
-add_action( 'template_redirect', 'gdpsy_interactive_render_mobile_demo', 0 );
-
-function gdpsy_interactive_inline_demo() {
-	return is_singular( 'interactive' ) && (bool) gdpsy_interactive_document( get_queried_object_id() );
-}
-
-function gdpsy_interactive_style_tag( $html, $handle ) {
-	return gdpsy_interactive_inline_demo() && strpos( $handle, 'gdpsy-' ) === 0 ? '' : $html;
-}
-add_filter( 'style_loader_tag', 'gdpsy_interactive_style_tag', 10, 2 );
-
-function gdpsy_interactive_theme_css() {
-	$css = '';
-	foreach ( array( 'styles', 'theme', 'blog', 'article', 'interactive' ) as $name ) {
-		$path = get_theme_file_path( 'css/' . $name . '.css' );
-		if ( is_readable( $path ) ) { $css .= file_get_contents( $path ) . "\n"; }
-	}
-	$css = strtr( $css, array( 'Onest' => 'GDPSY Onest', 'Lora' => 'GDPSY Lora', 'Playfair Display' => 'GDPSY Playfair Display' ) );
-	preg_match_all( '/@font-face\s*\{[^}]+\}/s', $css, $faces );
-	$fonts = str_replace( 'url(../fonts/', 'url(' . esc_url( get_theme_file_uri( 'fonts/' ) ), implode( "\n", $faces[0] ) );
-	$css = preg_replace( '/@font-face\s*\{[^}]+\}/s', '', $css );
-	$css = str_replace( "html[data-serif='lora']", ':host', $css );
-	$css = preg_replace( '/\bhtml(?=\s*[{,])/', ':host', $css );
-	return array( 'css' => $css, 'fonts' => $fonts );
-}
-
-function gdpsy_interactive_scope_scripts() {
-	if ( ! gdpsy_interactive_inline_demo() ) { return; }
-	wp_enqueue_script( 'gdpsy-theme-scope', get_theme_file_uri( 'js/theme-scope.js' ), array(), gdpsy_asset_version( 'js/theme-scope.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'gdpsy-interactive-demo', get_theme_file_uri( 'js/interactive-demo.js' ), array( 'gdpsy-theme-scope' ), gdpsy_asset_version( 'js/interactive-demo.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'gdpsy-interactive-preview', get_theme_file_uri( 'js/concept-shell.js' ), array( 'gdpsy-theme-scope' ), gdpsy_asset_version( 'js/concept-shell.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_add_inline_script( 'gdpsy-interactive-preview', 'window.GdpsyInteractivePreviewConfig={hasDemo:true};', 'before' );
-	foreach ( wp_scripts()->registered as $handle => $script ) {
-		if ( strpos( $handle, 'gdpsy-' ) === 0 && $handle !== 'gdpsy-theme-scope' ) {
-			if ( ! in_array( 'gdpsy-theme-scope', $script->deps, true ) ) { $script->deps[] = 'gdpsy-theme-scope'; }
-		}
-	}
-}
-add_action( 'wp_enqueue_scripts', 'gdpsy_interactive_scope_scripts', 20 );
+add_action( 'template_redirect', 'gdpsy_interactive_render_demo', 0 );
 
 function gdpsy_interactive_saved_ids() {
 	$value = isset( $_GET['selection_ids'] ) && is_string( $_GET['selection_ids'] ) ? wp_unslash( $_GET['selection_ids'] ) : '';
@@ -283,6 +422,14 @@ function gdpsy_interactive_saved_ids() {
 
 function gdpsy_interactive_is_selection() {
 	return isset( $_GET['selection'] ) && is_string( $_GET['selection'] ) && $_GET['selection'] === '1';
+}
+
+function gdpsy_interactive_titles() {
+	$titles = array();
+	foreach ( get_posts( array( 'post_type' => 'interactive', 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => 500, 'no_found_rows' => true, 'orderby' => 'title', 'order' => 'ASC' ) ) as $post ) {
+		$titles[ $post->ID ] = gdpsy_text( get_the_title( $post ) );
+	}
+	return $titles;
 }
 
 function gdpsy_interactive_save_button( $post_id, $icon = false ) {

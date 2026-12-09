@@ -50,7 +50,7 @@ $gdpsy_toc = array(
 	<div class="gz-article-layout">
 		<aside class="gz-article-sidebar" aria-label="Навигация по странице и возможностям">
 			<div class="gz-article-sticky">
-				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1100px)" open>
+				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
 					<summary id="gz-article-toc-title">Содержание<span aria-hidden="true">+</span></summary>
 					<div class="gz-quiet-details-content"><nav aria-labelledby="gz-article-toc-title"><ol class="gz-article-toc">
 						<?php foreach ( $gdpsy_toc as $gdpsy_id => $gdpsy_label ) : ?>
@@ -59,7 +59,7 @@ $gdpsy_toc = array(
 					</ol></nav></div>
 				</details>
 				<?php $gdpsy_pages = gdpsy_possibility_pages(); if ( $gdpsy_pages ) : ?>
-				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1100px)" open>
+				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
 					<summary id="gz-article-categories-title">Возможности сайта<span aria-hidden="true">+</span></summary>
 					<div class="gz-quiet-details-content"><nav aria-labelledby="gz-article-categories-title"><ul class="gz-blog-category-list">
 						<?php $gdpsy_overview = gdpsy_page_url( 'possibilities' ); if ( $gdpsy_overview !== '' ) : ?><li><a href="<?php echo esc_url( $gdpsy_overview ); ?>">Все возможности</a></li><?php endif; ?>
@@ -138,7 +138,7 @@ $gdpsy_toc = array(
 					<h2 id="gz-courses-survey" tabindex="-1">Скидка за участие <em>в опросе</em></h2>
 					<p>Расскажите, нужна ли вам продажа курсов на своём сайте и какие возможности пригодятся. Ваши ответы помогут мне определить состав услуги.</p>
 					<p class="gz-course-offer-terms">При запуске модуля скидка 20% будет действовать на его подключение. Скидка закрепляется за вашим email.</p>
-					<button class="gz-primary gz-button gz-button--white" type="button" data-open-dialog="gz-course-survey" aria-haspopup="dialog" aria-controls="gz-course-survey">Рассказать о своих задачах <span aria-hidden="true">↗</span></button>
+					<button class="gz-primary gz-button gz-button--white" type="button" data-open-dialog="gz-course-survey" aria-haspopup="dialog" aria-controls="gz-course-survey">Рассказать о своих задачах</button>
 					<p class="gz-course-offer-note">В опросе можно отдельно выбрать письмо о запуске.</p>
 				</div>
 			</section>

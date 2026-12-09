@@ -60,6 +60,34 @@ function gdpsy_privacy_url() {
 	return get_privacy_policy_url() ?: gdpsy_page_url( 'privacy-policy' );
 }
 
+function gdpsy_consent_slug( $kind = 'contact' ) {
+	if ( $kind === 'analytics' ) {
+		return 'analytics-consent';
+	}
+	return $kind === 'launch' ? 'launch-data-consent' : ( in_array( $kind, array( 'survey', 'cabinet_survey' ), true ) ? 'survey-data-consent' : 'request-data-consent' );
+}
+
+function gdpsy_consent_url( $kind = 'contact' ) {
+	return gdpsy_page_url( gdpsy_consent_slug( $kind ) );
+}
+
+function gdpsy_consent_document( $kind ) {
+	$page = get_page_by_path( gdpsy_consent_slug( $kind ) );
+	if ( ! $page || $page->post_status !== 'publish' || $page->post_password !== '' || trim( $page->post_content ) === '' ) {
+		return null;
+	}
+	return array(
+		'url' => get_permalink( $page ),
+		'revision' => hash( 'sha256', $page->post_content ),
+		'text' => wp_strip_all_tags( strip_shortcodes( $page->post_content ) ),
+		'conditional_launch' => in_array( $kind, array( 'survey', 'cabinet_survey' ), true ) && strpos( $page->post_content, '<!-- gdpsy-consent:survey-conditional-launch-v1 -->' ) !== false,
+	);
+}
+
+function gdpsy_launch_label() {
+	return 'Хочу получить одно рекламное письмо о запуске модуля.';
+}
+
 function gdpsy_price_label( $ids, $prefix = '' ) {
 	$sum = 0;
 	foreach ( (array) $ids as $id ) {
@@ -79,9 +107,9 @@ function gdpsy_case_filter() {
 
 function gdpsy_archive_offers() {
 	return array(
-		'all' => array( 'Пока не знаете, с чего начать?', 'Расскажите о своей практике и задаче. Вместе определим, что вам ближе: адаптация концепта или разработка с нуля.', 'Помогите выбрать', 'Здравствуйте, Анастасия! Помогите выбрать между концептом и разработкой сайта с нуля.' ),
-		'project' => array( 'Начнём с вашей задачи', 'Расскажите о клиентах, подходе и планах. Предложу структуру и состав сайта, затем зафиксируем объём работ, стоимость и сроки.', 'Рассказать о задаче', 'Здравствуйте, Анастасия! Хочу обсудить разработку сайта с нуля: структуру, состав и этапы работы.' ),
-		'consept' => array( 'Близкий по духу. Только ваш.', 'Адаптирую тексты и фото под вашу практику, добавлю до трёх информационных блоков в том же дизайне. После покупки сниму концепт с продажи.', 'Обсудить адаптацию', 'Здравствуйте, Анастасия! Хочу обсудить выбор и адаптацию концепта под мою практику.' ),
+		'all' => array( 'Пока не знаете, с чего начать?', 'Расскажите о своей практике и задаче. Вместе подберём тариф — Mini, Medium или Pro — и определим, какой стиль вам близок.', 'Помогите выбрать', 'Здравствуйте, Анастасия! Помогите выбрать тариф и стиль для моего сайта.' ),
+		'project' => array( 'Начнём с вашей задачи', 'Расскажите о клиентах, подходе и планах. Предложу структуру и состав сайта, затем зафиксируем объём работ, стоимость и сроки.', 'Рассказать о задаче', 'Здравствуйте, Анастасия! Хочу обсудить создание сайта: структуру, состав и тариф.' ),
+		'consept' => array( "Стиль — основа.\nДизайн — ваш.", 'Концепты — примеры и отправная точка. Дизайн вашего сайта всегда индивидуальный: возьмём близкий вам стиль и соберём его под вашу практику в тарифе Mini, Medium или Pro.', 'Обсудить дизайн', 'Здравствуйте, Анастасия! Хочу обсудить индивидуальный дизайн сайта на основе понравившегося концепта.' ),
 	);
 }
 
@@ -94,3 +122,4 @@ function gdpsy_portfolio_query( $query ) {
 	}
 }
 add_action( 'pre_get_posts', 'gdpsy_portfolio_query' );
+

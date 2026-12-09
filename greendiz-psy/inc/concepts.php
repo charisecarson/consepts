@@ -12,21 +12,13 @@ function gdpsy_concept_file( $post_id ) {
 	if ( ! $post || $post->post_type !== 'portfolio' || gdpsy_field( 'case-type', $post_id ) !== 'consept' || post_password_required( $post ) ) {
 		return '';
 	}
-	$slug = rawurldecode( $post->post_name );
-	if ( ! preg_match( '/^[\p{L}\p{N}_-]+$/u', $slug ) ) {
-		return '';
-	}
-	$directory = realpath( WP_CONTENT_DIR . '/concepts' );
-	$file = $directory ? realpath( $directory . '/' . $slug . '.html' ) : false;
-	return $file && dirname( $file ) === $directory && is_file( $file ) && is_readable( $file ) ? $file : '';
+	return gdpsy_demo_file( 'concepts', rawurldecode( $post->post_name ) );
 }
 
 function gdpsy_concept_page() {
 	$saved = gdpsy_option( 'concept-page' );
 	$defaults = array(
 		'notice_text' => 'Дальше концепт сайта: имена, тексты и контакты условные',
-		'unique_title' => 'Каждый концепт существует в одном экземпляре.',
-		'offer_note' => 'После покупки он уходит из портфолио — такого сайта больше ни у кого не будет.',
 	);
 	foreach ( $defaults as $key => $default ) {
 		$value = is_array( $saved ) ? gdpsy_text( $saved[ $key ] ?? '' ) : '';
@@ -35,70 +27,24 @@ function gdpsy_concept_page() {
 	return $defaults;
 }
 
-function gdpsy_concept_labels( $value, $labels = array() ) {
-	if ( is_scalar( $value ) ) {
-		$value = preg_split( '/\R+|,\s*/u', (string) $value );
-	} elseif ( is_array( $value ) && ( isset( $value['label'] ) || isset( $value['value'] ) ) ) {
-		$value = array( $value );
-	}
-	$result = array();
-	foreach ( is_array( $value ) ? $value : array() as $item ) {
-		if ( $item instanceof WP_Term ) {
-			$text = $item->name;
-		} elseif ( is_array( $item ) ) {
-			$text = $item['label'] ?? $item['value'] ?? '';
-		} elseif ( is_numeric( $item ) && ( $term = get_term( (int) $item ) ) && ! is_wp_error( $term ) ) {
-			$text = $term->name;
-		} else {
-			$text = $item;
-		}
-		$text = gdpsy_text( $text );
-		$text = gdpsy_text( $labels[ $text ] ?? $text );
-		if ( $text !== '' ) {
-			$result[] = $text;
-		}
-	}
-	return array_values( array_unique( $result ) );
-}
-
-function gdpsy_concept_choices( $name, $group, $post_id ) {
-	if ( ! function_exists( 'get_field_object' ) ) {
-		return array();
-	}
-	$object = get_field_object( $group, $post_id );
-	foreach ( is_array( $object ) ? ( $object['sub_fields'] ?? array() ) : array() as $field ) {
-		if ( ( $field['name'] ?? '' ) === $name && is_array( $field['choices'] ?? null ) ) {
-			return $field['choices'];
-		}
-	}
-	$object = get_field_object( $name, $post_id );
-	return is_array( $object ) && is_array( $object['choices'] ?? null ) ? $object['choices'] : array();
+function gdpsy_concept_offer( $post_id ) {
+	$title = html_entity_decode( wp_strip_all_tags( get_the_title( $post_id ) ), ENT_QUOTES, 'UTF-8' );
+	return array(
+		'label'  => 'Обсудить такой стиль',
+		'preset' => 'Здравствуйте, Анастасия! Мне близок стиль концепта «' . $title . '», хочу обсудить индивидуальный дизайн на его основе.',
+	);
 }
 
 function gdpsy_concept_theme_css() {
-	static $compiled = null;
-	if ( $compiled !== null ) {
-		return $compiled;
-	}
-	$css = '';
-	foreach ( array( 'styles', 'theme', 'concept' ) as $name ) {
-		$path = get_theme_file_path( 'css/' . $name . '.css' );
-		if ( is_readable( $path ) ) {
-			$css .= file_get_contents( $path ) . "\n";
-		}
-	}
-	$css = strtr( $css, array( 'Onest' => 'GDPSY Onest', 'Lora' => 'GDPSY Lora', 'Playfair Display' => 'GDPSY Playfair Display' ) );
-	preg_match_all( '/@font-face\s*\{[^}]+\}/s', $css, $faces );
-	$fonts = str_replace( 'url(../fonts/', 'url(' . esc_url( get_theme_file_uri( 'fonts/' ) ), implode( "\n", $faces[0] ) );
-	$css = preg_replace( '/@font-face\s*\{[^}]+\}/s', '', $css );
-	$css = str_replace( "html[data-serif='lora']", ':host', $css );
-	$css = preg_replace( '/\bhtml(?=\s*[{,])/', ':host', $css );
-	$compiled = array( 'css' => $css, 'fonts' => $fonts );
-	return $compiled;
+	return gdpsy_shadow_css( 'concept', array( 'styles', 'theme', 'projects', 'concept' ) );
 }
 
-function gdpsy_concept_styles() {
+function gdpsy_concept_styles( $linked = false ) {
 	$compiled = gdpsy_concept_theme_css();
+	if ( $linked && $compiled['url'] !== '' ) {
+		echo '<link rel="stylesheet" href="' . esc_url( $compiled['url'] ) . '">';
+		return;
+	}
 	echo '<style>' . $compiled['css'] . '</style>';
 }
 
@@ -132,70 +78,122 @@ function gdpsy_concept_adminbar() {
 	return array( $head, ob_get_clean() );
 }
 
-function gdpsy_concept_noindex() {
-	if ( gdpsy_is_concept() && ! headers_sent() ) {
+function gdpsy_concept_is_raw() {
+	return isset( $_GET['gdd-raw'] ) && is_string( $_GET['gdd-raw'] ) && wp_unslash( $_GET['gdd-raw'] ) === '1';
+}
+
+function gdpsy_concept_seo( $post_id ) {
+	$info = gdpsy_portfolio_info( $post_id );
+	$url = get_permalink( $post_id );
+	$title = wp_get_document_title();
+	$description = gdpsy_text( get_post_meta( $post_id, 'rank_math_description', true ) );
+	if ( $description === '' || strpos( $description, '%' ) !== false ) {
+		$description = gdpsy_text( $info['opisanie'] ?? '' );
+	}
+	if ( $description === '' && has_excerpt( $post_id ) ) {
+		$description = gdpsy_text( get_the_excerpt( $post_id ) );
+	}
+	$description = $description !== '' ? wp_html_excerpt( $description, 300, '…' ) : '';
+	$image = has_post_thumbnail( $post_id ) ? get_the_post_thumbnail_url( $post_id, 'large' ) : '';
+	$html = '<title>' . esc_html( $title ) . '</title>';
+	$html .= '<link rel="canonical" href="' . esc_url( $url ) . '">';
+	$meta = array(
+		array( 'property', 'og:locale', 'ru_RU' ),
+		array( 'property', 'og:type', 'website' ),
+		array( 'property', 'og:site_name', get_bloginfo( 'name' ) ),
+		array( 'property', 'og:title', $title ),
+		array( 'property', 'og:url', $url ),
+		array( 'name', 'twitter:card', $image ? 'summary_large_image' : 'summary' ),
+	);
+	if ( $description !== '' ) {
+		array_unshift( $meta, array( 'name', 'description', $description ) );
+		$meta[] = array( 'property', 'og:description', $description );
+	}
+	if ( $image ) {
+		$meta[] = array( 'property', 'og:image', $image );
+	}
+	foreach ( $meta as $item ) {
+		$html .= '<meta ' . $item[0] . '="' . esc_attr( $item[1] ) . '" content="' . esc_attr( $item[2] ) . '">';
+	}
+	return $html;
+}
+
+function gdpsy_concept_icons() {
+	ob_start();
+	gdpsy_favicon();
+	wp_site_icon();
+	return ob_get_clean();
+}
+
+function gdpsy_concept_strip_icons( $html ) {
+	return preg_replace_callback( '#<link\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>#i', function ( $match ) {
+		if ( ! preg_match( '#\brel\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))#i', $match[0], $rel ) ) {
+			return $match[0];
+		}
+		$tokens = preg_split( '#\s+#', strtolower( trim( $rel[1] . ( $rel[2] ?? '' ) . ( $rel[3] ?? '' ) ) ) );
+		return array_intersect( $tokens, array( 'icon', 'apple-touch-icon', 'apple-touch-icon-precomposed', 'mask-icon', 'manifest' ) ) ? '' : $match[0];
+	}, $html );
+}
+
+function gdpsy_concept_send( $html, $raw = false ) {
+	status_header( 200 );
+	if ( is_user_logged_in() ) {
+		nocache_headers();
+	}
+	header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
+	if ( $raw ) {
 		header( 'X-Robots-Tag: noindex, follow' );
 	}
+	echo $html;
 }
-add_action( 'template_redirect', 'gdpsy_concept_noindex' );
-add_filter( 'wp_robots', function ( $robots ) {
-	if ( gdpsy_is_concept() ) {
-		unset( $robots['index'], $robots['nofollow'] );
-		$robots['noindex'] = true;
-		$robots['follow'] = true;
+
+function gdpsy_concept_raw_document( $post_id, $html ) {
+	$head = '<meta name="robots" content="noindex, follow"><title>' . esc_html( get_the_title( $post_id ) ) . '</title><link rel="canonical" href="' . esc_url( get_permalink( $post_id ) ) . '"><style>html:root{overflow-x:clip}</style>';
+	if ( ! preg_match( '/<head\b/i', $html ) || ! preg_match( '/<body\b/i', $html ) ) {
+		$html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' . $html . '</body></html>';
 	}
-	return $robots;
-} );
+	$html = preg_replace( '#<title\b[^>]*>.*?</title>#is', '', $html );
+	$html = preg_replace( '#<meta\b(?=[^>]*\b(?:name|property)\s*=\s*["\x27]?(?:robots|googlebot|bingbot|description|og:|twitter:))[^>]*>#i', '', $html );
+	$html = preg_replace( '#<link\b(?=[^>]*\brel\s*=\s*["\x27]?canonical\b)[^>]*>#i', '', $html );
+	$html = gdpsy_concept_strip_icons( $html );
+	return gdpsy_concept_insert( $html, '/<head\b[^>]*>/i', $head . gdpsy_concept_icons() );
+}
+
+function gdpsy_concept_page_document( $post_id, $has_demo ) {
+	$head = gdpsy_concept_seo( $post_id );
+	$asset = 'css/concept-stage.css';
+	$head .= '<link rel="stylesheet" href="' . esc_url( get_theme_file_uri( $asset ) ) . '?ver=' . esc_attr( gdpsy_asset_version( $asset ) ) . '">';
+	$compiled = gdpsy_concept_theme_css();
+	$head .= '<style data-gdpsy-fonts>' . $compiled['fonts'] . '</style><style>html{background:#f3efea}body{margin:0}</style>';
+	$config = array( 'url' => admin_url( 'admin-ajax.php' ), 'hasDemo' => $has_demo );
+	$head .= '<script>window.GdpsyConceptConfig=' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';window.GdpsyFormConfig={url:window.GdpsyConceptConfig.url};</script>';
+	foreach ( array( 'theme-scope', 'forms', 'contact', 'navigation', 'common', 'cookie', 'articles', 'concept-viewer' ) as $name ) {
+		$script = 'js/' . $name . '.js';
+		$head .= '<script src="' . esc_url( get_theme_file_uri( $script ) ) . '?ver=' . esc_attr( gdpsy_asset_version( $script ) ) . '" defer></script>';
+	}
+	ob_start();
+	get_template_part( 'template-parts/concept-shell', null, array( 'post_id' => $post_id, 'has_demo' => $has_demo ) );
+	$shell = ob_get_clean();
+	ob_start();
+	get_template_part( 'template-parts/concept-details', null, array( 'post_id' => $post_id ) );
+	$footer = ob_get_clean();
+	list( $bar_head, $bar_body ) = gdpsy_concept_adminbar();
+	$metrika = gdpsy_metrika_parts();
+	return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' . $head . gdpsy_concept_icons() . $bar_head . $metrika['head'] . '</head><body>' . $metrika['body'] . $bar_body . $shell . $footer . '</body></html>';
+}
 
 function gdpsy_render_concept( $post_id ) {
 	if ( ! gdpsy_is_concept() || post_password_required( $post_id ) ) {
 		return false;
 	}
 	$file = gdpsy_concept_file( $post_id );
-	$html = $file !== '' ? file_get_contents( $file ) : '';
-	$has_demo = is_string( $html ) && trim( $html ) !== '';
-	if ( ! $has_demo ) {
-		$html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>';
-	}
-	$raw = $has_demo && isset( $_GET['gdd-raw'] ) && is_string( $_GET['gdd-raw'] ) && wp_unslash( $_GET['gdd-raw'] ) === '1';
-	$head = '<meta name="robots" content="noindex, follow"><title>' . esc_html( get_the_title( $post_id ) ) . '</title>';
-	$shell = '';
-	$footer = '';
-	if ( ! $raw ) {
-		foreach ( array( 'css/concept-stage.css' ) as $asset ) {
-			$head .= '<link rel="stylesheet" href="' . esc_url( get_theme_file_uri( $asset ) ) . '?ver=' . esc_attr( gdpsy_asset_version( $asset ) ) . '">';
+	if ( $file !== '' && gdpsy_concept_is_raw() ) {
+		$html = gdpsy_demo_html( $file, 'concepts' );
+		if ( is_string( $html ) && trim( $html ) !== '' ) {
+			gdpsy_concept_send( gdpsy_concept_raw_document( $post_id, $html ), true );
+			return true;
 		}
-		$compiled = gdpsy_concept_theme_css();
-		$head .= '<style data-gdpsy-fonts>' . $compiled['fonts'] . '</style>';
-		$config = array( 'url' => admin_url( 'admin-ajax.php' ), 'hasDemo' => $has_demo );
-		$head .= '<script>window.GdpsyConceptConfig=' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';window.GdpsyFormConfig={url:window.GdpsyConceptConfig.url};</script>';
-		foreach ( array( 'theme-scope', 'forms', 'contact', 'navigation', 'common', 'cookie', 'concept-shell' ) as $name ) {
-			$asset = 'js/' . $name . '.js';
-			$head .= '<script src="' . esc_url( get_theme_file_uri( $asset ) ) . '?ver=' . esc_attr( gdpsy_asset_version( $asset ) ) . '" defer></script>';
-		}
-		ob_start();
-		get_template_part( 'template-parts/concept-shell', null, array( 'post_id' => $post_id, 'has_demo' => $has_demo ) );
-		$shell = ob_get_clean();
-		ob_start();
-		get_template_part( 'template-parts/concept-details', null, array( 'post_id' => $post_id ) );
-		$footer = ob_get_clean();
-		list( $bar_head, $bar_body ) = gdpsy_concept_adminbar();
-		$head .= $bar_head;
-		$shell = $bar_body . $shell;
 	}
-	if ( ! preg_match( '/<head\b/i', $html ) || ! preg_match( '/<body\b/i', $html ) ) {
-		$html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' . $html . '</body></html>';
-	}
-	$html = preg_replace( '#<title\b[^>]*>.*?</title>#is', '', $html );
-	$html = preg_replace( '#<meta\b(?=[^>]*\bname\s*=\s*["\x27]?(?:robots|googlebot|bingbot)\b)[^>]*>#i', '', $html );
-	$html = gdpsy_concept_insert( $html, '/<head\b[^>]*>/i', $head );
-	$html = gdpsy_concept_insert( $html, '/<body\b[^>]*>/i', $shell );
-	$position = strripos( $html, '</body>' );
-	$html = $position !== false ? substr( $html, 0, $position ) . $footer . substr( $html, $position ) : $html . $footer;
-	status_header( 200 );
-	nocache_headers();
-	header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
-	header( 'X-Robots-Tag: noindex, follow' );
-	echo $html;
+	gdpsy_concept_send( gdpsy_concept_page_document( $post_id, $file !== '' ) );
 	return true;
 }

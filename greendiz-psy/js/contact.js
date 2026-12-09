@@ -18,10 +18,17 @@
   const replyField = section.querySelector('#gz-reply-contact');
   const replyLabel = section.querySelector('#gz-reply-label');
   const status = section.querySelector('#gz-contact-status');
+  const stale = section.querySelector('.gz-message-stale');
+  const staleText = section.querySelector('[data-message-stale]');
+  function setStale(text) {
+    if (!stale || !staleText) return;
+    stale.hidden = !text;
+    staleText.textContent = text || '';
+  }
   const toggle = section.querySelector('.gz-contact-toggle');
   const reveal = section.querySelector('#gz-contact-reveal');
   const fields = section.querySelector('.gz-contact-fields');
-  const mobile = window.matchMedia('(width < 900px)');
+  const mobile = window.matchMedia('(max-width: 1000px)');
   let mobileOpen = false;
   let inDialog = false;
   let dialogOpen = false;
@@ -48,6 +55,10 @@
     if (inDialog) dialogOpen = open;
     else mobileOpen = open;
     setExpanded(open);
+    if (!open) return;
+    const first = fields.querySelector('input[name="reply"]:checked') || fields.querySelector('input');
+    first?.focus({ preventScroll: true });
+    window.requestAnimationFrame(() => fields.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
   });
   mobile.addEventListener('change', syncLayout);
   section.addEventListener('gz:contact-layout', (event) => {
@@ -58,6 +69,7 @@
     fitMessage();
   });
   syncLayout();
+  window.requestAnimationFrame(() => section.classList.add('is-ready'));
   function syncReply() {
     const value = form.querySelector('input[name="reply"]:checked').value;
     replyField.type = value === 'email' ? 'email' : value === 'phone' ? 'tel' : 'text';
@@ -81,12 +93,18 @@
   section.addEventListener('gz:contact-preset', (event) => {
     if (complete) return;
     if (typeof event.detail?.message !== 'string') return;
+    const changed = event.detail.message !== presetMessage;
     presetMessage = event.detail.message;
     if (!messageEdited) {
       message.value = presetMessage;
       message.setCustomValidity('');
       status.textContent = '';
+      setStale('');
       fitMessage();
+    } else if (message.value === presetMessage) {
+      setStale('');
+    } else if (changed) {
+      setStale(event.detail.notice || 'Есть другой готовый текст.');
     }
   });
   window.addEventListener('resize', fitMessage);
@@ -133,9 +151,10 @@
     button.addEventListener('click', async () => {
       const action = button.dataset.messageAction;
       status.textContent = '';
-      if (action === 'clear' || action === 'default') {
+      if (action === 'clear' || action === 'default' || action === 'refresh') {
         message.value = action === 'clear' ? '' : presetMessage;
         messageEdited = action === 'clear';
+        setStale('');
         fitMessage();
         message.setCustomValidity('');
         message.focus();

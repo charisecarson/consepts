@@ -3,18 +3,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="gz-after gz-inner" id="gz-after" data-screen-number="06">
-        <div class="gz-screen-meta">
+<section class="gz-after gz-inner" id="gz-after">
+        <div class="gz-screen-meta gz-screen-meta--lead">
           <div class="gz-index">
-            <span>06</span><span class="gz-screen-slash" aria-hidden="true">/</span><span>ПОСЛЕ ЗАПУСКА</span>
+            После запуска
           </div>
-          <div class="gz-screen-caption">ДОСТУПЫ И ПОДДЕРЖКА</div>
+          <div class="gz-screen-caption">Доступы и поддержка</div>
         </div>
         <div class="gz-after-title">
-          <h2 class="gz-screen-title">
-            <span class="gz-title-main">Сайт остаётся</span>
-            <em class="gz-title-accent">в ваших руках</em>
-          </h2>
+          <h2 class="gz-screen-title">Сайт остаётся в ваших руках</h2>
         </div>
         <div class="gz-after-content">
           <div>
@@ -23,11 +20,11 @@ if ( ! defined( 'ABSPATH' ) ) {
           </div>
           <div>
             <h3>Покажу, как пользоваться</h3>
-            <p>Как менять тексты, фото и цены, добавлять статьи. Запись созвона остаётся у вас.</p>
+            <p>Как менять тексты, фото и цены, а в тарифе Medium — публиковать статьи. Запись созвона остаётся у вас.</p>
           </div>
           <div>
             <h3>Месяц поддержки</h3>
-            <p>После запуска бесплатно исправляю мелкие недочеты, отвечаю на вопросы об использовании сайта.</p>
+            <p>После запуска бесплатно исправляю мелкие недочёты, отвечаю на вопросы об использовании сайта.</p>
           </div>
         </div>
       </section>

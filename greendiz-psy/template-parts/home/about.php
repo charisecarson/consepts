@@ -3,16 +3,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="gz-block gz-about gz-inner" id="gz-about" aria-labelledby="gz-about-title"
-        data-screen-number="04">
+<section class="gz-block gz-about gz-inner" id="gz-about" aria-labelledby="gz-about-title">
 
         <div class="gz-about-grid">
           <div class="gz-about-intro">
-            <div class="gz-screen-meta">
-              <div class="gz-index">
-                <span>04</span><span class="gz-screen-slash" aria-hidden="true">/</span><span>ДАВАЙТЕ ЗНАКОМИТЬСЯ</span>
-              </div>
-              <div class="gz-screen-caption">АВТОР И ПОДХОД</div>
+            <div class="gz-screen-meta gz-screen-meta--lead">
+              <div class="gz-index">Давайте знакомиться</div>
+              <div class="gz-screen-caption">про мой подход</div>
             </div>
             <h2 class="gz-about-heading gz-screen-title" id="gz-about-title">
               <span class="gz-title-main">Привет! </span>
@@ -27,8 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) {
             </figcaption>
           </figure>
           <div class="gz-bio">
-            <p>Больше 10 лет разрабатываю сайты для личных брендов и компаний и всё ещё люблю своё дело.</p>
             <p>
+              Больше 10 лет разрабатываю сайты для личных брендов и компаний и всё ещё люблю своё дело.
               Я давно увлекаюсь психологией, есть личный опыт психотерапии, я знаю, как тревожно выбирать
               «своего» специалиста. Поэтому думаю не только о том, как сайт выглядит, но и о том, что
               почувствует человек, открывший его в два часа ночи.
@@ -41,8 +38,12 @@ if ( ! defined( 'ABSPATH' ) ) {
               <div>
                 <p>
                   Посетителю важно понять, с чем к вам можно прийти, как проходит работа и какой первый шаг
-                  он может сделать. Выстраиваю страницы на спокойной ясности, понятных условиях и вашем
-                  собственном языке.
+                  он может сделать. Поэтому выстраиваю страницы на спокойной ясности, понятных условиях и
+                  вашем собственном языке.
+                </p>
+                <p>
+                  Сайт строится вокруг вас: вашего подхода, ценностей и характера — и вокруг ваших клиентов,
+                  чтобы тревожному человеку было проще решиться.
                 </p>
                 <details class="gz-quiet-details">
                   <summary>Как это проявляется на сайте <span aria-hidden="true">+</span></summary>
@@ -56,13 +57,17 @@ if ( ! defined( 'ABSPATH' ) ) {
                     </p>
                     <p><b>Понять условия:</b> формат, стоимость, ход первой встречи и способы связи.</p>
                     <p>
+                      <b>Быть найденным:</b> блог и основы SEO и GEO (тариф Medium) — чтобы сайт могли
+                      находить в поиске и в ответах нейросетей.
+                    </p>
+                    <p>
                       <b>Лёгкий первый шаг:</b> короткая форма без лишних полей и понятная подсказка,
                       что будет после заявки.
                     </p>
                     <div class="gz-quiet-recommendation">
                       <span class="gz-quiet-badge">рекомендую</span>
                       <p>
-                        <b>Дополнительно:</b> небольшие практики и тесты помогают человеку почувствовать
+                        <b>Дополнительно (Medium):</b> небольшие практики и тесты помогают человеку почувствовать
                         заботу и увидеть, что вы понимаете его состояние.
                       </p>
                     </div>

@@ -5,51 +5,53 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <?php
 $concepts = array_values( array_filter( gdpsy_selected( 'concepts' ), function ( $post ) { return gdpsy_field( 'case-type', $post->ID ) === 'consept'; } ) );
+$gdpsy_rows = static function ( $n ) { return max( 1, (int) ceil( $n / 2 ) ); };
+$gdpsy_rows_closed = $gdpsy_rows( min( count( $concepts ), 5 ) );
+$gdpsy_rows_open = $gdpsy_rows( count( $concepts ) );
 $slots = array( 'gz-concept-teen', 'gz-concept-family', 'gz-concept-academic', 'gz-concept-haven', 'gz-concept-clarity', 'gz-concept-extra-1', 'gz-concept-extra-2', 'gz-concept-extra-3' );
 ?>
-<section class="gz-gallery gz-inner" id="gz-concepts" aria-labelledby="gz-concepts-title" data-screen-number="01">
-<div class="gz-screen-meta"><div class="gz-index"><span>01</span><span class="gz-screen-slash" aria-hidden="true">/</span><span>Примеры сайтов</span></div><div class="gz-screen-caption">РАЗНЫЕ ПРАКТИКИ И ПОДХОДЫ</div></div>
-<div class="gz-concept-stage"><div class="gz-concept-grid<?php echo count( $concepts ) > 5 ? ' is-expanded' : ''; ?>" id="gz-concepts-grid">
+<section class="gz-gallery gz-inner" id="gz-concepts" aria-labelledby="gz-concepts-title">
+<div class="gz-screen-meta gz-screen-meta--lead"><div class="gz-index">Портфолио</div><div class="gz-screen-caption">Концепты и реализованные проекты</div></div>
+<h2 id="gz-concepts-title" class="gz-screen-title">
+  <span class="gz-title-main">Примеры сайтов психологов:</span>
+  <span class="gz-title-accent">дизайны для разных практик</span>
+</h2>
+<div class="gz-concept-stage"><div class="gz-concept-grid<?php echo count( $concepts ) > 5 ? ' is-expanded' : ''; ?>" id="gz-concepts-grid" style="--gz-concept-rows: <?php echo absint( $gdpsy_rows_closed ); ?>; --gz-concept-rows-open: <?php echo absint( $gdpsy_rows_open ); ?>;">
+<div class="gz-concept-side">
 <div class="gz-concept-intro">
-              <h2 id="gz-concepts-title" class="gz-screen-title">
-                <span class="gz-title-main">Разные практики.</span>
-                <em class="gz-title-accent">Разный характер.</em>
-              </h2>
-              <p>Выберите близкий по настроению и подходу концепт.<br />Адаптирую под вашу практику.</p>
+              <p>Можно вдохновиться концептом — это дизайн, который я придумала заранее. А можно прийти со своими идеями или разработать дизайн с нуля.</p>
             </div>
+<aside class="gz-concept-owner" aria-label="Все примеры">
+              <?php if ( count( $concepts ) > 5 ) : ?>
+<button class="gz-concepts-action gz-text-action" id="gz-concepts-more" type="button" aria-expanded="false" aria-controls="gz-concepts-grid" data-archive="<?php echo esc_url( add_query_arg( 'case-type', 'consept', gdpsy_archive_url() ) ); ?>" hidden>Показать ещё примеры</button>
+<?php else : ?>
+<a class="gz-concepts-action gz-text-action" href="<?php echo esc_url( add_query_arg( 'case-type', 'consept', gdpsy_archive_url() ) ); ?>">Все примеры</a>
+<?php endif; ?>
+            </aside>
+</div>
 
 <?php foreach ( $concepts as $i => $concept ) : $info = gdpsy_portfolio_info( $concept->ID ); ?>
 <article class="gz-work <?php echo esc_attr( $slots[ $i ] ?? 'gz-concept-extra-auto' ); ?>"<?php echo $i >= 5 ? ' data-extra-concept' : ''; ?>>
-<a class="gz-preview-link" href="<?php echo esc_url( get_permalink( $concept ) ); ?>" aria-label="<?php echo esc_attr( get_the_title( $concept ) ); ?>">
-<?php if ( has_post_thumbnail( $concept ) ) : echo get_the_post_thumbnail( $concept, 'large', array( 'class' => 'gz-preview-placeholder', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ); else : ?>
-<div class="gz-preview-placeholder gdpsy-preview-empty" aria-hidden="true">Обложка готовится</div>
-<?php endif; ?>
-</a><div class="gz-work-caption"><div class="gz-work-kicker"><?php echo esc_html( gdpsy_text( $info['speczializacziya'] ?? '' ) ); ?></div>
-<h3><a href="<?php echo esc_url( get_permalink( $concept ) ); ?>"><?php echo esc_html( get_the_title( $concept ) ); ?></a></h3>
+<a class="gz-archive-card" href="<?php echo esc_url( get_permalink( $concept ) ); ?>" aria-labelledby="gz-concept-card-<?php echo absint( $concept->ID ); ?>">
+<div class="gz-archive-preview<?php echo has_post_thumbnail( $concept ) ? '' : ' gz-archive-preview--pending'; ?>">
+<?php if ( has_post_thumbnail( $concept ) ) : echo get_the_post_thumbnail( $concept, 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ); else : ?><span>Обложка готовится</span><?php endif; ?>
+</div><div class="gz-work-caption"><div class="gz-archive-card-meta"><span>Концепт</span></div>
+<h3 id="gz-concept-card-<?php echo absint( $concept->ID ); ?>"><?php echo esc_html( get_the_title( $concept ) ); ?></h3>
+<?php $gdpsy_specialty = implode( ' · ', gdpsy_concept_terms( $concept->ID )['specialty'] ); if ( $gdpsy_specialty !== '' ) : ?><p class="gz-work-kicker"><?php echo esc_html( $gdpsy_specialty ); ?></p><?php endif; ?>
 <?php if ( gdpsy_text( $info['opisanie'] ?? '' ) !== '' ) : ?><p class="gz-work-detail"><?php echo esc_html( gdpsy_text( $info['opisanie'] ) ); ?></p><?php endif; ?>
-</div></article>
+<div class="gz-archive-card-footer"><div class="gz-archive-card-more"><span aria-hidden="true">Подробнее →</span></div></div>
+</div></a></article>
 <?php endforeach; ?>
-<aside class="gz-concept-owner" aria-labelledby="gz-owner-title">
-              <h3 class="gz-owner-heading" id="gz-owner-title">
-                <span>Один концепт —</span>
-                <em>один владелец.</em>
-              </h3>
-              <p>После покупки снимаю концепт с продажи, другого сайта в таком дизайне не будет.</p>
-              <?php if ( count( $concepts ) > 5 ) : ?>
-<button class="gz-concepts-action gz-text-action" id="gz-concepts-more" type="button" aria-expanded="false" aria-controls="gz-concepts-grid" data-archive="<?php echo esc_url( add_query_arg( 'case-type', 'consept', gdpsy_archive_url() ) ); ?>" hidden>Показать ещё концепты</button>
-<?php else : ?>
-<a class="gz-concepts-action gz-text-action" href="<?php echo esc_url( add_query_arg( 'case-type', 'consept', gdpsy_archive_url() ) ); ?>">Все концепты</a>
-<?php endif; ?>
-            </aside>
+
 </div></div><p class="gz-sr-only" id="gz-concepts-status" role="status" aria-live="polite" aria-atomic="true"></p>
 <?php foreach ( gdpsy_home_projects() as $project ) : $info = gdpsy_portfolio_info( $project->ID ); $review = gdpsy_review( $project->ID ); $gdpsy_is_gipnopro = $project->post_name === 'gipnopro'; ?>
 <div class="gz-case"><div class="gz-case-intro">
 <?php if ( $gdpsy_is_gipnopro ) : ?>
-<div class="gz-case-label">РЕАЛИЗОВАННЫЙ ПРОЕКТ GIPNOPRO.RU</div>
+<div class="gz-case-label">Реализованный проект gipnopro.ru</div>
 <h3 class="gz-case-title"><span>Сайт психолога</span><em>Ольги Филатовой</em></h3>
-<p class="gz-case-specialty">клинический психолог, эот-терапевт, гипнолог · москва и онлайн</p>
+<p class="gz-case-specialty">клинический психолог, ЭОТ-терапевт, гипнолог · Москва и онлайн</p>
 <?php else : ?>
-<div class="gz-case-label">РЕАЛИЗОВАННЫЙ ПРОЕКТ</div>
+<div class="gz-case-label">Реализованный проект</div>
 <h3 class="gz-case-title"><em><?php echo esc_html( get_the_title( $project ) ); ?></em></h3>
 <?php if ( gdpsy_text( $info['speczializacziya'] ?? '' ) !== '' ) : ?><p class="gz-case-specialty"><?php echo esc_html( gdpsy_text( $info['speczializacziya'] ) ); ?></p><?php endif; ?>
 <?php endif; ?>

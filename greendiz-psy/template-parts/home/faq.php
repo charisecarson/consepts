@@ -3,19 +3,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="gz-block gz-faq gz-inner" id="gz-faq" data-screen-number="07" aria-labelledby="gz-faq-title">
+<section class="gz-block gz-faq gz-inner" id="gz-faq" aria-labelledby="gz-faq-title">
         <div class="gz-section-head">
-          <div class="gz-screen-meta">
-            <div class="gz-index">
-              <span>07</span><span class="gz-screen-slash" aria-hidden="true">/</span><span>ВОПРОСЫ</span>
-            </div>
-            <div class="gz-screen-caption">ПРАКТИЧЕСКИЕ ВОПРОСЫ</div>
+          <div class="gz-screen-meta gz-screen-meta--lead">
+            <div class="gz-index">важно знать</div>
+            <div class="gz-screen-caption">До и после запуска</div>
           </div>
 
-          <h2 class="gz-screen-title" id="gz-faq-title">
-            <span class="gz-title-main">Что ещё</span>
-            <em class="gz-title-accent">важно знать</em>
-          </h2>
+          <h2 class="gz-screen-title" id="gz-faq-title">Частые вопросы</h2>
         </div>
         <div class="gz-faq-grid">
           <?php foreach ( gdpsy_home_faq_sections() as $gdpsy_faq_section ) : ?>
@@ -33,6 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
           <?php endforeach; ?>
         </div>
         <div class="gz-section-side gz-faq-contact">
-        <?php $gdpsy_faq_url = gdpsy_page_url( 'faq' ); if ( $gdpsy_faq_url ) : ?><a class="gz-faq-all gz-inline-link gz-button gz-button--white" href="<?php echo esc_url( $gdpsy_faq_url ); ?>">Все вопросы и ответы ↗</a><?php endif; ?>
+        <?php $gdpsy_faq_url = gdpsy_page_url( 'faq' ); if ( $gdpsy_faq_url ) : ?><a class="gz-faq-all gz-inline-link gz-button gz-button--white" href="<?php echo esc_url( $gdpsy_faq_url ); ?>">Все вопросы</a><?php endif; ?>
+        <a class="gz-faq-all gz-inline-link gz-button gz-button--white" href="<?php echo esc_url( gdpsy_blog_url() ); ?>">Полезные статьи</a>
         </div>
       </section>
